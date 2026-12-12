@@ -658,7 +658,7 @@
         .stream-fallback-box.show { display: flex; }
 
         .stream-fallback-box p {
-            max-width: 520px;
+            max-width: 540px;
             font-size: 13.5px;
             color: #cbd5e1;
             line-height: 1.5;
@@ -677,6 +677,11 @@
             color: #facc15;
             font-weight: 700;
             margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
         .desc-text { color: #cbd5e1; font-size: 14px; margin-bottom: 16px; line-height: 1.5; }
 
@@ -859,16 +864,20 @@
                     <source id="videoSource" src="" type="video/mp4">
                 </video>
                 <div class="stream-fallback-box" id="streamFallbackBox">
-                    <strong style="font-size:16px; color:#7dd3fc;">External Cloud / Download Link</strong>
-                    <p id="fallbackMsg">මෙම film/cartoon එකේ link එක direct browser video player එක ඇතුළේ play නොවන cloud page එකකි. පහළ button එකෙන් link එක open කර download/watch කරන්න.</p>
+                    <strong style="font-size:16px; color:#7dd3fc;">External / Codec Fallback Player</strong>
+                    <p id="fallbackMsg">මෙම film/cartoon එකේ link එක browser player එක ඇතුළේ play නොවන නිසා, පහළ button එකෙන් link එක open කර download/watch කරන්න (HEVC/MKV ෆයිල් VLC වැනි player එකකින් වඩා හොඳින් play වේ).</p>
                     <div class="fallback-actions">
-                        <a id="externalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Download / Player Page</a>
+                        <a id="externalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open in New Tab / Download</a>
+                        <button type="button" class="ice-btn small-ice" onclick="retryBrowserStream()">Retry In Player</button>
                         <button type="button" class="ice-btn small-ice" onclick="copyCurrentLink()">Copy Link</button>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
-                <div class="modal-imdb-line" id="modalMovieImdb">★ IMDb: N/A</div>
+                <div class="modal-imdb-line">
+                    <span id="modalMovieImdb">★ IMDb: N/A</span>
+                    <a id="directStreamTabBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Direct Link</a>
+                </div>
                 <p class="desc-text" id="modalMovieDesc"></p>
 
                 <div class="dl-row">
@@ -1062,6 +1071,7 @@
         let activeCollection = 'all';
         let currentItem = null;
         let isSignUpMode = false;
+        let playbackCheckTimer = null;
         let favorites = JSON.parse(localStorage.getItem('cineora_favs') || '[]');
         let commentsStore = JSON.parse(localStorage.getItem('cineora_comments') || '{}');
         let currentUser = JSON.parse(localStorage.getItem('cineora_user') || 'null');
@@ -1210,17 +1220,30 @@
         const videoSource = document.getElementById('videoSource');
         const streamFallbackBox = document.getElementById('streamFallbackBox');
         const externalOpenBtn = document.getElementById('externalOpenBtn');
+        const directStreamTabBtn = document.getElementById('directStreamTabBtn');
         const fallbackMsg = document.getElementById('fallbackMsg');
 
         function isExternalWorkerLink(url) {
             return /workers\.dev|drive\.google\.com|mega\.nz|mediafire\.com/i.test(url || '');
         }
 
+        function isLikelyUnsupportedBrowserCodec(url) {
+            return /x265|hevc|10bit|\.mkv/i.test(url || '');
+        }
+
+        function clearPlaybackTimer() {
+            if (playbackCheckTimer) {
+                clearTimeout(playbackCheckTimer);
+                playbackCheckTimer = null;
+            }
+        }
+
         function showStreamFallback(customMessage) {
             if (!currentItem) return;
+            clearPlaybackTimer();
             moviePlayer.pause();
             externalOpenBtn.href = currentItem.link;
-            fallbackMsg.innerText = customMessage || "මෙම link එක direct browser video player එක ඇතුළේ play නොවන cloud page එකකි. පහළ button එකෙන් link එක open කර download/watch කරන්න.";
+            fallbackMsg.innerText = customMessage || "මෙම link එක browser player එක ඇතුළේ play නොවන නිසා, පහළ button එකෙන් link එක open කර download/watch කරන්න.";
             streamFallbackBox.classList.add('show');
         }
 
@@ -1230,15 +1253,44 @@
 
         moviePlayer.addEventListener('error', () => {
             if (!currentItem || !currentItem.link) return;
-            showStreamFallback("මෙම video link එක browser player එකේ load කිරීමට නොහැකි වුණා. පහළ button එකෙන් link එක open කර download කරගන්න.");
+            showStreamFallback("මෙම video ෆයිල් එකේ codec එක (HEVC/x265/MKV) හෝ link එක browser player එකේ play කිරීමට නොහැකි වුණා. පහළ button එකෙන් open කර download කර VLC/MX Player එකෙන් බලන්න.");
         });
+
+        moviePlayer.addEventListener('loadedmetadata', () => {
+            // If video has 0 video tracks (e.g. unsupported HEVC/MKV codec), show fallback
+            if (moviePlayer.videoWidth === 0 && moviePlayer.videoHeight === 0 && !isExternalWorkerLink(currentItem?.link)) {
+                setTimeout(() => {
+                    if (moviePlayer.videoWidth === 0 && moviePlayer.videoHeight === 0 && currentItem) {
+                        showStreamFallback("මෙම ෆයිල් එකේ video codec එක browser එකේ decode නොවන බව පෙනේ. 'Open in New Tab / Download' button එකෙන් download කර බලන්න.");
+                    }
+                }, 1500);
+            }
+        });
+
+        function retryBrowserStream() {
+            if (!currentItem || !currentItem.link) return;
+            hideStreamFallback();
+            videoSource.src = currentItem.link;
+            moviePlayer.load();
+            moviePlayer.play().catch(() => {});
+            clearPlaybackTimer();
+            playbackCheckTimer = setTimeout(() => {
+                if (moviePlayer.readyState < 2 && currentItem) {
+                    showStreamFallback("Browser player එකේ stream එක ආරම්භ වීමට ප්‍රමාද වේ හෝ unsupported වේ. 'Open in New Tab / Download' button එක භාවිතා කරන්න.");
+                }
+            }, 6000);
+        }
 
         function openPlayer(idx) {
             currentItem = moviesData[idx];
+            clearPlaybackTimer();
             hideStreamFallback();
+
             document.getElementById('modalMovieTitle').innerText = currentItem.title;
             document.getElementById('modalMovieImdb').innerText = `★ IMDb: ${currentItem.imdb || 'N/A'}`;
             document.getElementById('modalMovieDesc').innerText = currentItem.desc;
+            directStreamTabBtn.href = currentItem.link;
+            externalOpenBtn.href = currentItem.link;
 
             if (isExternalWorkerLink(currentItem.link)) {
                 videoSource.src = '';
@@ -1247,6 +1299,21 @@
             } else {
                 videoSource.src = currentItem.link;
                 moviePlayer.load();
+                moviePlayer.play().catch(() => {});
+
+                if (isLikelyUnsupportedBrowserCodec(currentItem.link)) {
+                    playbackCheckTimer = setTimeout(() => {
+                        if ((moviePlayer.videoWidth === 0 || moviePlayer.paused) && currentItem) {
+                            showStreamFallback("මෙම ෆයිල් එක (HEVC/x265/MKV) සමහර browsers වල play නොවිය හැක. Play නොවේ නම් 'Open in New Tab / Download' button එකෙන් download කර VLC එකෙන් බලන්න.");
+                        }
+                    }, 3500);
+                } else {
+                    playbackCheckTimer = setTimeout(() => {
+                        if (moviePlayer.readyState < 2 && currentItem) {
+                            showStreamFallback("මෙම video link එක browser player එකේ load වීමට අපහසුයි. 'Open in New Tab / Download' button එකෙන් open කර බලන්න.");
+                        }
+                    }, 6500);
+                }
             }
 
             if (currentUser && !document.getElementById('commentName').value) {
@@ -1257,6 +1324,7 @@
         }
 
         function closePlayer() {
+            clearPlaybackTimer();
             moviePlayer.pause();
             videoSource.src = '';
             moviePlayer.removeAttribute('src');
