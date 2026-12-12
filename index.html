@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-    <meta name="google-site-verification" content="1DjCl3DXeFQ6kwymWpaci5JJzTEsQRjtxK6_qs3zxPs" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CINEORA LK | Sinhala Dubbed & Subbed Movies and Cartoons</title>
+    <title>CINEORA LK - Sinhala Dubbed & Subbed Movies & Cartoons</title>
+    <meta name="description" content="CINEORA LK - Watch and download Sinhala dubbed and Sinhala subtitled movies and cartoons online.">
     <link rel="icon" type="image/jpeg" sizes="192x192" href="logo.jpeg">
-<link rel="apple-touch-icon" href="logo.jpeg">
-    <meta name="description" content="CINEORA LK is your portal to watch and download Sinhala dubbed and subbed movies, cartoons, and TV series online.">
+    <link rel="apple-touch-icon" href="logo.jpeg">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap');
 
@@ -583,8 +582,8 @@
 
     <!-- 1. INTRO -->
     <div id="intro-screen">
-        <div class="intro-logo">CINE<span>ORA</span></div>
-        <div class="intro-sub">❄️ Christmas Edition • Dubbed & Subbed Hub ❄️</div>
+        <div class="intro-logo">CINE<span>ORA LK</span></div>
+        <div class="intro-sub">Christmas Edition • Dubbed & Subbed Hub</div>
         <div class="loader-bar"><div class="loader-progress"></div></div>
     </div>
 
@@ -593,29 +592,29 @@
 
     <!-- 3. HEADER -->
     <header>
-        <a href="#" class="logo">CINE<span>ORA</span></a>
+        <a href="#" class="logo">CINE<span>ORA LK</span></a>
         <nav>
             <ul>
                 <li><a href="#catalog" class="active" onclick="setTypeFilter('all', this)">Home</a></li>
                 <li><a href="#catalog" onclick="setTypeFilter('movies', this)">Movies</a></li>
                 <li><a href="#catalog" onclick="setTypeFilter('cartoons', this)">Cartoons</a></li>
-                <li><a href="#catalog" onclick="setTypeFilter('favorites', this)">❤️ Favorites</a></li>
+                <li><a href="#catalog" onclick="setTypeFilter('favorites', this)">Favorites</a></li>
             </ul>
         </nav>
         <div class="header-right">
             <input type="text" id="searchInput" class="search-box" placeholder="Search title..." onkeyup="applyFilters()">
-            <button class="ice-btn small-ice" onclick="openRequestModal()">📩 Request</button>
-            <button class="ice-btn small-ice" id="openSignInBtn" onclick="openSignIn()">❄️ Sign In</button>
+            <button class="ice-btn small-ice" onclick="openRequestModal()">Request</button>
+            <button class="ice-btn small-ice" id="openSignInBtn" onclick="openSignIn()">Sign In</button>
         </div>
     </header>
 
     <!-- 4. HERO -->
     <section class="hero">
         <div class="hero-content">
-            <span class="badge">🎄 Merry Christmas • CINEORA LK Final Edition</span>
+            <span class="badge">Merry Christmas • CINEORA LK Final Edition</span>
             <h1>Sinhala Dubbed & Subbed Cinema</h1>
             <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Collections, Favorites, සහ Comments සමඟින්.</p>
-            <a href="#catalog" class="ice-btn" style="padding:11px 24px;">▶ Explore Catalog</a>
+            <a href="#catalog" class="ice-btn" style="padding:11px 24px;">Explore Catalog</a>
         </div>
     </section>
 
@@ -624,18 +623,18 @@
         <div class="top-bar">
             <div class="section-title" id="sectionHeading">All Titles</div>
             <div class="filter-buttons">
-                <button class="ice-btn filter-btn active" id="btn-all" onclick="setTypeFilter('all', this)">❄️ All</button>
-                <button class="ice-btn filter-btn" id="btn-movies" onclick="setTypeFilter('movies', this)">🎬 Movies</button>
-                <button class="ice-btn filter-btn" id="btn-cartoons" onclick="setTypeFilter('cartoons', this)">🧸 Cartoons</button>
-                <button class="ice-btn filter-btn" id="btn-dub" onclick="setTypeFilter('dub', this)">🎙️ සිංහල හඬකැවූ</button>
-                <button class="ice-btn filter-btn" id="btn-sub" onclick="setTypeFilter('sub', this)">📝 සිංහල උපසිරැසි</button>
-                <button class="ice-btn filter-btn" id="btn-favorites" onclick="setTypeFilter('favorites', this)">❤️ Favorites</button>
+                <button class="ice-btn filter-btn active" id="btn-all" onclick="setTypeFilter('all', this)">All</button>
+                <button class="ice-btn filter-btn" id="btn-movies" onclick="setTypeFilter('movies', this)">Movies</button>
+                <button class="ice-btn filter-btn" id="btn-cartoons" onclick="setTypeFilter('cartoons', this)">Cartoons</button>
+                <button class="ice-btn filter-btn" id="btn-dub" onclick="setTypeFilter('dub', this)">සිංහල හඬකැවූ</button>
+                <button class="ice-btn filter-btn" id="btn-sub" onclick="setTypeFilter('sub', this)">සිංහල උපසිරැසි</button>
+                <button class="ice-btn filter-btn" id="btn-favorites" onclick="setTypeFilter('favorites', this)">Favorites</button>
             </div>
         </div>
 
         <!-- Franchise Collections -->
         <div class="collection-bar">
-            <span class="collection-label">📚 Collections:</span>
+            <span class="collection-label">Collections:</span>
             <button class="col-pill active" onclick="setCollection('all', this)">All Series</button>
             <button class="col-pill" onclick="setCollection('Ice Age', this)">Ice Age</button>
             <button class="col-pill" onclick="setCollection('HTTYD', this)">How to Train Your Dragon</button>
@@ -666,31 +665,31 @@
 
                 <div class="dl-row">
                     <button class="ice-btn dl-btn" onclick="startDirectDownload('480p')">
-                        <span>⬇ Download 480p</span>
+                        <span>Download 480p</span>
                         <span class="size">SD</span>
                     </button>
                     <button class="ice-btn dl-btn" onclick="startDirectDownload('720p')">
-                        <span>⬇ Download 720p</span>
+                        <span>Download 720p</span>
                         <span class="size">HD</span>
                     </button>
                     <button class="ice-btn dl-btn" onclick="startDirectDownload('1080p')">
-                        <span>⬇ Download 1080p</span>
+                        <span>Download 1080p</span>
                         <span class="size">Full HD</span>
                     </button>
                 </div>
 
                 <div class="action-strip">
-                    <span>💡 MKV/HEVC ෆයිල් browser එකේ play නොවුනොත් download කර VLC එකෙන් බලන්න.</span>
-                    <button class="ice-btn small-ice" onclick="reportBrokenLink()">⚠️ Report Broken Link</button>
+                    <span>MKV/HEVC ෆයිල් browser එකේ play නොවුනොත් download කර VLC එකෙන් බලන්න.</span>
+                    <button class="ice-btn small-ice" onclick="reportBrokenLink()">Report Broken Link</button>
                 </div>
 
                 <!-- Comments Box -->
                 <div class="comments-box">
-                    <h4>💬 Comments (<span id="commentCount">0</span>)</h4>
+                    <h4>Comments (<span id="commentCount">0</span>)</h4>
                     <form class="comment-form" onsubmit="addComment(event)">
                         <input type="text" id="commentName" class="field-input" placeholder="ඔයාගේ නම" required>
                         <textarea id="commentText" rows="2" class="field-textarea" placeholder="මේ Film / Cartoon එක ගැන comment එකක් ලියන්න..." required></textarea>
-                        <button type="submit" class="ice-btn small-ice" style="align-self:flex-start;">💬 Post Comment</button>
+                        <button type="submit" class="ice-btn small-ice" style="align-self:flex-start;">Post Comment</button>
                     </form>
                     <div class="comment-list" id="commentList"></div>
                 </div>
@@ -702,15 +701,15 @@
     <div class="modal-backdrop" id="requestModal">
         <div class="modal-card narrow">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeRequestModal()">&times;</span>
-            <h3 style="margin-bottom:14px;">📩 Request a Film / Cartoon</h3>
+            <h3 style="margin-bottom:14px;">Request a Film / Cartoon</h3>
             <form onsubmit="submitFilmRequest(event)" style="display:flex; flex-direction:column; gap:12px;">
                 <input type="text" id="reqFilmName" class="field-input" placeholder="අවශ්‍ය Movie / Cartoon එකේ නම" required>
                 <select id="reqLangType" class="field-input">
                     <option value="සිංහල හඬකැවූ">සිංහල හඬකැවූ</option>
                     <option value="සිංහල උපසිරැසි">සිංහල උපසිරැසි</option>
                 </select>
-                <textarea id="reqNote" rows="2" class="field-textarea" placeholder="අමතර විස්තරයක් තියේ නම්..." ></textarea>
-                <button type="submit" class="ice-btn" style="padding:11px;">❄️ Send Request</button>
+                <textarea id="reqNote" rows="2" class="field-textarea" placeholder="අමතර විස්තරයක් තියේ නම්..."></textarea>
+                <button type="submit" class="ice-btn" style="padding:11px;">Send Request</button>
             </form>
         </div>
     </div>
@@ -719,19 +718,19 @@
     <div class="modal-backdrop" id="signInModal">
         <div class="modal-card narrow">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeSignIn()">&times;</span>
-            <h2 style="text-align:center; margin-bottom:18px; font-family:'Orbitron',sans-serif;">CINE<span style="color:#38bdf8;">ORA</span></h2>
+            <h2 style="text-align:center; margin-bottom:18px; font-family:'Orbitron',sans-serif;">CINE<span style="color:#38bdf8;">ORA LK</span></h2>
             <form onsubmit="handleLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
                 <input type="text" id="usernameInput" class="field-input" placeholder="ඔයාගේ නම හෝ Email එක" required>
                 <input type="password" class="field-input" placeholder="Password එක ඇතුළත් කරන්න" required>
-                <button type="submit" class="ice-btn" style="padding:11px;">❄️ Sign In</button>
+                <button type="submit" class="ice-btn" style="padding:11px;">Sign In</button>
             </form>
         </div>
     </div>
 
-    <div id="toast">❄️ CINEORA LK</div>
+    <div id="toast">CINEORA LK</div>
 
     <footer>
-        <p>&copy; 2026 <strong style="color:#fff;">CINEORA LK</strong> — Movies & Cartoons. Merry Christmas ❄️</p>
+        <p>&copy; 2026 <strong style="color:#fff;">CINEORA LK</strong> — Movies & Cartoons. Merry Christmas</p>
     </footer>
 
     <script>
@@ -820,14 +819,14 @@
                 card.dataset.title = item.title.toLowerCase();
                 card.onclick = () => openPlayer(idx);
 
-                const safeFallback = `https://placehold.co/400x600/132238/e0f2fe?text=${encodeURIComponent(item.query)}`;
+                const safeFallback = item.poster || 'logo.jpeg';
 
                 card.innerHTML = `
                     <div class="poster-wrapper">
                         <span class="lang-tag ${isSub ? 'sub' : 'dub'}">${isSub ? 'සිංහල උපසිරැසි' : 'සිංහල හඬකැවූ'}</span>
                         <button class="fav-btn ${isFav ? 'saved' : ''}" title="Favorite" onclick="toggleFav(event, ${item.id})">${isFav ? '❤️' : '🤍'}</button>
                         <img id="poster-${idx}" src="${safeFallback}" alt="${item.title}"
-                             onerror="this.onerror=null; this.src='https://placehold.co/400x600/0f172a/38bdf8?text=CINEORA';">
+                             onerror="this.onerror=null; this.src='logo.jpeg';">
                         <div class="play-overlay">
                             <div class="ice-btn play-circle">▶</div>
                         </div>
@@ -836,12 +835,14 @@
                         <div class="movie-title" title="${item.title}">${item.title}</div>
                         <div class="movie-meta">
                             <span>${item.category === 'cartoons' ? 'Cartoon' : 'Movie'} • ${item.year}</span>
-                            <span>❄️ Watch</span>
+                            <span>Watch</span>
                         </div>
                     </div>
                 `;
                 movieGrid.appendChild(card);
-                loadPosterFromITunes(item.query, idx);
+                if (!item.poster) {
+                    loadPosterFromITunes(item.query, idx);
+                }
             });
             applyFilters();
         }
@@ -932,7 +933,7 @@
                 showToast("Favorites වලින් ඉවත් කළා");
             } else {
                 favorites.push(id);
-                showToast("❤️ Favorites වලට එකතු කළා!");
+                showToast("Favorites වලට එකතු කළා!");
             }
             localStorage.setItem('cineora_favs', JSON.stringify(favorites));
             renderGrid();
@@ -961,7 +962,7 @@
 
         function startDirectDownload(res) {
             if (!currentItem) return;
-            showToast(`❄️ ${currentItem.title} (${res}) Download ආරම්භ වෙමින් පවතී...`);
+            showToast(`${currentItem.title} (${res}) Download ආරම්භ වෙමින් පවතී...`);
             const a = document.createElement('a');
             a.href = currentItem.link;
             a.setAttribute('download', `${currentItem.title} [${res}].mp4`);
@@ -973,7 +974,7 @@
 
         function reportBrokenLink() {
             if (!currentItem) return;
-            showToast(`⚠️ "${currentItem.title}" සඳහා Broken Link Report එක සටහන් වුණා.`);
+            showToast(`"${currentItem.title}" සඳහා Broken Link Report එක සටහන් වුණා.`);
         }
 
         function renderComments() {
@@ -984,7 +985,7 @@
             listData.forEach(c => {
                 const div = document.createElement('div');
                 div.className = 'comment-item';
-                div.innerHTML = `<div class="comment-author">👤 ${escapeHtml(c.name)}</div><div class="comment-msg">${escapeHtml(c.msg)}</div>`;
+                div.innerHTML = `<div class="comment-author">${escapeHtml(c.name)}</div><div class="comment-msg">${escapeHtml(c.msg)}</div>`;
                 list.appendChild(div);
             });
         }
@@ -1002,7 +1003,7 @@
 
             document.getElementById('commentText').value = '';
             renderComments();
-            showToast("💬 Comment එක පළ කළා!");
+            showToast("Comment එක පළ කළා!");
         }
 
         function escapeHtml(str) {
@@ -1018,7 +1019,7 @@
             const name = document.getElementById('reqFilmName').value.trim();
             closeRequestModal();
             e.target.reset();
-            showToast(`📩 "${name}" Request එක භාරගත්තා!`);
+            showToast(`"${name}" Request එක භාරගත්තා!`);
         }
 
         function openSignIn() { document.getElementById('signInModal').style.display = 'flex'; }
@@ -1027,12 +1028,12 @@
         function handleLogin(e) {
             e.preventDefault();
             const user = document.getElementById('usernameInput').value.trim();
-            document.getElementById('openSignInBtn').innerText = "👤 " + user;
+            document.getElementById('openSignInBtn').innerText = user;
             if (!document.getElementById('commentName').value) {
                 document.getElementById('commentName').value = user;
             }
             closeSignIn();
-            showToast("❄️ Welcome to CINEORA, " + user + "!");
+            showToast("Welcome to CINEORA LK, " + user + "!");
         }
 
         function showToast(msg) {
