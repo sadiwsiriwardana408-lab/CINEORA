@@ -8,7 +8,7 @@
     <link rel="icon" type="image/jpeg" sizes="192x192" href="logo.jpeg">
     <link rel="apple-touch-icon" href="logo.jpeg">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap');
 
         * {
             margin: 0;
@@ -447,7 +447,156 @@
             overflow-y: auto;
         }
 
-        .modal-card.narrow { max-width: 430px; padding: 28px; position: relative; }
+        .modal-card.narrow { max-width: 440px; padding: 28px 26px; position: relative; }
+
+        /* Auth Card Styling matching reference layout */
+        .auth-card {
+            background: linear-gradient(165deg, rgba(22, 31, 61, 0.96) 0%, rgba(12, 17, 36, 0.98) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+        }
+
+        .auth-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .oauth-btn {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #f1f5f9;
+            font-size: 13.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            margin-bottom: 10px;
+        }
+
+        .oauth-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(186, 230, 253, 0.55);
+            transform: translateY(-1px);
+        }
+
+        .auth-divider {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            margin: 14px 0 16px;
+        }
+
+        .auth-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #e2e8f0;
+            margin-bottom: 6px;
+        }
+
+        .auth-pass-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .auth-forgot {
+            font-size: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .auth-forgot:hover { color: #38bdf8; }
+
+        .auth-input {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #ffffff;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .auth-input::placeholder { color: #64748b; }
+
+        .auth-input:focus {
+            border-color: #c084fc;
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            padding: 11px 16px;
+            margin-top: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #b589d6 0%, #d4a5e8 100%);
+            color: #1e1035;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .auth-submit-btn:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 12.5px;
+            color: #94a3b8;
+        }
+
+        .auth-switch a {
+            color: #e2e8f0;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .auth-switch a:hover { color: #38bdf8; }
+
+        .account-box {
+            text-align: center;
+            padding: 10px 0 4px;
+        }
+
+        .account-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            color: #bae6fd;
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
 
         .modal-head {
             padding: 14px 20px;
@@ -604,7 +753,7 @@
         <div class="header-right">
             <input type="text" id="searchInput" class="search-box" placeholder="Search title..." onkeyup="applyFilters()">
             <button class="ice-btn small-ice" onclick="openRequestModal()">Request</button>
-            <button class="ice-btn small-ice" id="openSignInBtn" onclick="openSignIn()">Sign In</button>
+            <button class="ice-btn small-ice" id="openSignInBtn" onclick="handleAuthButtonClick()">Sign In</button>
         </div>
     </header>
 
@@ -714,16 +863,70 @@
         </div>
     </div>
 
-    <!-- 8. SIGN IN MODAL -->
+    <!-- 8. WELCOME BACK SIGN IN / ACCOUNT MODAL -->
     <div class="modal-backdrop" id="signInModal">
-        <div class="modal-card narrow">
+        <div class="modal-card narrow auth-card">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeSignIn()">&times;</span>
-            <h2 style="text-align:center; margin-bottom:18px; font-family:'Orbitron',sans-serif;">CINE<span style="color:#38bdf8;">ORA LK</span></h2>
-            <form onsubmit="handleLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
-                <input type="text" id="usernameInput" class="field-input" placeholder="ඔයාගේ නම හෝ Email එක" required>
-                <input type="password" class="field-input" placeholder="Password එක ඇතුළත් කරන්න" required>
-                <button type="submit" class="ice-btn" style="padding:11px;">Sign In</button>
-            </form>
+
+            <!-- Logged-in Account View -->
+            <div id="loggedInView" class="account-box" style="display:none;">
+                <div class="account-badge" id="activeProviderBadge">Signed In</div>
+                <h2 class="auth-title" id="activeUserName">User</h2>
+                <p class="auth-subtitle" id="activeUserEmail" style="margin-bottom:20px;">user@example.com</p>
+                <button type="button" class="auth-submit-btn" onclick="closeSignIn()">Continue Watching</button>
+                <button type="button" class="oauth-btn" style="margin-top:12px;" onclick="handleSignOut()">Sign Out</button>
+            </div>
+
+            <!-- Sign In / Sign Up Form View -->
+            <div id="authFormView">
+                <h2 class="auth-title" id="authHeading">Welcome Back</h2>
+                <p class="auth-subtitle" id="authSubheading">Sign in to watch your favorite movies</p>
+
+                <button type="button" class="oauth-btn" onclick="socialSignIn('Google')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.21v3.1C3.18 21.44 7.26 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.61H1.21A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.21 5.39l4.06-3.1z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.26 0 3.18 2.56 1.21 6.61l4.06 3.1c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+
+                <button type="button" class="oauth-btn" onclick="socialSignIn('Apple')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+                    </svg>
+                    <span>Continue with Apple</span>
+                </button>
+
+                <div class="auth-divider">or continue with email</div>
+
+                <form onsubmit="handleAuthSubmit(event)">
+                    <div id="signUpNameGroup" style="display:none; margin-bottom:12px;">
+                        <label class="auth-label" for="authNameInput">Display Name</label>
+                        <input type="text" id="authNameInput" class="auth-input" placeholder="Your name">
+                    </div>
+
+                    <div style="margin-bottom:12px;">
+                        <label class="auth-label" for="authEmailInput">Email</label>
+                        <input type="email" id="authEmailInput" class="auth-input" placeholder="you@example.com" required>
+                    </div>
+
+                    <div>
+                        <div class="auth-pass-row">
+                            <label class="auth-label" for="authPasswordInput" style="margin-bottom:0;">Password</label>
+                            <a class="auth-forgot" onclick="handleForgotPassword()">Forgot password?</a>
+                        </div>
+                        <input type="password" id="authPasswordInput" class="auth-input" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn" id="authSubmitBtn">Sign In</button>
+                </form>
+
+                <div class="auth-switch" id="authSwitchText">
+                    Don't have an account? <a onclick="toggleAuthMode()">Sign Up</a>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -799,8 +1002,10 @@
         let activeType = 'all';
         let activeCollection = 'all';
         let currentItem = null;
+        let isSignUpMode = false;
         let favorites = JSON.parse(localStorage.getItem('cineora_favs') || '[]');
         let commentsStore = JSON.parse(localStorage.getItem('cineora_comments') || '{}');
+        let currentUser = JSON.parse(localStorage.getItem('cineora_user') || 'null');
 
         // ================= RENDER CARDS & GUARANTEED POSTERS =================
         const movieGrid = document.getElementById('movieGrid');
@@ -950,6 +1155,9 @@
             document.getElementById('modalMovieDesc').innerText = currentItem.desc;
             videoSource.src = currentItem.link;
             moviePlayer.load();
+            if (currentUser && !document.getElementById('commentName').value) {
+                document.getElementById('commentName').value = currentUser.name;
+            }
             renderComments();
             videoModal.style.display = 'flex';
         }
@@ -1010,7 +1218,7 @@
             return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
-        // ================= REQUEST & SIGN IN =================
+        // ================= REQUEST & PERSISTENT SIGN IN =================
         function openRequestModal() { document.getElementById('requestModal').style.display = 'flex'; }
         function closeRequestModal() { document.getElementById('requestModal').style.display = 'none'; }
 
@@ -1022,64 +1230,43 @@
             showToast(`"${name}" Request එක භාරගත්තා!`);
         }
 
-        function openSignIn() { document.getElementById('signInModal').style.display = 'flex'; }
-        function closeSignIn() { document.getElementById('signInModal').style.display = 'none'; }
+        function handleAuthButtonClick() {
+            openSignIn();
+        }
 
-        function handleLogin(e) {
-            e.preventDefault();
-            const user = document.getElementById('usernameInput').value.trim();
-            document.getElementById('openSignInBtn').innerText = user;
-            if (!document.getElementById('commentName').value) {
-                document.getElementById('commentName').value = user;
+        function openSignIn() {
+            syncAuthModalView();
+            document.getElementById('signInModal').style.display = 'flex';
+        }
+
+        function closeSignIn() {
+            document.getElementById('signInModal').style.display = 'none';
+        }
+
+        function syncAuthModalView() {
+            const loggedInView = document.getElementById('loggedInView');
+            const authFormView = document.getElementById('authFormView');
+
+            if (currentUser) {
+                loggedInView.style.display = 'block';
+                authFormView.style.display = 'none';
+                document.getElementById('activeUserName').innerText = currentUser.name;
+                document.getElementById('activeUserEmail').innerText = currentUser.email;
+                document.getElementById('activeProviderBadge').innerText = `Signed in via ${currentUser.provider}`;
+            } else {
+                loggedInView.style.display = 'none';
+                authFormView.style.display = 'block';
+                setAuthMode(false);
             }
-            closeSignIn();
-            showToast("Welcome to CINEORA LK, " + user + "!");
         }
 
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.innerText = msg;
-            t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 3200);
-        }
-
-        // ================= INTRO & SNOWFALL =================
-        window.addEventListener('load', () => {
-            setTimeout(() => document.getElementById('intro-screen').classList.add('hidden'), 2200);
-        });
-
-        const canvas = document.getElementById('snow-canvas');
-        const ctx = canvas.getContext('2d');
-        let w = canvas.width = window.innerWidth;
-        let h = canvas.height = window.innerHeight;
-        window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
-
-        const flakes = Array.from({ length: 105 }, () => ({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: Math.random() * 3.5 + 1,
-            sy: Math.random() * 1.4 + 0.5,
-            sx: Math.random() * 0.6 - 0.3
-        }));
-
-        setInterval(() => {
-            ctx.clearRect(0, 0, w, h);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-            ctx.beginPath();
-            flakes.forEach(f => {
-                ctx.moveTo(f.x, f.y);
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                f.y += f.sy; f.x += f.sx;
-                if (f.y > h) { f.y = 0; f.x = Math.random() * w; }
-            });
-            ctx.fill();
-        }, 25);
-
-        window.onclick = function(e) {
-            if (e.target === document.getElementById('videoModal')) closePlayer();
-            if (e.target === document.getElementById('requestModal')) closeRequestModal();
-            if (e.target === document.getElementById('signInModal')) closeSignIn();
-        };
-    </script>
-</body>
-</html>
+        function setAuthMode(signUp) {
+            isSignUpMode = signUp;
+            document.getElementById('signUpNameGroup').style.display = signUp ? 'block' : 'none';
+            document.getElementById('authHeading').innerText = signUp ? 'Create Account' : 'Welcome Back';
+            document.getElementById('authSubheading').innerText = signUp
+                ? 'Join CINEORA LK to save favorites & comment'
+                : 'Sign in to watch your favorite movies';
+            document.getElementById('authSubmitBtn').innerText = signUp ? 'Sign Up' : 'Sign In';
+            document.getElementById('authSwitchText').innerHTML = signUp
+                ? `Already hav
