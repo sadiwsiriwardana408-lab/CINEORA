@@ -1269,4 +1269,132 @@
                 : 'Sign in to watch your favorite movies';
             document.getElementById('authSubmitBtn').innerText = signUp ? 'Sign Up' : 'Sign In';
             document.getElementById('authSwitchText').innerHTML = signUp
-                ? `Already hav
+                ? `Already have an account? <a onclick="toggleAuthMode()">Sign In</a>`
+                : `Don't have an account? <a onclick="toggleAuthMode()">Sign Up</a>`;
+        }
+
+        function toggleAuthMode() {
+            setAuthMode(!isSignUpMode);
+        }
+
+        function socialSignIn(provider) {
+            const existing = JSON.parse(localStorage.getItem('cineora_user') || 'null');
+            const defaultName = existing && existing.provider === provider ? existing.name : `${provider} Member`;
+            const defaultEmail = existing && existing.provider === provider
+                ? existing.email
+                : `member.${provider.toLowerCase()}@cineora.lk`;
+
+            saveUserSession({
+                name: defaultName,
+                email: defaultEmail,
+                provider: provider
+            });
+            closeSignIn();
+            showToast(`Signed in with ${provider}! Welcome to CINEORA LK.`);
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmailInput').value.trim();
+            const password = document.getElementById('authPasswordInput').value;
+            const customName = document.getElementById('authNameInput').value.trim();
+            if (!email || !password) return;
+
+            const derivedName = customName || email.split('@')[0];
+            saveUserSession({
+                name: derivedName,
+                email: email,
+                provider: isSignUpMode ? 'Email Sign Up' : 'Email'
+            });
+
+            e.target.reset();
+            closeSignIn();
+            showToast(`Welcome to CINEORA LK, ${derivedName}!`);
+        }
+
+        function handleForgotPassword() {
+            const emailVal = document.getElementById('authEmailInput').value.trim();
+            if (emailVal) {
+                showToast(`Password reset instructions sent to ${emailVal}`);
+            } else {
+                showToast("කරුණාකර Email address එක ඇතුළත් කරන්න.");
+            }
+        }
+
+        function saveUserSession(userObj) {
+            currentUser = userObj;
+            localStorage.setItem('cineora_user', JSON.stringify(currentUser));
+            applyUserToUI();
+        }
+
+        function handleSignOut() {
+            currentUser = null;
+            localStorage.removeItem('cineora_user');
+            applyUserToUI();
+            syncAuthModalView();
+            showToast("Signed out from CINEORA LK.");
+        }
+
+        function applyUserToUI() {
+            const btn = document.getElementById('openSignInBtn');
+            const commentNameInput = document.getElementById('commentName');
+            if (currentUser) {
+                btn.innerText = currentUser.name;
+                if (commentNameInput) {
+                    commentNameInput.value = currentUser.name;
+                }
+            } else {
+                btn.innerText = "Sign In";
+            }
+        }
+
+        // Restore saved session immediately on page load
+        applyUserToUI();
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3200);
+        }
+
+        // ================= INTRO & SNOWFALL =================
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('intro-screen').classList.add('hidden'), 2200);
+        });
+
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+
+        const flakes = Array.from({ length: 105 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 3.5 + 1,
+            sy: Math.random() * 1.4 + 0.5,
+            sx: Math.random() * 0.6 - 0.3
+        }));
+
+        setInterval(() => {
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.beginPath();
+            flakes.forEach(f => {
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                f.y += f.sy; f.x += f.sx;
+                if (f.y > h) { f.y = 0; f.x = Math.random() * w; }
+            });
+            ctx.fill();
+        }, 25);
+
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('videoModal')) closePlayer();
+            if (e.target === document.getElementById('requestModal')) closeRequestModal();
+            if (e.target === document.getElementById('signInModal')) closeSignIn();
+        };
+    </script>
+</body>
+</html>
