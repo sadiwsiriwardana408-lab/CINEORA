@@ -210,7 +210,7 @@
             border-radius: 25px;
             color: white;
             outline: none;
-            width: 195px;
+            width: 185px;
         }
 
         .search-box:focus { border-color: #38bdf8; }
@@ -434,7 +434,7 @@
             justify-content: space-between;
         }
 
-        /* ================= MODALS (PLAYER + COMMENTS + REQUEST + SIGN IN) ================= */
+        /* ================= MODALS ================= */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -462,8 +462,9 @@
         }
 
         .modal-card.narrow { max-width: 440px; padding: 28px 26px; position: relative; }
+        .modal-card.medium { max-width: 680px; padding: 24px; position: relative; }
 
-        /* Auth Card Styling matching reference layout */
+        /* Auth Card Styling */
         .auth-card {
             background: linear-gradient(165deg, rgba(22, 31, 61, 0.96) 0%, rgba(12, 17, 36, 0.98) 100%);
             border: 1px solid rgba(148, 163, 184, 0.25);
@@ -709,7 +710,16 @@
 
         /* Comments Section */
         .comments-box { margin-top: 16px; }
-        .comments-box h4 { font-size: 15px; color: #e0f2fe; margin-bottom: 12px; }
+        .comments-box h4 { font-size: 15px; color: #e0f2fe; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+
+        .live-pill {
+            font-size: 11px;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(74, 222, 128, 0.5);
+            color: #86efac;
+            padding: 2px 9px;
+            border-radius: 12px;
+        }
 
         .comment-form {
             display: flex;
@@ -740,8 +750,40 @@
             padding: 10px 13px;
         }
 
-        .comment-author { font-size: 12.5px; font-weight: 700; color: #7dd3fc; margin-bottom: 4px; }
+        .comment-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            gap: 8px;
+        }
+
+        .comment-author { font-size: 12.5px; font-weight: 700; color: #7dd3fc; }
+        .comment-time { font-size: 11px; color: #64748b; }
         .comment-msg { font-size: 13.5px; color: #e2e8f0; line-height: 1.45; }
+
+        /* Admin Inbox Tabs & Cards */
+        .inbox-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .inbox-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(186, 230, 253, 0.2);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .del-mini-btn {
+            background: rgba(225, 29, 72, 0.25);
+            border: 1px solid rgba(253, 164, 175, 0.45);
+            color: #fda4af;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            cursor: pointer;
+        }
 
         /* Toast */
         #toast {
@@ -808,6 +850,7 @@
         <div class="header-right">
             <input type="text" id="searchInput" class="search-box" placeholder="Search title..." onkeyup="applyFilters()">
             <button class="ice-btn small-ice" onclick="openRequestModal()">Request</button>
+            <button class="ice-btn small-ice" onclick="openAdminInbox()">Inbox</button>
             <button class="ice-btn small-ice" id="openSignInBtn" onclick="handleAuthButtonClick()">Sign In</button>
         </div>
     </header>
@@ -817,7 +860,7 @@
         <div class="hero-content">
             <span class="badge">Merry Christmas • CINEORA LK Final Edition</span>
             <h1>Sinhala Dubbed & Subbed Cinema</h1>
-            <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Collections, Favorites, IMDb Ratings, සහ Comments සමඟින්.</p>
+            <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Collections, Favorites, IMDb Ratings, සහ Live Comments සමඟින්.</p>
             <a href="#catalog" class="ice-btn" style="padding:11px 24px;">Explore Catalog</a>
         </div>
     </section>
@@ -852,7 +895,7 @@
         <div class="movie-grid" id="movieGrid"></div>
     </div>
 
-    <!-- 6. PLAYER + DOWNLOAD + REPORT + COMMENTS MODAL -->
+    <!-- 6. PLAYER + DOWNLOAD + REPORT + LIVE COMMENTS MODAL -->
     <div class="modal-backdrop" id="videoModal">
         <div class="modal-card">
             <div class="modal-head">
@@ -900,13 +943,16 @@
                     <button class="ice-btn small-ice" onclick="reportBrokenLink()">Report Broken Link</button>
                 </div>
 
-                <!-- Comments Box -->
+                <!-- Live Comments Box -->
                 <div class="comments-box">
-                    <h4>Comments (<span id="commentCount">0</span>)</h4>
+                    <h4>
+                        <span>Comments (<span id="commentCount">0</span>)</span>
+                        <span class="live-pill" id="dbStatusBadge">Live Sync</span>
+                    </h4>
                     <form class="comment-form" onsubmit="addComment(event)">
                         <input type="text" id="commentName" class="field-input" placeholder="ඔයාගේ නම" required>
                         <textarea id="commentText" rows="2" class="field-textarea" placeholder="මේ Film / Cartoon එක ගැන comment එකක් ලියන්න..." required></textarea>
-                        <button type="submit" class="ice-btn small-ice" style="align-self:flex-start;">Post Comment</button>
+                        <button type="submit" class="ice-btn small-ice" id="postCommentBtn" style="align-self:flex-start;">Post Comment</button>
                     </form>
                     <div class="comment-list" id="commentList"></div>
                 </div>
@@ -920,18 +966,42 @@
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeRequestModal()">&times;</span>
             <h3 style="margin-bottom:14px;">Request a Film / Cartoon</h3>
             <form onsubmit="submitFilmRequest(event)" style="display:flex; flex-direction:column; gap:12px;">
+                <input type="text" id="reqUserName" class="field-input" placeholder="ඔයාගේ නම (Optional)">
                 <input type="text" id="reqFilmName" class="field-input" placeholder="අවශ්‍ය Movie / Cartoon එකේ නම" required>
                 <select id="reqLangType" class="field-input">
                     <option value="සිංහල හඬකැවූ">සිංහල හඬකැවූ</option>
                     <option value="සිංහල උපසිරැසි">සිංහල උපසිරැසි</option>
                 </select>
                 <textarea id="reqNote" rows="2" class="field-textarea" placeholder="අමතර විස්තරයක් තියේ නම්..."></textarea>
-                <button type="submit" class="ice-btn" style="padding:11px;">Send Request</button>
+                <button type="submit" class="ice-btn" id="sendReqBtn" style="padding:11px;">Send Request</button>
             </form>
         </div>
     </div>
 
-    <!-- 8. WELCOME BACK SIGN IN / ACCOUNT MODAL -->
+    <!-- 8. ADMIN INBOX MODAL (REQUESTS + BROKEN REPORTS) -->
+    <div class="modal-backdrop" id="adminInboxModal">
+        <div class="modal-card medium">
+            <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeAdminInbox()">&times;</span>
+            <h3 style="margin-bottom:6px;">CINEORA LK — Requests & Reports Inbox</h3>
+            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:16px;">Users ලා එවපු Film Requests සහ Broken Link Reports මෙතනින් බලන්න.</p>
+
+            <div id="adminPinGate" style="display:flex; flex-direction:column; gap:10px; max-width:320px;">
+                <input type="password" id="adminPinInput" class="field-input" placeholder="Admin PIN එක ඇතුළත් කරන්න (2026)">
+                <button type="button" class="ice-btn small-ice" onclick="unlockAdminInbox()">Unlock Inbox</button>
+            </div>
+
+            <div id="adminInboxContent" style="display:none;">
+                <div class="inbox-tabs">
+                    <button type="button" class="ice-btn small-ice active" id="tabReqBtn" onclick="switchInboxTab('requests')">Film Requests (<span id="reqTotalCount">0</span>)</button>
+                    <button type="button" class="ice-btn small-ice" id="tabRepBtn" onclick="switchInboxTab('reports')">Broken Reports (<span id="repTotalCount">0</span>)</button>
+                    <button type="button" class="ice-btn small-ice" onclick="loadAdminInboxData()">Refresh</button>
+                </div>
+                <div id="inboxItemsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. WELCOME BACK SIGN IN / ACCOUNT MODAL -->
     <div class="modal-backdrop" id="signInModal">
         <div class="modal-card narrow auth-card">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeSignIn()">&times;</span>
@@ -1005,7 +1075,15 @@
     </footer>
 
     <script>
-        // ================= 57 ITEMS DATA (WITH POSTERS, LINKS, DESC & IMDb) =================
+        // ================= LIVE DATABASE CONFIG (FIREBASE REALTIME DB) =================
+        const FIREBASE_DB_URL = "https://cineora-lk-default-rtdb.asia-southeast1.firebasedatabase.app";[cite: 5]
+        const ADMIN_INBOX_PIN = "2026"; // Inbox එක open කරන PIN එක
+
+        function isFirebaseConfigured() {
+            return FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("YOUR-PROJECT-ID");
+        }
+
+        // ================= 57 ITEMS DATA =================
         const moviesData = [
             { id: 1, title: "Home Alone (1990) Sinhala Dubbed", query: "Home Alone 1990", category: "movies", mode: "dub", collection: "", year: "1990", imdb: "7.8/10", poster: "posters/1.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone/Home%20Alone%20(1990)%201080p.mp4.mp4", desc: "නත්තල් නිවාඩුවට පවුලේ අය යද්දී ගෙදර තනිවෙන කෙවින්ගේ සිංහල හඬකැවූ චිත්‍රපටය." },
             { id: 2, title: "Home Alone 2 Sinhala Dubbed", query: "Home Alone 2 Lost in New York", category: "movies", mode: "dub", collection: "", year: "1992", imdb: "6.9/10", poster: "posters/2.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone-2/Home_Alone_2_Lost_in_New_York_1992_1080p.mp4.mp4", desc: "නිව්යෝර්ක් නගරයේ තනිවෙන කෙවින්ගේ අලුත් නත්තල් වික්‍රමය - සිංහල හඬකැවූ." },
@@ -1071,11 +1149,49 @@
         let activeCollection = 'all';
         let currentItem = null;
         let isSignUpMode = false;
+        let currentInboxTab = 'requests';
         let favorites = JSON.parse(localStorage.getItem('cineora_favs') || '[]');
-        let commentsStore = JSON.parse(localStorage.getItem('cineora_comments') || '{}');
+        let localCommentsBackup = JSON.parse(localStorage.getItem('cineora_comments') || '{}');
+        let localRequestsBackup = JSON.parse(localStorage.getItem('cineora_requests') || '[]');
+        let localReportsBackup = JSON.parse(localStorage.getItem('cineora_reports') || '[]');
         let currentUser = JSON.parse(localStorage.getItem('cineora_user') || 'null');
 
-        // ================= RENDER CARDS & GUARANTEED POSTERS =================
+        // ================= FIREBASE REST HELPERS =================
+        async function dbGet(path) {
+            if (!isFirebaseConfigured()) return null;
+            const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`);
+            if (!res.ok) throw new Error("DB Read Failed");
+            return await res.json();
+        }
+
+        async function dbPost(path, payload) {
+            if (!isFirebaseConfigured()) return null;
+            const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error("DB Write Failed");
+            return await res.json();
+        }
+
+        async function dbDelete(path) {
+            if (!isFirebaseConfigured()) return null;
+            const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
+                method: 'DELETE'
+            });
+            if (!res.ok) throw new Error("DB Delete Failed");
+            return true;
+        }
+
+        function formatTimeNow() {
+            return new Date().toLocaleString('en-GB', {
+                year: 'numeric', month: 'short', day: '2-digit',
+                hour: '2-digit', minute: '2-digit'
+            });
+        }
+
+        // ================= RENDER CARDS =================
         const movieGrid = document.getElementById('movieGrid');
 
         function renderGrid() {
@@ -1213,7 +1329,7 @@
             renderGrid();
         }
 
-        // ================= PLAYER, DOWNLOAD, REPORT & COMMENTS =================
+        // ================= PLAYER & DOWNLOAD =================
         const videoModal = document.getElementById('videoModal');
         const moviePlayer = document.getElementById('moviePlayer');
         const videoSource = document.getElementById('videoSource');
@@ -1302,56 +1418,289 @@
             document.body.removeChild(a);
         }
 
-        function reportBrokenLink() {
+        // ================= LIVE GLOBAL COMMENTS =================
+        async function renderComments() {
             if (!currentItem) return;
-            showToast(`"${currentItem.title}" සඳහා Broken Link Report එක සටහන් වුණා.`);
-        }
-
-        function renderComments() {
+            const movieId = currentItem.id;
             const list = document.getElementById('commentList');
-            const listData = commentsStore[currentItem.id] || [];
+            const badge = document.getElementById('dbStatusBadge');
+            list.innerHTML = `<div style="font-size:12.5px; color:#94a3b8;">Loading comments...</div>`;
+
+            let listData = [];
+
+            if (isFirebaseConfigured()) {
+                badge.innerText = "Live Global";
+                try {
+                    const raw = await dbGet(`comments/movie_${movieId}`);
+                    if (raw) {
+                        listData = Object.values(raw).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+                    }
+                } catch (err) {
+                    badge.innerText = "Offline Cache";
+                    listData = localCommentsBackup[movieId] || [];
+                }
+            } else {
+                badge.innerText = "Setup Firebase URL";
+                listData = localCommentsBackup[movieId] || [];
+            }
+
+            if (!currentItem || currentItem.id !== movieId) return;
+
             document.getElementById('commentCount').innerText = listData.length;
             list.innerHTML = '';
+
+            if (listData.length === 0) {
+                list.innerHTML = `<div style="font-size:12.5px; color:#64748b;">තවම comments නැහැ. පළමු comment එක ඔයා දාන්න!</div>`;
+                return;
+            }
+
             listData.forEach(c => {
                 const div = document.createElement('div');
                 div.className = 'comment-item';
-                div.innerHTML = `<div class="comment-author">${escapeHtml(c.name)}</div><div class="comment-msg">${escapeHtml(c.msg)}</div>`;
+                div.innerHTML = `
+                    <div class="comment-top">
+                        <span class="comment-author">${escapeHtml(c.name || 'User')}</span>
+                        <span class="comment-time">${escapeHtml(c.time || '')}</span>
+                    </div>
+                    <div class="comment-msg">${escapeHtml(c.msg || '')}</div>
+                `;
                 list.appendChild(div);
             });
         }
 
-        function addComment(e) {
+        async function addComment(e) {
             e.preventDefault();
             if (!currentItem) return;
             const name = document.getElementById('commentName').value.trim();
             const msg = document.getElementById('commentText').value.trim();
             if (!name || !msg) return;
 
-            if (!commentsStore[currentItem.id]) commentsStore[currentItem.id] = [];
-            commentsStore[currentItem.id].unshift({ name, msg });
-            localStorage.setItem('cineora_comments', JSON.stringify(commentsStore));
+            const btn = document.getElementById('postCommentBtn');
+            btn.disabled = true;
+            btn.innerText = "Posting...";
 
-            document.getElementById('commentText').value = '';
-            renderComments();
-            showToast("Comment එක පළ කළා!");
+            const entry = {
+                name,
+                msg,
+                time: formatTimeNow(),
+                ts: Date.now()
+            };
+
+            try {
+                if (isFirebaseConfigured()) {
+                    await dbPost(`comments/movie_${currentItem.id}`, entry);
+                } else {
+                    if (!localCommentsBackup[currentItem.id]) localCommentsBackup[currentItem.id] = [];
+                    localCommentsBackup[currentItem.id].unshift(entry);
+                    localStorage.setItem('cineora_comments', JSON.stringify(localCommentsBackup));
+                }
+                document.getElementById('commentText').value = '';
+                await renderComments();
+                showToast("Comment එක හැමෝටම පේන විදිහට පළ කළා!");
+            } catch (err) {
+                showToast("Comment එක save කිරීමට නොහැකි වුණා. නැවත උත්සාහ කරන්න.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Post Comment";
+            }
+        }
+
+        // ================= LIVE FILM REQUESTS & BROKEN REPORTS =================
+        function openRequestModal() {
+            if (currentUser && !document.getElementById('reqUserName').value) {
+                document.getElementById('reqUserName').value = currentUser.name;
+            }
+            document.getElementById('requestModal').style.display = 'flex';
+        }
+        function closeRequestModal() { document.getElementById('requestModal').style.display = 'none'; }
+
+        async function submitFilmRequest(e) {
+            e.preventDefault();
+            const userName = document.getElementById('reqUserName').value.trim() || "Visitor";
+            const filmName = document.getElementById('reqFilmName').value.trim();
+            const langType = document.getElementById('reqLangType').value;
+            const note = document.getElementById('reqNote').value.trim();
+            if (!filmName) return;
+
+            const btn = document.getElementById('sendReqBtn');
+            btn.disabled = true;
+            btn.innerText = "Sending...";
+
+            const reqObj = {
+                userName,
+                filmName,
+                langType,
+                note,
+                time: formatTimeNow(),
+                ts: Date.now()
+            };
+
+            try {
+                if (isFirebaseConfigured()) {
+                    await dbPost('requests', reqObj);
+                } else {
+                    localRequestsBackup.unshift({ id: String(Date.now()), ...reqObj });
+                    localStorage.setItem('cineora_requests', JSON.stringify(localRequestsBackup));
+                }
+                closeRequestModal();
+                e.target.reset();
+                showToast(`"${filmName}" Request එක Admin Inbox එකට යැව්වා!`);
+            } catch (err) {
+                showToast("Request එක යැවීමට නොහැකි වුණා.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Send Request";
+            }
+        }
+
+        async function reportBrokenLink() {
+            if (!currentItem) return;
+            const repObj = {
+                movieId: currentItem.id,
+                movieTitle: currentItem.title,
+                link: currentItem.link,
+                reportedBy: currentUser ? currentUser.name : "Visitor",
+                time: formatTimeNow(),
+                ts: Date.now()
+            };
+
+            try {
+                if (isFirebaseConfigured()) {
+                    await dbPost('reports', repObj);
+                } else {
+                    localReportsBackup.unshift({ id: String(Date.now()), ...repObj });
+                    localStorage.setItem('cineora_reports', JSON.stringify(localReportsBackup));
+                }
+                showToast(`"${currentItem.title}" Broken Link Report එක Admin Inbox එකට යැව්වා.`);
+            } catch (err) {
+                showToast("Report එක යැවීමට නොහැකි වුණා.");
+            }
+        }
+
+        // ================= ADMIN INBOX VIEWER =================
+        let cachedRequestsList = [];
+        let cachedReportsList = [];
+
+        function openAdminInbox() {
+            document.getElementById('adminInboxModal').style.display = 'flex';
+            if (sessionStorage.getItem('cineora_admin_unlocked') === '1') {
+                document.getElementById('adminPinGate').style.display = 'none';
+                document.getElementById('adminInboxContent').style.display = 'block';
+                loadAdminInboxData();
+            }
+        }
+
+        function closeAdminInbox() {
+            document.getElementById('adminInboxModal').style.display = 'none';
+        }
+
+        function unlockAdminInbox() {
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === ADMIN_INBOX_PIN) {
+                sessionStorage.setItem('cineora_admin_unlocked', '1');
+                document.getElementById('adminPinGate').style.display = 'none';
+                document.getElementById('adminInboxContent').style.display = 'block';
+                loadAdminInboxData();
+            } else {
+                showToast("වැරදි Admin PIN එකක්!");
+            }
+        }
+
+        async function loadAdminInboxData() {
+            const container = document.getElementById('inboxItemsContainer');
+            container.innerHTML = `<div style="color:#94a3b8; font-size:13px;">Loading inbox...</div>`;
+
+            if (isFirebaseConfigured()) {
+                try {
+                    const [reqRaw, repRaw] = await Promise.all([dbGet('requests'), dbGet('reports')]);
+                    cachedRequestsList = reqRaw
+                        ? Object.entries(reqRaw).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.ts || 0) - (a.ts || 0))
+                        : [];
+                    cachedReportsList = repRaw
+                        ? Object.entries(repRaw).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.ts || 0) - (a.ts || 0))
+                        : [];
+                } catch (err) {
+                    container.innerHTML = `<div style="color:#fda4af; font-size:13px;">Database connect වීමේ දෝෂයක්. Firebase URL එක පරීක්ෂා කරන්න.</div>`;
+                    return;
+                }
+            } else {
+                cachedRequestsList = localRequestsBackup.map(x => ({ key: x.id, ...x }));
+                cachedReportsList = localReportsBackup.map(x => ({ key: x.id, ...x }));
+            }
+
+            document.getElementById('reqTotalCount').innerText = cachedRequestsList.length;
+            document.getElementById('repTotalCount').innerText = cachedReportsList.length;
+            renderInboxItems();
+        }
+
+        function switchInboxTab(tab) {
+            currentInboxTab = tab;
+            document.getElementById('tabReqBtn').classList.toggle('active', tab === 'requests');
+            document.getElementById('tabRepBtn').classList.toggle('active', tab === 'reports');
+            renderInboxItems();
+        }
+
+        function renderInboxItems() {
+            const container = document.getElementById('inboxItemsContainer');
+            container.innerHTML = '';
+
+            if (currentInboxTab === 'requests') {
+                if (cachedRequestsList.length === 0) {
+                    container.innerHTML = `<div style="color:#64748b; font-size:13px;">තවම Film Requests කිසිවක් නැහැ.</div>`;
+                    return;
+                }
+                cachedRequestsList.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'inbox-item';
+                    div.innerHTML = `
+                        <div>
+                            <div style="font-weight:700; color:#7dd3fc; font-size:14px;">${escapeHtml(item.filmName)} <span style="font-size:11px; color:#fde047;">(${escapeHtml(item.langType || '')})</span></div>
+                            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">By: ${escapeHtml(item.userName || 'Visitor')} • ${escapeHtml(item.time || '')}</div>
+                            ${item.note ? `<div style="font-size:12.5px; color:#e2e8f0; margin-top:5px;">Note: ${escapeHtml(item.note)}</div>` : ''}
+                        </div>
+                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('requests', '${item.key}')">Delete</button>
+                    `;
+                    container.appendChild(div);
+                });
+            } else {
+                if (cachedReportsList.length === 0) {
+                    container.innerHTML = `<div style="color:#64748b; font-size:13px;">තවම Broken Link Reports කිසිවක් නැහැ.</div>`;
+                    return;
+                }
+                cachedReportsList.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'inbox-item';
+                    div.innerHTML = `
+                        <div>
+                            <div style="font-weight:700; color:#fda4af; font-size:14px;">${escapeHtml(item.movieTitle)}</div>
+                            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">Reported by: ${escapeHtml(item.reportedBy || 'Visitor')} • ${escapeHtml(item.time || '')}</div>
+                        </div>
+                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('reports', '${item.key}')">Delete</button>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+        }
+
+        async function deleteInboxItem(collectionName, key) {
+            if (isFirebaseConfigured()) {
+                await dbDelete(`${collectionName}/${key}`);
+            } else if (collectionName === 'requests') {
+                localRequestsBackup = localRequestsBackup.filter(x => x.id !== key);
+                localStorage.setItem('cineora_requests', JSON.stringify(localRequestsBackup));
+            } else {
+                localReportsBackup = localReportsBackup.filter(x => x.id !== key);
+                localStorage.setItem('cineora_reports', JSON.stringify(localReportsBackup));
+            }
+            showToast("Item එක ඉවත් කළා.");
+            loadAdminInboxData();
         }
 
         function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
-        // ================= REQUEST & PERSISTENT SIGN IN =================
-        function openRequestModal() { document.getElementById('requestModal').style.display = 'flex'; }
-        function closeRequestModal() { document.getElementById('requestModal').style.display = 'none'; }
-
-        function submitFilmRequest(e) {
-            e.preventDefault();
-            const name = document.getElementById('reqFilmName').value.trim();
-            closeRequestModal();
-            e.target.reset();
-            showToast(`"${name}" Request එක භාරගත්තා!`);
-        }
-
+        // ================= PERSISTENT SIGN IN =================
         function handleAuthButtonClick() {
             openSignIn();
         }
@@ -1470,7 +1819,6 @@
             }
         }
 
-        // Restore saved session immediately on page load
         applyUserToUI();
 
         function showToast(msg) {
@@ -1496,7 +1844,6 @@
             setTimeout(hideIntroScreen, 2200);
         });
 
-        // Safety fallback so intro never stays stuck
         setTimeout(hideIntroScreen, 3500);
 
         const canvas = document.getElementById('snow-canvas');
@@ -1529,6 +1876,7 @@
         window.onclick = function(e) {
             if (e.target === document.getElementById('videoModal')) closePlayer();
             if (e.target === document.getElementById('requestModal')) closeRequestModal();
+            if (e.target === document.getElementById('adminInboxModal')) closeAdminInbox();
             if (e.target === document.getElementById('signInModal')) closeSignIn();
         };
     </script>
