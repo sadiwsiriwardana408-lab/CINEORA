@@ -712,11 +712,11 @@
         .comments-box { margin-top: 16px; }
         .comments-box h4 { font-size: 15px; color: #e0f2fe; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
 
-        .live-pill {
+        .email-pill {
             font-size: 11px;
-            background: rgba(34, 197, 94, 0.2);
-            border: 1px solid rgba(74, 222, 128, 0.5);
-            color: #86efac;
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            color: #bae6fd;
             padding: 2px 9px;
             border-radius: 12px;
         }
@@ -762,7 +762,7 @@
         .comment-time { font-size: 11px; color: #64748b; }
         .comment-msg { font-size: 13.5px; color: #e2e8f0; line-height: 1.45; }
 
-        /* Admin Inbox Tabs & Cards */
+        /* Inbox / Log Modal Tabs & Cards */
         .inbox-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
         .inbox-item {
             background: rgba(255, 255, 255, 0.05);
@@ -860,7 +860,7 @@
         <div class="hero-content">
             <span class="badge">Merry Christmas • CINEORA LK Final Edition</span>
             <h1>Sinhala Dubbed & Subbed Cinema</h1>
-            <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Collections, Favorites, IMDb Ratings, සහ Live Comments සමඟින්.</p>
+            <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Collections, Favorites, IMDb Ratings, සහ Comments සමඟින්.</p>
             <a href="#catalog" class="ice-btn" style="padding:11px 24px;">Explore Catalog</a>
         </div>
     </section>
@@ -895,7 +895,7 @@
         <div class="movie-grid" id="movieGrid"></div>
     </div>
 
-    <!-- 6. PLAYER + DOWNLOAD + REPORT + LIVE COMMENTS MODAL -->
+    <!-- 6. PLAYER + DOWNLOAD + REPORT + COMMENTS MODAL -->
     <div class="modal-backdrop" id="videoModal">
         <div class="modal-card">
             <div class="modal-head">
@@ -940,14 +940,14 @@
 
                 <div class="action-strip">
                     <span>MKV/HEVC ෆයිල් browser එකේ play නොවුනොත් download කර VLC එකෙන් බලන්න.</span>
-                    <button class="ice-btn small-ice" onclick="reportBrokenLink()">Report Broken Link</button>
+                    <button class="ice-btn small-ice" id="reportBrokenBtn" onclick="reportBrokenLink()">Report Broken Link</button>
                 </div>
 
-                <!-- Live Comments Box -->
+                <!-- Comments Box -->
                 <div class="comments-box">
                     <h4>
                         <span>Comments (<span id="commentCount">0</span>)</span>
-                        <span class="live-pill" id="dbStatusBadge">Live Sync</span>
+                        <span class="email-pill">Email Alerts Active</span>
                     </h4>
                     <form class="comment-form" onsubmit="addComment(event)">
                         <input type="text" id="commentName" class="field-input" placeholder="ඔයාගේ නම" required>
@@ -978,26 +978,18 @@
         </div>
     </div>
 
-    <!-- 8. ADMIN INBOX MODAL (REQUESTS + BROKEN REPORTS) -->
+    <!-- 8. INBOX MODAL (REQUESTS + BROKEN REPORTS LOG) -->
     <div class="modal-backdrop" id="adminInboxModal">
         <div class="modal-card medium">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeAdminInbox()">&times;</span>
-            <h3 style="margin-bottom:6px;">CINEORA LK — Requests & Reports Inbox</h3>
-            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:16px;">Users ලා එවපු Film Requests සහ Broken Link Reports මෙතනින් බලන්න.</p>
+            <h3 style="margin-bottom:6px;">CINEORA LK — Requests & Reports Log</h3>
+            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:16px;">සෑම Request එකක්ම සහ Broken Report එකක්ම ඔයාගේ Gmail එකටත් එනවා; මෙතනින්ද බලන්න පුළුවන්.</p>
 
-            <div id="adminPinGate" style="display:flex; flex-direction:column; gap:10px; max-width:320px;">
-                <input type="password" id="adminPinInput" class="field-input" placeholder="Admin PIN එක ඇතුළත් කරන්න (2026)">
-                <button type="button" class="ice-btn small-ice" onclick="unlockAdminInbox()">Unlock Inbox</button>
+            <div class="inbox-tabs">
+                <button type="button" class="ice-btn small-ice active" id="tabReqBtn" onclick="switchInboxTab('requests')">Film Requests (<span id="reqTotalCount">0</span>)</button>
+                <button type="button" class="ice-btn small-ice" id="tabRepBtn" onclick="switchInboxTab('reports')">Broken Reports (<span id="repTotalCount">0</span>)</button>
             </div>
-
-            <div id="adminInboxContent" style="display:none;">
-                <div class="inbox-tabs">
-                    <button type="button" class="ice-btn small-ice active" id="tabReqBtn" onclick="switchInboxTab('requests')">Film Requests (<span id="reqTotalCount">0</span>)</button>
-                    <button type="button" class="ice-btn small-ice" id="tabRepBtn" onclick="switchInboxTab('reports')">Broken Reports (<span id="repTotalCount">0</span>)</button>
-                    <button type="button" class="ice-btn small-ice" onclick="loadAdminInboxData()">Refresh</button>
-                </div>
-                <div id="inboxItemsContainer"></div>
-            </div>
+            <div id="inboxItemsContainer"></div>
         </div>
     </div>
 
@@ -1075,12 +1067,39 @@
     </footer>
 
     <script>
-        // ================= LIVE DATABASE CONFIG (FIREBASE REALTIME DB) =================
-        const FIREBASE_DB_URL = "https://cineora-lk-default-rtdb.asia-southeast1.firebasedatabase.app";[cite: 5]
-        const ADMIN_INBOX_PIN = "2026"; // Inbox එක open කරන PIN එක
+        // ================= WEB3FORMS CONFIG =================
+        const WEB3FORMS_ACCESS_KEY = "847e649d-5057-473b-ad4a-e44dfb17a08a";
+        const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
-        function isFirebaseConfigured() {
-            return FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("YOUR-PROJECT-ID");
+        async function sendEmailNotification(subject, fields) {
+            if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("YOUR_WEB3FORMS")) {
+                return false;
+            }
+            const res = await fetch(WEB3FORMS_ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_ACCESS_KEY,
+                    subject: subject,
+                    from_name: "CINEORA LK Website",
+                    ...fields
+                })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.message || "Web3Forms error");
+            }
+            return true;
+        }
+
+        function formatTimeNow() {
+            return new Date().toLocaleString('en-GB', {
+                year: 'numeric', month: 'short', day: '2-digit',
+                hour: '2-digit', minute: '2-digit'
+            });
         }
 
         // ================= 57 ITEMS DATA =================
@@ -1151,45 +1170,10 @@
         let isSignUpMode = false;
         let currentInboxTab = 'requests';
         let favorites = JSON.parse(localStorage.getItem('cineora_favs') || '[]');
-        let localCommentsBackup = JSON.parse(localStorage.getItem('cineora_comments') || '{}');
-        let localRequestsBackup = JSON.parse(localStorage.getItem('cineora_requests') || '[]');
-        let localReportsBackup = JSON.parse(localStorage.getItem('cineora_reports') || '[]');
+        let localComments = JSON.parse(localStorage.getItem('cineora_comments') || '{}');
+        let localRequests = JSON.parse(localStorage.getItem('cineora_requests') || '[]');
+        let localReports = JSON.parse(localStorage.getItem('cineora_reports') || '[]');
         let currentUser = JSON.parse(localStorage.getItem('cineora_user') || 'null');
-
-        // ================= FIREBASE REST HELPERS =================
-        async function dbGet(path) {
-            if (!isFirebaseConfigured()) return null;
-            const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`);
-            if (!res.ok) throw new Error("DB Read Failed");
-            return await res.json();
-        }
-
-        async function dbPost(path, payload) {
-            if (!isFirebaseConfigured()) return null;
-            const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error("DB Write Failed");
-            return await res.json();
-        }
-
-        async function dbDelete(path) {
-            if (!isFirebaseConfigured()) return null;
-            const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
-                method: 'DELETE'
-            });
-            if (!res.ok) throw new Error("DB Delete Failed");
-            return true;
-        }
-
-        function formatTimeNow() {
-            return new Date().toLocaleString('en-GB', {
-                year: 'numeric', month: 'short', day: '2-digit',
-                hour: '2-digit', minute: '2-digit'
-            });
-        }
 
         // ================= RENDER CARDS =================
         const movieGrid = document.getElementById('movieGrid');
@@ -1418,35 +1402,12 @@
             document.body.removeChild(a);
         }
 
-        // ================= LIVE GLOBAL COMMENTS =================
-        async function renderComments() {
+        // ================= COMMENTS + EMAIL ALERT =================
+        function renderComments() {
             if (!currentItem) return;
-            const movieId = currentItem.id;
-            const list = document.getElementById('commentList');
-            const badge = document.getElementById('dbStatusBadge');
-            list.innerHTML = `<div style="font-size:12.5px; color:#94a3b8;">Loading comments...</div>`;
-
-            let listData = [];
-
-            if (isFirebaseConfigured()) {
-                badge.innerText = "Live Global";
-                try {
-                    const raw = await dbGet(`comments/movie_${movieId}`);
-                    if (raw) {
-                        listData = Object.values(raw).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-                    }
-                } catch (err) {
-                    badge.innerText = "Offline Cache";
-                    listData = localCommentsBackup[movieId] || [];
-                }
-            } else {
-                badge.innerText = "Setup Firebase URL";
-                listData = localCommentsBackup[movieId] || [];
-            }
-
-            if (!currentItem || currentItem.id !== movieId) return;
-
+            const listData = localComments[currentItem.id] || [];
             document.getElementById('commentCount').innerText = listData.length;
+            const list = document.getElementById('commentList');
             list.innerHTML = '';
 
             if (listData.length === 0) {
@@ -1459,10 +1420,10 @@
                 div.className = 'comment-item';
                 div.innerHTML = `
                     <div class="comment-top">
-                        <span class="comment-author">${escapeHtml(c.name || 'User')}</span>
-                        <span class="comment-time">${escapeHtml(c.time || '')}</span>
+                        <span class="comment-author">${escapeHtml(c.name)}</span>
+                        <span class="comment-time">${escapeHtml(c.time)}</span>
                     </div>
-                    <div class="comment-msg">${escapeHtml(c.msg || '')}</div>
+                    <div class="comment-msg">${escapeHtml(c.msg)}</div>
                 `;
                 list.appendChild(div);
             });
@@ -1479,33 +1440,32 @@
             btn.disabled = true;
             btn.innerText = "Posting...";
 
-            const entry = {
-                name,
-                msg,
-                time: formatTimeNow(),
-                ts: Date.now()
-            };
+            const timeStr = formatTimeNow();
+            if (!localComments[currentItem.id]) localComments[currentItem.id] = [];
+            localComments[currentItem.id].unshift({ name, msg, time: timeStr });
+            localStorage.setItem('cineora_comments', JSON.stringify(localComments));
+
+            document.getElementById('commentText').value = '';
+            renderComments();
 
             try {
-                if (isFirebaseConfigured()) {
-                    await dbPost(`comments/movie_${currentItem.id}`, entry);
-                } else {
-                    if (!localCommentsBackup[currentItem.id]) localCommentsBackup[currentItem.id] = [];
-                    localCommentsBackup[currentItem.id].unshift(entry);
-                    localStorage.setItem('cineora_comments', JSON.stringify(localCommentsBackup));
-                }
-                document.getElementById('commentText').value = '';
-                await renderComments();
-                showToast("Comment එක හැමෝටම පේන විදිහට පළ කළා!");
+                await sendEmailNotification(`CINEORA LK New Comment: ${currentItem.title}`, {
+                    type: "New Comment",
+                    movie_title: currentItem.title,
+                    commenter_name: name,
+                    comment_message: msg,
+                    time: timeStr
+                });
+                showToast("Comment එක පළ කළා & Email එකට alert එකක් යැව්වා!");
             } catch (err) {
-                showToast("Comment එක save කිරීමට නොහැකි වුණා. නැවත උත්සාහ කරන්න.");
+                showToast("Comment එක save කළා.");
             } finally {
                 btn.disabled = false;
                 btn.innerText = "Post Comment";
             }
         }
 
-        // ================= LIVE FILM REQUESTS & BROKEN REPORTS =================
+        // ================= FILM REQUESTS & BROKEN REPORTS -> EMAIL =================
         function openRequestModal() {
             if (currentUser && !document.getElementById('reqUserName').value) {
                 document.getElementById('reqUserName').value = currentUser.name;
@@ -1526,27 +1486,34 @@
             btn.disabled = true;
             btn.innerText = "Sending...";
 
-            const reqObj = {
+            const timeStr = formatTimeNow();
+            const reqEntry = {
+                id: String(Date.now()),
                 userName,
                 filmName,
                 langType,
                 note,
-                time: formatTimeNow(),
-                ts: Date.now()
+                time: timeStr
             };
+            localRequests.unshift(reqEntry);
+            localStorage.setItem('cineora_requests', JSON.stringify(localRequests));
 
             try {
-                if (isFirebaseConfigured()) {
-                    await dbPost('requests', reqObj);
-                } else {
-                    localRequestsBackup.unshift({ id: String(Date.now()), ...reqObj });
-                    localStorage.setItem('cineora_requests', JSON.stringify(localRequestsBackup));
-                }
+                await sendEmailNotification(`CINEORA LK Film Request: ${filmName}`, {
+                    type: "Film / Cartoon Request",
+                    requested_film: filmName,
+                    language_type: langType,
+                    requested_by: userName,
+                    note: note || "None",
+                    time: timeStr
+                });
                 closeRequestModal();
                 e.target.reset();
-                showToast(`"${filmName}" Request එක Admin Inbox එකට යැව්වා!`);
+                showToast(`"${filmName}" Request එක ඔයාගේ Gmail එකට යැව්වා!`);
             } catch (err) {
-                showToast("Request එක යැවීමට නොහැකි වුණා.");
+                closeRequestModal();
+                e.target.reset();
+                showToast(`"${filmName}" Request එක save කළා (Email network check කරන්න).`);
             } finally {
                 btn.disabled = false;
                 btn.innerText = "Send Request";
@@ -1555,101 +1522,68 @@
 
         async function reportBrokenLink() {
             if (!currentItem) return;
-            const repObj = {
-                movieId: currentItem.id,
+            const btn = document.getElementById('reportBrokenBtn');
+            btn.disabled = true;
+            btn.innerText = "Sending...";
+
+            const timeStr = formatTimeNow();
+            const reportedBy = currentUser ? currentUser.name : "Visitor";
+            const repEntry = {
+                id: String(Date.now()),
                 movieTitle: currentItem.title,
                 link: currentItem.link,
-                reportedBy: currentUser ? currentUser.name : "Visitor",
-                time: formatTimeNow(),
-                ts: Date.now()
+                reportedBy,
+                time: timeStr
             };
+            localReports.unshift(repEntry);
+            localStorage.setItem('cineora_reports', JSON.stringify(localReports));
 
             try {
-                if (isFirebaseConfigured()) {
-                    await dbPost('reports', repObj);
-                } else {
-                    localReportsBackup.unshift({ id: String(Date.now()), ...repObj });
-                    localStorage.setItem('cineora_reports', JSON.stringify(localReportsBackup));
-                }
-                showToast(`"${currentItem.title}" Broken Link Report එක Admin Inbox එකට යැව්වා.`);
+                await sendEmailNotification(`CINEORA LK Broken Link Report: ${currentItem.title}`, {
+                    type: "Broken Link Report",
+                    movie_title: currentItem.title,
+                    broken_link: currentItem.link,
+                    reported_by: reportedBy,
+                    time: timeStr
+                });
+                showToast(`"${currentItem.title}" Broken Link Report එක Gmail එකට යැව්වා!`);
             } catch (err) {
-                showToast("Report එක යැවීමට නොහැකි වුණා.");
+                showToast(`"${currentItem.title}" Report එක save කළා.`);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Report Broken Link";
             }
         }
 
-        // ================= ADMIN INBOX VIEWER =================
-        let cachedRequestsList = [];
-        let cachedReportsList = [];
-
+        // ================= INBOX LOG VIEWER =================
         function openAdminInbox() {
             document.getElementById('adminInboxModal').style.display = 'flex';
-            if (sessionStorage.getItem('cineora_admin_unlocked') === '1') {
-                document.getElementById('adminPinGate').style.display = 'none';
-                document.getElementById('adminInboxContent').style.display = 'block';
-                loadAdminInboxData();
-            }
+            loadInboxCountsAndRender();
         }
 
         function closeAdminInbox() {
             document.getElementById('adminInboxModal').style.display = 'none';
         }
 
-        function unlockAdminInbox() {
-            const pin = document.getElementById('adminPinInput').value.trim();
-            if (pin === ADMIN_INBOX_PIN) {
-                sessionStorage.setItem('cineora_admin_unlocked', '1');
-                document.getElementById('adminPinGate').style.display = 'none';
-                document.getElementById('adminInboxContent').style.display = 'block';
-                loadAdminInboxData();
-            } else {
-                showToast("වැරදි Admin PIN එකක්!");
-            }
-        }
-
-        async function loadAdminInboxData() {
-            const container = document.getElementById('inboxItemsContainer');
-            container.innerHTML = `<div style="color:#94a3b8; font-size:13px;">Loading inbox...</div>`;
-
-            if (isFirebaseConfigured()) {
-                try {
-                    const [reqRaw, repRaw] = await Promise.all([dbGet('requests'), dbGet('reports')]);
-                    cachedRequestsList = reqRaw
-                        ? Object.entries(reqRaw).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.ts || 0) - (a.ts || 0))
-                        : [];
-                    cachedReportsList = repRaw
-                        ? Object.entries(repRaw).map(([key, val]) => ({ key, ...val })).sort((a, b) => (b.ts || 0) - (a.ts || 0))
-                        : [];
-                } catch (err) {
-                    container.innerHTML = `<div style="color:#fda4af; font-size:13px;">Database connect වීමේ දෝෂයක්. Firebase URL එක පරීක්ෂා කරන්න.</div>`;
-                    return;
-                }
-            } else {
-                cachedRequestsList = localRequestsBackup.map(x => ({ key: x.id, ...x }));
-                cachedReportsList = localReportsBackup.map(x => ({ key: x.id, ...x }));
-            }
-
-            document.getElementById('reqTotalCount').innerText = cachedRequestsList.length;
-            document.getElementById('repTotalCount').innerText = cachedReportsList.length;
-            renderInboxItems();
-        }
-
         function switchInboxTab(tab) {
             currentInboxTab = tab;
             document.getElementById('tabReqBtn').classList.toggle('active', tab === 'requests');
             document.getElementById('tabRepBtn').classList.toggle('active', tab === 'reports');
-            renderInboxItems();
+            loadInboxCountsAndRender();
         }
 
-        function renderInboxItems() {
+        function loadInboxCountsAndRender() {
+            document.getElementById('reqTotalCount').innerText = localRequests.length;
+            document.getElementById('repTotalCount').innerText = localReports.length;
             const container = document.getElementById('inboxItemsContainer');
             container.innerHTML = '';
 
             if (currentInboxTab === 'requests') {
-                if (cachedRequestsList.length === 0) {
-                    container.innerHTML = `<div style="color:#64748b; font-size:13px;">තවම Film Requests කිසිවක් නැහැ.</div>`;
+                if (localRequests.length === 0) {
+                    container.innerHTML = `<div style="color:#64748b; font-size:13px;">මේ browser එකේ saved Film Requests නැහැ. (සියලුම requests ඔයාගේ Gmail එකට එනවා).</div>`;
                     return;
                 }
-                cachedRequestsList.forEach(item => {
+                localRequests.forEach(item => {
                     const div = document.createElement('div');
                     div.className = 'inbox-item';
                     div.innerHTML = `
@@ -1658,16 +1592,16 @@
                             <div style="font-size:12px; color:#94a3b8; margin-top:2px;">By: ${escapeHtml(item.userName || 'Visitor')} • ${escapeHtml(item.time || '')}</div>
                             ${item.note ? `<div style="font-size:12.5px; color:#e2e8f0; margin-top:5px;">Note: ${escapeHtml(item.note)}</div>` : ''}
                         </div>
-                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('requests', '${item.key}')">Delete</button>
+                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('requests', '${item.id}')">Delete</button>
                     `;
                     container.appendChild(div);
                 });
             } else {
-                if (cachedReportsList.length === 0) {
-                    container.innerHTML = `<div style="color:#64748b; font-size:13px;">තවම Broken Link Reports කිසිවක් නැහැ.</div>`;
+                if (localReports.length === 0) {
+                    container.innerHTML = `<div style="color:#64748b; font-size:13px;">මේ browser එකේ saved Broken Reports නැහැ. (සියලුම reports ඔයාගේ Gmail එකට එනවා).</div>`;
                     return;
                 }
-                cachedReportsList.forEach(item => {
+                localReports.forEach(item => {
                     const div = document.createElement('div');
                     div.className = 'inbox-item';
                     div.innerHTML = `
@@ -1675,25 +1609,22 @@
                             <div style="font-weight:700; color:#fda4af; font-size:14px;">${escapeHtml(item.movieTitle)}</div>
                             <div style="font-size:12px; color:#94a3b8; margin-top:2px;">Reported by: ${escapeHtml(item.reportedBy || 'Visitor')} • ${escapeHtml(item.time || '')}</div>
                         </div>
-                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('reports', '${item.key}')">Delete</button>
+                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('reports', '${item.id}')">Delete</button>
                     `;
                     container.appendChild(div);
                 });
             }
         }
 
-        async function deleteInboxItem(collectionName, key) {
-            if (isFirebaseConfigured()) {
-                await dbDelete(`${collectionName}/${key}`);
-            } else if (collectionName === 'requests') {
-                localRequestsBackup = localRequestsBackup.filter(x => x.id !== key);
-                localStorage.setItem('cineora_requests', JSON.stringify(localRequestsBackup));
+        function deleteInboxItem(type, id) {
+            if (type === 'requests') {
+                localRequests = localRequests.filter(x => x.id !== id);
+                localStorage.setItem('cineora_requests', JSON.stringify(localRequests));
             } else {
-                localReportsBackup = localReportsBackup.filter(x => x.id !== key);
-                localStorage.setItem('cineora_reports', JSON.stringify(localReportsBackup));
+                localReports = localReports.filter(x => x.id !== id);
+                localStorage.setItem('cineora_reports', JSON.stringify(localReports));
             }
-            showToast("Item එක ඉවත් කළා.");
-            loadAdminInboxData();
+            loadInboxCountsAndRender();
         }
 
         function escapeHtml(str) {
