@@ -714,9 +714,9 @@
 
         .email-pill {
             font-size: 11px;
-            background: rgba(56, 189, 248, 0.18);
-            border: 1px solid rgba(125, 211, 252, 0.45);
-            color: #bae6fd;
+            background: rgba(34, 197, 94, 0.18);
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            color: #86efac;
             padding: 2px 9px;
             border-radius: 12px;
         }
@@ -860,7 +860,7 @@
         <div class="hero-content">
             <span class="badge">Merry Christmas • CINEORA LK Final Edition</span>
             <h1>Sinhala Dubbed & Subbed Cinema</h1>
-            <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Collections, Favorites, IMDb Ratings, සහ Comments සමඟින්.</p>
+            <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Collections, Favorites, IMDb Ratings, සහ Global Comments සමඟින්.</p>
             <a href="#catalog" class="ice-btn" style="padding:11px 24px;">Explore Catalog</a>
         </div>
     </section>
@@ -895,7 +895,7 @@
         <div class="movie-grid" id="movieGrid"></div>
     </div>
 
-    <!-- 6. PLAYER + DOWNLOAD + REPORT + COMMENTS MODAL -->
+    <!-- 6. PLAYER + DOWNLOAD + REPORT + GLOBAL COMMENTS MODAL -->
     <div class="modal-backdrop" id="videoModal">
         <div class="modal-card">
             <div class="modal-head">
@@ -943,11 +943,11 @@
                     <button class="ice-btn small-ice" id="reportBrokenBtn" onclick="reportBrokenLink()">Report Broken Link</button>
                 </div>
 
-                <!-- Comments Box -->
+                <!-- Global Comments Box -->
                 <div class="comments-box">
                     <h4>
                         <span>Comments (<span id="commentCount">0</span>)</span>
-                        <span class="email-pill">Email Alerts Active</span>
+                        <span class="email-pill" id="commentSyncBadge">Google Sheet Sync</span>
                     </h4>
                     <form class="comment-form" onsubmit="addComment(event)">
                         <input type="text" id="commentName" class="field-input" placeholder="ඔයාගේ නම" required>
@@ -1067,9 +1067,10 @@
     </footer>
 
     <script>
-        // ================= WEB3FORMS CONFIG =================
+        // ================= WEB3FORMS + GOOGLE SHEET GLOBAL COMMENTS CONFIG =================
         const WEB3FORMS_ACCESS_KEY = "847e649d-5057-473b-ad4a-e44dfb17a08a";
         const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+        const GOOGLE_COMMENTS_URL = "https://script.google.com/macros/s/AKfycby8MTPiA6EYjMMGwGgH23F9jv5yKjM8wiZxhoyI_LEZeMcXhznV-W8yaqIlbdyFZx3s/exec";
 
         async function sendEmailNotification(subject, fields) {
             if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("YOUR_WEB3FORMS")) {
@@ -1402,15 +1403,13 @@
             document.body.removeChild(a);
         }
 
-        // ================= COMMENTS + EMAIL ALERT =================
-        function renderComments() {
-            if (!currentItem) return;
-            const listData = localComments[currentItem.id] || [];
+        // ================= GLOBAL COMMENTS (GOOGLE SHEET) + EMAIL ALERT =================
+        function renderCommentItems(listData) {
             document.getElementById('commentCount').innerText = listData.length;
             const list = document.getElementById('commentList');
             list.innerHTML = '';
 
-            if (listData.length === 0) {
+            if (!listData || listData.length === 0) {
                 list.innerHTML = `<div style="font-size:12.5px; color:#64748b;">තවම comments නැහැ. පළමු comment එක ඔයා දාන්න!</div>`;
                 return;
             }
@@ -1420,18 +1419,52 @@
                 div.className = 'comment-item';
                 div.innerHTML = `
                     <div class="comment-top">
-                        <span class="comment-author">${escapeHtml(c.name)}</span>
-                        <span class="comment-time">${escapeHtml(c.time)}</span>
+                        <span class="comment-author">${escapeHtml(c.name || 'User')}</span>
+                        <span class="comment-time">${escapeHtml(c.time || '')}</span>
                     </div>
-                    <div class="comment-msg">${escapeHtml(c.msg)}</div>
+                    <div class="comment-msg">${escapeHtml(c.msg || '')}</div>
                 `;
                 list.appendChild(div);
             });
         }
 
+        async function renderComments() {
+            if (!currentItem) return;
+            const movieId = currentItem.id;
+            const badge = document.getElementById('commentSyncBadge');
+            const localList = localComments[movieId] || [];
+            renderCommentItems(localList);
+
+            if (!GOOGLE_COMMENTS_URL || GOOGLE_COMMENTS_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+                badge.innerText = "Local Only";
+                return;
+            }
+
+            badge.innerText = "Syncing...";
+            try {
+                const res = await fetch(`${GOOGLE_COMMENTS_URL}?movieId=${encodeURIComponent(movieId)}&t=${Date.now()}`);
+                const data = await res.json();
+                if (!currentItem || currentItem.id !== movieId) return;
+
+                if (data && Array.isArray(data.comments)) {
+                    localComments[movieId] = data.comments;
+                    localStorage.setItem('cineora_comments', JSON.stringify(localComments));
+                    renderCommentItems(data.comments);
+                    badge.innerText = "Global Live";
+                } else {
+                    badge.innerText = "Sheet Ready";
+                }
+            } catch (err) {
+                if (!currentItem || currentItem.id !== movieId) return;
+                badge.innerText = "Cached View";
+            }
+        }
+
         async function addComment(e) {
             e.preventDefault();
             if (!currentItem) return;
+            const movieId = currentItem.id;
+            const movieTitle = currentItem.title;
             const name = document.getElementById('commentName').value.trim();
             const msg = document.getElementById('commentText').value.trim();
             if (!name || !msg) return;
@@ -1441,22 +1474,43 @@
             btn.innerText = "Posting...";
 
             const timeStr = formatTimeNow();
-            if (!localComments[currentItem.id]) localComments[currentItem.id] = [];
-            localComments[currentItem.id].unshift({ name, msg, time: timeStr });
-            localStorage.setItem('cineora_comments', JSON.stringify(localComments));
+            const newComment = { name, msg, time: timeStr };
 
+            if (!localComments[movieId]) localComments[movieId] = [];
+            localComments[movieId].unshift(newComment);
+            localStorage.setItem('cineora_comments', JSON.stringify(localComments));
             document.getElementById('commentText').value = '';
-            renderComments();
+            renderCommentItems(localComments[movieId]);
 
             try {
-                await sendEmailNotification(`CINEORA LK New Comment: ${currentItem.title}`, {
+                if (GOOGLE_COMMENTS_URL && !GOOGLE_COMMENTS_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+                    await fetch(GOOGLE_COMMENTS_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            movieId: movieId,
+                            name: name,
+                            msg: msg,
+                            time: timeStr
+                        })
+                    });
+                }
+
+                sendEmailNotification(`CINEORA LK New Comment: ${movieTitle}`, {
                     type: "New Comment",
-                    movie_title: currentItem.title,
+                    movie_title: movieTitle,
                     commenter_name: name,
                     comment_message: msg,
                     time: timeStr
-                });
-                showToast("Comment එක පළ කළා & Email එකට alert එකක් යැව්වා!");
+                }).catch(() => {});
+
+                showToast("Comment එක Global Sheet එකේ save කළා!");
+                setTimeout(() => {
+                    if (currentItem && currentItem.id === movieId) {
+                        renderComments();
+                    }
+                }, 1200);
             } catch (err) {
                 showToast("Comment එක save කළා.");
             } finally {
