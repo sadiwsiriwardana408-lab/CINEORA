@@ -7,8 +7,17 @@
     <meta name="description" content="CINEORA LK - Watch and download Sinhala dubbed and Sinhala subtitled movies and cartoons online.">
     <link rel="icon" type="image/jpeg" sizes="192x192" href="logo.jpeg">
     <link rel="apple-touch-icon" href="logo.jpeg">
+    <!-- Plyr Cinema Video Player CSS -->
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --plyr-color-main: #38bdf8;
+            --plyr-video-background: #000000;
+            --plyr-menu-background: rgba(15, 23, 42, 0.95);
+            --plyr-menu-color: #f8fafc;
+        }
 
         * {
             margin: 0;
@@ -622,7 +631,7 @@
             border-bottom: 1px solid rgba(186, 230, 253, 0.2);
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 20;
         }
 
         .close-x {
@@ -641,7 +650,11 @@
             position: relative;
         }
 
-        .video-box video { width: 100%; height: 100%; outline: none; }
+        .video-box .plyr, .video-box video {
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
 
         .stream-fallback-box {
             display: none;
@@ -654,12 +667,13 @@
             text-align: center;
             padding: 20px;
             gap: 12px;
+            z-index: 15;
         }
 
         .stream-fallback-box.show { display: flex; }
 
         .stream-fallback-box p {
-            max-width: 540px;
+            max-width: 560px;
             font-size: 13.5px;
             color: #cbd5e1;
             line-height: 1.5;
@@ -670,6 +684,31 @@
             flex-wrap: wrap;
             gap: 10px;
             justify-content: center;
+        }
+
+        .ext-player-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .ext-player-label {
+            font-size: 12px;
+            color: #bae6fd;
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .mini-pill-btn {
+            padding: 6px 11px;
+            font-size: 12px;
+            border-radius: 8px;
         }
 
         .modal-body { padding: 20px; }
@@ -684,7 +723,7 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-        .desc-text { color: #cbd5e1; font-size: 14px; margin-bottom: 16px; line-height: 1.5; }
+        .desc-text { color: #cbd5e1; font-size: 14px; margin-bottom: 14px; line-height: 1.5; }
 
         .dl-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
         .dl-btn { flex: 1; min-width: 145px; padding: 11px 14px; font-size: 13.5px; justify-content: space-between; }
@@ -895,7 +934,7 @@
         <div class="movie-grid" id="movieGrid"></div>
     </div>
 
-    <!-- 6. PLAYER + DOWNLOAD + REPORT + GLOBAL COMMENTS MODAL -->
+    <!-- 6. PLYR PLAYER + EXTERNAL VLC/MX FALLBACK + DOWNLOAD + GLOBAL COMMENTS MODAL -->
     <div class="modal-backdrop" id="videoModal">
         <div class="modal-card">
             <div class="modal-head">
@@ -903,16 +942,16 @@
                 <span class="close-x" onclick="closePlayer()">&times;</span>
             </div>
             <div class="video-box">
-                <video id="moviePlayer" controls playsinline preload="metadata">
-                    <source id="videoSource" src="" type="video/mp4">
-                </video>
+                <video id="moviePlayer" playsinline controls preload="metadata"></video>
                 <div class="stream-fallback-box" id="streamFallbackBox">
-                    <strong style="font-size:16px; color:#7dd3fc;">External / Codec Fallback Player</strong>
-                    <p id="fallbackMsg">මෙම video link එක browser player එක load වීමට අපහසුයි. 'Open in New Tab / Download' button එකෙන් open කර බලන්න.</p>
+                    <strong style="font-size:16px; color:#7dd3fc;">MKV / HEVC / External Stream Player</strong>
+                    <p id="fallbackMsg">මෙම video එක MKV/HEVC codec හෝ external link එකක් නිසා browser එකේ කෙලින්ම play නොවේ. පහළ buttons වලින් <strong>VLC / MX Player</strong> හරහා download නොකර online බලන්න පුළුවන්!</p>
                     <div class="fallback-actions">
-                        <a id="externalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open in New Tab / Download</a>
-                        <button type="button" class="ice-btn small-ice" onclick="retryBrowserStream()">Retry In Player</button>
-                        <button type="button" class="ice-btn small-ice" onclick="copyCurrentLink()">Copy Link</button>
+                        <a id="vlcIntentBtn" href="#" class="ice-btn small-ice">Open in VLC (Phone)</a>
+                        <a id="mxIntentBtn" href="#" class="ice-btn small-ice">Open in MX Player</a>
+                        <a id="externalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Direct Link</a>
+                        <button type="button" class="ice-btn small-ice" onclick="copyVlcStreamLink()">Copy Link for PC VLC</button>
+                        <button type="button" class="ice-btn small-ice" onclick="retryBrowserStream()">Try Browser Player</button>
                     </div>
                 </div>
             </div>
@@ -922,6 +961,14 @@
                     <a id="directStreamTabBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Direct Link</a>
                 </div>
                 <p class="desc-text" id="modalMovieDesc"></p>
+
+                <!-- Always-Available External Player Stream Bar -->
+                <div class="ext-player-bar">
+                    <span class="ext-player-label">Stream in App (No Download):</span>
+                    <a id="barVlcBtn" href="#" class="ice-btn mini-pill-btn">VLC App (Android)</a>
+                    <a id="barMxBtn" href="#" class="ice-btn mini-pill-btn">MX Player (Android)</a>
+                    <button type="button" class="ice-btn mini-pill-btn" onclick="copyVlcStreamLink()">Copy VLC Network URL (PC)</button>
+                </div>
 
                 <div class="dl-row">
                     <button class="ice-btn dl-btn" onclick="startDirectDownload('480p')">
@@ -939,7 +986,7 @@
                 </div>
 
                 <div class="action-strip">
-                    <span>MKV/HEVC ෆයිල් browser එකේ play නොවුනොත් download කර VLC එකෙන් බලන්න.</span>
+                    <span>PC VLC එකේ බලන්න: Copy URL ඔබලා VLC එකේ Ctrl+N ගහලා Paste කරන්න.</span>
                     <button class="ice-btn small-ice" id="reportBrokenBtn" onclick="reportBrokenLink()">Report Broken Link</button>
                 </div>
 
@@ -1066,6 +1113,8 @@
         <p>&copy; 2026 <strong style="color:#fff;">CINEORA LK</strong> — Movies & Cartoons. Merry Christmas</p>
     </footer>
 
+    <!-- Plyr JS -->
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
     <script>
         // ================= WEB3FORMS + GOOGLE SHEET GLOBAL COMMENTS CONFIG =================
         const WEB3FORMS_ACCESS_KEY = "847e649d-5057-473b-ad4a-e44dfb17a08a";
@@ -1314,18 +1363,49 @@
             renderGrid();
         }
 
-        // ================= PLAYER & DOWNLOAD =================
+        // ================= PLYR CINEMA PLAYER + SMART FALLBACK =================
         const videoModal = document.getElementById('videoModal');
-        const moviePlayer = document.getElementById('moviePlayer');
-        const videoSource = document.getElementById('videoSource');
+        const moviePlayerEl = document.getElementById('moviePlayer');
         const streamFallbackBox = document.getElementById('streamFallbackBox');
         const externalOpenBtn = document.getElementById('externalOpenBtn');
         const directStreamTabBtn = document.getElementById('directStreamTabBtn');
+        const vlcIntentBtn = document.getElementById('vlcIntentBtn');
+        const mxIntentBtn = document.getElementById('mxIntentBtn');
+        const barVlcBtn = document.getElementById('barVlcBtn');
+        const barMxBtn = document.getElementById('barMxBtn');
+
+        let plyrInstance = null;
+        if (window.Plyr) {
+            plyrInstance = new Plyr(moviePlayerEl, {
+                controls: [
+                    'play-large', 'rewind', 'play', 'fast-forward',
+                    'progress', 'current-time', 'duration',
+                    'mute', 'volume', 'settings', 'pip', 'airplay', 'fullscreen'
+                ],
+                seekTime: 10
+            });
+        }
+
+        function buildAndroidIntentUrl(rawUrl, packageName) {
+            const clean = rawUrl.replace(/^https?:\/\//i, '');
+            const scheme = rawUrl.startsWith('https') ? 'https' : 'http';
+            return `intent://${clean}#Intent;scheme=${scheme};type=video/*;package=${packageName};end`;
+        }
+
+        function isBrowserIncompatibleLink(item) {
+            if (!item || !item.link) return true;
+            if (item.customFallback) return true;
+            const lower = item.link.toLowerCase();
+            // MKV files, HEVC/x265 encodes, or non-direct worker redirects fail in standard web players
+            if (lower.endsWith('.mkv') || lower.includes('x265') || lower.includes('hevc')) return true;
+            if (lower.includes('workers.dev')) return true;
+            return false;
+        }
 
         function showCustomFallbackBox() {
             if (!currentItem) return;
-            moviePlayer.pause();
-            externalOpenBtn.href = currentItem.link;
+            if (plyrInstance) plyrInstance.pause();
+            else moviePlayerEl.pause();
             streamFallbackBox.classList.add('show');
         }
 
@@ -1333,32 +1413,65 @@
             streamFallbackBox.classList.remove('show');
         }
 
+        moviePlayerEl.addEventListener('error', () => {
+            if (currentItem && videoModal.style.display === 'flex') {
+                showCustomFallbackBox();
+            }
+        });
+
         function retryBrowserStream() {
             if (!currentItem || !currentItem.link) return;
             hideCustomFallbackBox();
-            videoSource.src = currentItem.link;
-            moviePlayer.load();
-            moviePlayer.play().catch(() => {});
+            moviePlayerEl.src = currentItem.link;
+            moviePlayerEl.load();
+            const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
+            if (playPromise && playPromise.catch) {
+                playPromise.catch(() => {});
+            }
+        }
+
+        function copyVlcStreamLink() {
+            if (!currentItem) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(currentItem.link).then(() => {
+                    showToast("Stream URL copied! VLC එකේ Ctrl+N ඔබලා Paste කරන්න.");
+                }).catch(() => {
+                    showToast("Link: " + currentItem.link);
+                });
+            } else {
+                showToast("Link: " + currentItem.link);
+            }
         }
 
         function openPlayer(idx) {
             currentItem = moviesData[idx];
             hideCustomFallbackBox();
 
+            const vlcIntent = buildAndroidIntentUrl(currentItem.link, 'org.videolan.vlc');
+            const mxIntent = buildAndroidIntentUrl(currentItem.link, 'com.mxtech.videoplayer.ad');
+
             document.getElementById('modalMovieTitle').innerText = currentItem.title;
             document.getElementById('modalMovieImdb').innerText = `★ IMDb: ${currentItem.imdb || 'N/A'}`;
             document.getElementById('modalMovieDesc').innerText = currentItem.desc;
+
             directStreamTabBtn.href = currentItem.link;
             externalOpenBtn.href = currentItem.link;
+            vlcIntentBtn.href = vlcIntent;
+            mxIntentBtn.href = mxIntent;
+            barVlcBtn.href = vlcIntent;
+            barMxBtn.href = mxIntent;
 
-            if (currentItem.customFallback) {
-                videoSource.src = '';
-                moviePlayer.removeAttribute('src');
+            if (isBrowserIncompatibleLink(currentItem)) {
+                moviePlayerEl.pause();
+                moviePlayerEl.removeAttribute('src');
                 showCustomFallbackBox();
             } else {
-                videoSource.src = currentItem.link;
-                moviePlayer.load();
-                moviePlayer.play().catch(() => {});
+                moviePlayerEl.src = currentItem.link;
+                moviePlayerEl.load();
+                const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
+                if (playPromise && playPromise.catch) {
+                    playPromise.catch(() => {});
+                }
             }
 
             if (currentUser && !document.getElementById('commentName').value) {
@@ -1369,24 +1482,12 @@
         }
 
         function closePlayer() {
-            moviePlayer.pause();
-            videoSource.src = '';
-            moviePlayer.removeAttribute('src');
+            if (plyrInstance) plyrInstance.pause();
+            else moviePlayerEl.pause();
+            moviePlayerEl.removeAttribute('src');
+            moviePlayerEl.load();
             hideCustomFallbackBox();
             videoModal.style.display = 'none';
-        }
-
-        function copyCurrentLink() {
-            if (!currentItem) return;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(currentItem.link).then(() => {
-                    showToast("Link එක copy කළා!");
-                }).catch(() => {
-                    showToast("Link: " + currentItem.link);
-                });
-            } else {
-                showToast("Link: " + currentItem.link);
-            }
         }
 
         function startDirectDownload(res) {
