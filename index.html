@@ -930,6 +930,7 @@
             <button class="col-pill" onclick="setCollection('Cars', this)">Cars</button>
             <button class="col-pill" onclick="setCollection('White Snake', this)">White Snake</button>
             <button class="col-pill" onclick="setCollection('The Conjuring', this)">The Conjuring</button>
+            <button class="col-pill" onclick="setCollection('Harry Potter', this)">Harry Potter</button>
         </div>
 
         <div class="movie-grid" id="movieGrid"></div>
@@ -1111,7 +1112,7 @@
     <div id="toast">CINEORA LK</div>
 
     <footer>
-        <p>&copy; 2026 <strong style="color:#fff;">CINEORA LK</strong> — Movies & Cartoons. Merry Christmas</p>
+        <p>&copy; 2026 <strong style="color:#fff;">CINEORA LK</strong> (<strong style="color:#7dd3fc;">CineOraLK.com</strong>) — Movies & Cartoons. Merry Christmas</p>
     </footer>
 
     <!-- Plyr JS -->
@@ -1122,8 +1123,13 @@
         const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
         const GOOGLE_COMMENTS_URL = "https://script.google.com/macros/s/AKfycby8MTPiA6EYjMMGwGgH23F9jv5yKjM8wiZxhoyI_LEZeMcXhznV-W8yaqIlbdyFZx3s/exec";
 
+        // Replace CineSubz.com / CineSubz labels with CineOraLK.com (keeps stream link intact)
         function sanitizeBrandText(text) {
-            return String(text || '').replace(/cinesubz(\.(com|co|lk|net|org))?/gi, 'CineOra LK').trim();
+            return String(text || '')
+                .replace(/www\.cinesubz\.(com|co|lk|net|org)/gi, 'CineOraLK.com')
+                .replace(/cinesubz\.(com|co|lk|net|org)/gi, 'CineOraLK.com')
+                .replace(/cinesubz/gi, 'CineOraLK.com')
+                .trim();
         }
 
         async function sendEmailNotification(subject, fields) {
@@ -1157,7 +1163,7 @@
             });
         }
 
-        // ================= 61 ITEMS DATA (57 ORIGINAL + 4 THE CONJURING) =================
+        // ================= 64 ITEMS DATA (57 ORIGINAL + 4 CONJURING + 3 HARRY POTTER) =================
         const moviesData = [
             { id: 1, title: "Home Alone (1990) Sinhala Dubbed", query: "Home Alone 1990", category: "movies", mode: "dub", collection: "", year: "1990", imdb: "7.8/10", poster: "posters/1.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone/Home%20Alone%20(1990)%201080p.mp4.mp4", desc: "නත්තල් නිවාඩුවට පවුලේ අය යද්දී ගෙදර තනිවෙන කෙවින්ගේ සිංහල හඬකැවූ චිත්‍රපටය." },
             { id: 2, title: "Home Alone 2 Sinhala Dubbed", query: "Home Alone 2 Lost in New York", category: "movies", mode: "dub", collection: "", year: "1992", imdb: "6.9/10", poster: "posters/2.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone-2/Home_Alone_2_Lost_in_New_York_1992_1080p.mp4.mp4", desc: "නිව්යෝර්ක් නගරයේ තනිවෙන කෙවින්ගේ අලුත් නත්තල් වික්‍රමය - සිංහල හඬකැවූ." },
@@ -1216,11 +1222,15 @@
             { id: 55, title: "White Snake (2019) Sinhala Dubbed", query: "White Snake 2019", category: "cartoons", mode: "dub", collection: "White Snake", year: "2019", imdb: "7.0/10", poster: "posters/55.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/White_Snake_2019_480P_%E0%B7%83%E0%B7%92%E0%B6%82%E0%B7%84%E0%B6%BD_%E0%B7%84%E0%B6%A9%E0%B6%9A%E0%B7%90%E0%B7%80%E0%B7%96_%E0%B6%A0%E0%B7%92%E0%B6%AD%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B6%B4%E0%B6%A7%E0%B6%BA_%40sinhalafilmsgo_mp4.mp4", desc: "White Snake (2019) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
             { id: 56, title: "Green Snake (White Snake 2) Sinhala Dubbed", query: "White Snake 2 Green Snake", category: "cartoons", mode: "dub", collection: "White Snake", year: "2021", imdb: "N/A", poster: "posters/56.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/White.Snake.2.%20green.snake%20Sinhala.Dubbed.720P.AAC.10bit..mp4", desc: "Green Snake (White Snake 2) සිංහල හඬකැවූ කාටූන්." },
             { id: 57, title: "White Snake 3 : Afloat Sinhala Subtitles", query: "White Snake Afloat", category: "cartoons", mode: "sub", collection: "White Snake", year: "2024", imdb: "7.0/10", poster: "posters/57.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/video.mp4", desc: "White Snake 3: Afloat - සිංහල උපසිරැසි සහිතයි." },
-            // === THE CONJURING FRANCHISE (NEWLY ADDED) ===
-            { id: 58, title: "The Conjuring (2013) Sinhala Dubbed", query: "The Conjuring 2013", category: "movies", mode: "dub", collection: "The Conjuring", year: "2013", imdb: "7.5/10", poster: "posters/58.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=8TGybkBPxWw1lLNA", desc: "The Conjuring (2013) සිංහල හඬකැවූ ත්‍රාසජනක චිත්‍රපටය — CineOra LK.", customFallback: true },
-            { id: 59, title: "The Conjuring 2 Sinhala Dubbed", query: "The Conjuring 2 2016", category: "movies", mode: "dub", collection: "The Conjuring", year: "2016", imdb: "7.3/10", poster: "posters/59.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=GUQdCO7D7oMvTyhk", desc: "The Conjuring 2 (2016) සිංහල හඬකැවූ ත්‍රාසජනක චිත්‍රපටය — CineOra LK.", customFallback: true },
-            { id: 60, title: "The Conjuring: The Devil Made Me Do It (2021) Sinhala Subtitles", query: "The Conjuring The Devil Made Me Do It", category: "movies", mode: "sub", collection: "The Conjuring", year: "2021", imdb: "6.3/10", poster: "posters/60.jpeg", link: "https://t1.zedacloud.xyz/The.Conjuring.The.Devil.Made.Me.Do.It.(2021)%5Bwww.CineSubz.com%5D-720p.mp4?token=tqnpsp.UJ4rac8XnhmVnwgMpJijhm&dl=1&d=XaTkcaUEBy_y", desc: "The Conjuring: The Devil Made Me Do It (2021) — සිංහල උපසිරැසි සහිතයි (CineOra LK)." },
-            { id: 61, title: "The Conjuring: Last Rites (2025) Sinhala Subtitles", query: "The Conjuring Last Rites 2025", category: "movies", mode: "sub", collection: "The Conjuring", year: "2025", imdb: "N/A", poster: "posters/61.jpeg", link: "https://t45.zedacloud.xyz/The%20Conjuring%20Last%20Rites%20(2025)%20English%20WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqnpvt.Tf0_qHSLKdOQpNV4spDp_k&dl=1&d=4rHIrMBVdGf5", desc: "The Conjuring: Last Rites (2025) — සිංහල උපසිරැසි සහිතයි (CineOra LK)." }
+            // === THE CONJURING FRANCHISE ===
+            { id: 58, title: "The Conjuring (2013) Sinhala Dubbed", query: "The Conjuring 2013", category: "movies", mode: "dub", collection: "The Conjuring", year: "2013", imdb: "7.5/10", poster: "posters/58.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=8TGybkBPxWw1lLNA", desc: "The Conjuring (2013) සිංහල හඬකැවූ ත්‍රාසජනක චිත්‍රපටය — CineOraLK.com.", customFallback: true },
+            { id: 59, title: "The Conjuring 2 Sinhala Dubbed", query: "The Conjuring 2 2016", category: "movies", mode: "dub", collection: "The Conjuring", year: "2016", imdb: "7.3/10", poster: "posters/59.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=GUQdCO7D7oMvTyhk", desc: "The Conjuring 2 (2016) සිංහල හඬකැවූ ත්‍රාසජනක චිත්‍රපටය — CineOraLK.com.", customFallback: true },
+            { id: 60, title: "The Conjuring: The Devil Made Me Do It (2021) Sinhala Subtitles", query: "The Conjuring The Devil Made Me Do It", category: "movies", mode: "sub", collection: "The Conjuring", year: "2021", imdb: "6.3/10", poster: "posters/60.jpeg", link: "https://t1.zedacloud.xyz/The.Conjuring.The.Devil.Made.Me.Do.It.(2021)%5Bwww.CineSubz.com%5D-720p.mp4?token=tqnpsp.UJ4rac8XnhmVnwgMpJijhm&dl=1&d=XaTkcaUEBy_y", desc: "The Conjuring: The Devil Made Me Do It (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 61, title: "The Conjuring: Last Rites (2025) Sinhala Subtitles", query: "The Conjuring Last Rites 2025", category: "movies", mode: "sub", collection: "The Conjuring", year: "2025", imdb: "N/A", poster: "posters/61.jpeg", link: "https://t45.zedacloud.xyz/The%20Conjuring%20Last%20Rites%20(2025)%20English%20WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqnpvt.Tf0_qHSLKdOQpNV4spDp_k&dl=1&d=4rHIrMBVdGf5", desc: "The Conjuring: Last Rites (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            // === HARRY POTTER FRANCHISE (NEWLY ADDED) ===
+            { id: 62, title: "Harry Potter And The Philosopher's Stone (2001) Sinhala Dubbed - CineOraLK.com", query: "Harry Potter and the Sorcerer's Stone 2001", category: "movies", mode: "dub", collection: "Harry Potter", year: "2001", imdb: "7.6/10", poster: "posters/62.jpeg", link: "https://t1.zedacloud.xyz/Harry%20Potter%201%20(2001)%20720p%20-%20www.CineSubz.com.mp4?token=tqnxqf.BhjyPJwR2nGjniTm2Wb0__&dl=1&d=eSGi50Jbscp1", desc: "Harry Potter And The Philosopher's Stone (2001) සිංහල හඬකැවූ චිත්‍රපටය — CineOraLK.com." },
+            { id: 63, title: "Harry Potter And The Chamber Of Secrets (2002) Sinhala Dubbed - CineOraLK.com", query: "Harry Potter and the Chamber of Secrets 2002", category: "movies", mode: "dub", collection: "Harry Potter", year: "2002", imdb: "7.4/10", poster: "posters/63.jpeg", link: "https://t1.zedacloud.xyz/Harry.Potter%202(2002).720p.%20-%20www.CineSubz.com.mp4?token=tqnxwd.mTvAgnlEZZxfCLy5L1tDrH&dl=1&d=3yVGZR2q-quo", desc: "Harry Potter And The Chamber Of Secrets (2002) සිංහල හඬකැවූ චිත්‍රපටය — CineOraLK.com." },
+            { id: 64, title: "Harry Potter And The Prisoner Of Azkaban (2004) Sinhala Dubbed - CineOraLK.com", query: "Harry Potter and the Prisoner of Azkaban 2004", category: "movies", mode: "dub", collection: "Harry Potter", year: "2004", imdb: "7.9/10", poster: "posters/64.jpeg", link: "https://t1.zedacloud.xyz/Harry%20Potter%203%20(2004)%20720p%20%20-%20www.CineSubz.com.mp4?token=tqnxzp.NNL72oTIJIS_aUmnSbtBXe&dl=1&d=fp_sCop2_2WR", desc: "Harry Potter And The Prisoner Of Azkaban (2004) සිංහල හඬකැවූ චිත්‍රපටය — CineOraLK.com." }
         ];
 
         // ================= STATE =================
@@ -1508,7 +1518,7 @@
             showToast(`${cleanTitle} (${res}) Download ආරම්භ වෙමින් පවතී...`);
             const a = document.createElement('a');
             a.href = currentItem.link;
-            a.setAttribute('download', `${cleanTitle} - CineOra LK [${res}].mp4`);
+            a.setAttribute('download', `${cleanTitle} - CineOraLK.com [${res}].mp4`);
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
             a.style.display = 'none';
