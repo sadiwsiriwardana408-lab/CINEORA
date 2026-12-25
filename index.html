@@ -929,6 +929,7 @@
             <button class="col-pill" onclick="setCollection('Shrek', this)">Shrek</button>
             <button class="col-pill" onclick="setCollection('Cars', this)">Cars</button>
             <button class="col-pill" onclick="setCollection('White Snake', this)">White Snake</button>
+            <button class="col-pill" onclick="setCollection('The Conjuring', this)">The Conjuring</button>
         </div>
 
         <div class="movie-grid" id="movieGrid"></div>
@@ -1121,6 +1122,10 @@
         const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
         const GOOGLE_COMMENTS_URL = "https://script.google.com/macros/s/AKfycby8MTPiA6EYjMMGwGgH23F9jv5yKjM8wiZxhoyI_LEZeMcXhznV-W8yaqIlbdyFZx3s/exec";
 
+        function sanitizeBrandText(text) {
+            return String(text || '').replace(/cinesubz(\.(com|co|lk|net|org))?/gi, 'CineOra LK').trim();
+        }
+
         async function sendEmailNotification(subject, fields) {
             if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("YOUR_WEB3FORMS")) {
                 return false;
@@ -1152,7 +1157,7 @@
             });
         }
 
-        // ================= 57 ITEMS DATA =================
+        // ================= 61 ITEMS DATA (57 ORIGINAL + 4 THE CONJURING) =================
         const moviesData = [
             { id: 1, title: "Home Alone (1990) Sinhala Dubbed", query: "Home Alone 1990", category: "movies", mode: "dub", collection: "", year: "1990", imdb: "7.8/10", poster: "posters/1.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone/Home%20Alone%20(1990)%201080p.mp4.mp4", desc: "නත්තල් නිවාඩුවට පවුලේ අය යද්දී ගෙදර තනිවෙන කෙවින්ගේ සිංහල හඬකැවූ චිත්‍රපටය." },
             { id: 2, title: "Home Alone 2 Sinhala Dubbed", query: "Home Alone 2 Lost in New York", category: "movies", mode: "dub", collection: "", year: "1992", imdb: "6.9/10", poster: "posters/2.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone-2/Home_Alone_2_Lost_in_New_York_1992_1080p.mp4.mp4", desc: "නිව්යෝර්ක් නගරයේ තනිවෙන කෙවින්ගේ අලුත් නත්තල් වික්‍රමය - සිංහල හඬකැවූ." },
@@ -1210,8 +1215,12 @@
             { id: 54, title: "The Croods : A New Age", query: "The Croods A New Age", category: "cartoons", mode: "dub", collection: "", year: "2020", imdb: "6.9/10", poster: "posters/54.jpeg", link: "https://dl.sinhalacartoons.com/croods-2/The-Croods-A-New-Age-2020-720p.mp4", desc: "The Croods: A New Age සිංහල හඬකැවූ කාටූන්." },
             { id: 55, title: "White Snake (2019) Sinhala Dubbed", query: "White Snake 2019", category: "cartoons", mode: "dub", collection: "White Snake", year: "2019", imdb: "7.0/10", poster: "posters/55.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/White_Snake_2019_480P_%E0%B7%83%E0%B7%92%E0%B6%82%E0%B7%84%E0%B6%BD_%E0%B7%84%E0%B6%A9%E0%B6%9A%E0%B7%90%E0%B7%80%E0%B7%96_%E0%B6%A0%E0%B7%92%E0%B6%AD%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B6%B4%E0%B6%A7%E0%B6%BA_%40sinhalafilmsgo_mp4.mp4", desc: "White Snake (2019) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
             { id: 56, title: "Green Snake (White Snake 2) Sinhala Dubbed", query: "White Snake 2 Green Snake", category: "cartoons", mode: "dub", collection: "White Snake", year: "2021", imdb: "N/A", poster: "posters/56.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/White.Snake.2.%20green.snake%20Sinhala.Dubbed.720P.AAC.10bit..mp4", desc: "Green Snake (White Snake 2) සිංහල හඬකැවූ කාටූන්." },
-            { id: 57, title: "White Snake 3 : Afloat Sinhala Subtitles", query: "White Snake Afloat", category: "cartoons", mode: "sub", collection: "White Snake", year: "2024", imdb: "7.0/10", poster: "posters/57.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/video.mp4", desc: "White Snake 3: Afloat - සිංහල උපසිරැසි සහිතයි." }
-
+            { id: 57, title: "White Snake 3 : Afloat Sinhala Subtitles", query: "White Snake Afloat", category: "cartoons", mode: "sub", collection: "White Snake", year: "2024", imdb: "7.0/10", poster: "posters/57.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/video.mp4", desc: "White Snake 3: Afloat - සිංහල උපසිරැසි සහිතයි." },
+            // === THE CONJURING FRANCHISE (NEWLY ADDED) ===
+            { id: 58, title: "The Conjuring (2013) Sinhala Dubbed", query: "The Conjuring 2013", category: "movies", mode: "dub", collection: "The Conjuring", year: "2013", imdb: "7.5/10", poster: "posters/58.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=8TGybkBPxWw1lLNA", desc: "The Conjuring (2013) සිංහල හඬකැවූ ත්‍රාසජනක චිත්‍රපටය — CineOra LK.", customFallback: true },
+            { id: 59, title: "The Conjuring 2 Sinhala Dubbed", query: "The Conjuring 2 2016", category: "movies", mode: "dub", collection: "The Conjuring", year: "2016", imdb: "7.3/10", poster: "posters/59.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=GUQdCO7D7oMvTyhk", desc: "The Conjuring 2 (2016) සිංහල හඬකැවූ ත්‍රාසජනක චිත්‍රපටය — CineOra LK.", customFallback: true },
+            { id: 60, title: "The Conjuring: The Devil Made Me Do It (2021) Sinhala Subtitles", query: "The Conjuring The Devil Made Me Do It", category: "movies", mode: "sub", collection: "The Conjuring", year: "2021", imdb: "6.3/10", poster: "posters/60.jpeg", link: "https://t1.zedacloud.xyz/The.Conjuring.The.Devil.Made.Me.Do.It.(2021)%5Bwww.CineSubz.com%5D-720p.mp4?token=tqnpsp.UJ4rac8XnhmVnwgMpJijhm&dl=1&d=XaTkcaUEBy_y", desc: "The Conjuring: The Devil Made Me Do It (2021) — සිංහල උපසිරැසි සහිතයි (CineOra LK)." },
+            { id: 61, title: "The Conjuring: Last Rites (2025) Sinhala Subtitles", query: "The Conjuring Last Rites 2025", category: "movies", mode: "sub", collection: "The Conjuring", year: "2025", imdb: "N/A", poster: "posters/61.jpeg", link: "https://t45.zedacloud.xyz/The%20Conjuring%20Last%20Rites%20(2025)%20English%20WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqnpvt.Tf0_qHSLKdOQpNV4spDp_k&dl=1&d=4rHIrMBVdGf5", desc: "The Conjuring: Last Rites (2025) — සිංහල උපසිරැසි සහිතයි (CineOra LK)." }
         ];
 
         // ================= STATE =================
@@ -1234,13 +1243,14 @@
             moviesData.forEach((item, idx) => {
                 const isFav = favorites.includes(item.id);
                 const isSub = item.mode === 'sub';
+                const cleanTitle = sanitizeBrandText(item.title);
                 const card = document.createElement('div');
                 card.className = 'movie-card';
                 card.dataset.id = item.id;
                 card.dataset.category = item.category;
                 card.dataset.mode = item.mode;
                 card.dataset.collection = item.collection;
-                card.dataset.title = item.title.toLowerCase();
+                card.dataset.title = cleanTitle.toLowerCase();
                 card.onclick = () => openPlayer(idx);
 
                 const safeFallback = item.poster || 'logo.jpeg';
@@ -1249,7 +1259,7 @@
                     <div class="poster-wrapper">
                         <span class="lang-tag ${isSub ? 'sub' : 'dub'}">${isSub ? 'සිංහල උපසිරැසි' : 'සිංහල හඬකැවූ'}</span>
                         <button class="fav-btn ${isFav ? 'saved' : ''}" title="Favorite" onclick="toggleFav(event, ${item.id})">${isFav ? '❤️' : '🤍'}</button>
-                        <img id="poster-${idx}" src="${safeFallback}" alt="${item.title}"
+                        <img id="poster-${idx}" src="${safeFallback}" alt="${cleanTitle}"
                              onerror="this.onerror=null; this.src='logo.jpeg';">
                         <span class="imdb-tag">★ ${item.imdb || 'N/A'}</span>
                         <div class="play-overlay">
@@ -1257,7 +1267,7 @@
                         </div>
                     </div>
                     <div class="movie-info">
-                        <div class="movie-title" title="${item.title}">${item.title}</div>
+                        <div class="movie-title" title="${cleanTitle}">${cleanTitle}</div>
                         <div class="movie-meta">
                             <span>${item.category === 'cartoons' ? 'Cartoon' : 'Movie'} • ${item.year}</span>
                             <span>Watch</span>
@@ -1397,7 +1407,6 @@
             if (!item || !item.link) return true;
             if (item.customFallback) return true;
             const lower = item.link.toLowerCase();
-            // MKV files, HEVC/x265 encodes, or non-direct worker redirects fail in standard web players
             if (lower.endsWith('.mkv') || lower.includes('x265') || lower.includes('hevc')) return true;
             if (lower.includes('workers.dev')) return true;
             return false;
@@ -1448,12 +1457,14 @@
             currentItem = moviesData[idx];
             hideCustomFallbackBox();
 
+            const cleanTitle = sanitizeBrandText(currentItem.title);
+            const cleanDesc = sanitizeBrandText(currentItem.desc);
             const vlcIntent = buildAndroidIntentUrl(currentItem.link, 'org.videolan.vlc');
             const mxIntent = buildAndroidIntentUrl(currentItem.link, 'com.mxtech.videoplayer.ad');
 
-            document.getElementById('modalMovieTitle').innerText = currentItem.title;
+            document.getElementById('modalMovieTitle').innerText = cleanTitle;
             document.getElementById('modalMovieImdb').innerText = `★ IMDb: ${currentItem.imdb || 'N/A'}`;
-            document.getElementById('modalMovieDesc').innerText = currentItem.desc;
+            document.getElementById('modalMovieDesc').innerText = cleanDesc;
 
             directStreamTabBtn.href = currentItem.link;
             externalOpenBtn.href = currentItem.link;
@@ -1493,10 +1504,11 @@
 
         function startDirectDownload(res) {
             if (!currentItem) return;
-            showToast(`${currentItem.title} (${res}) Download ආරම්භ වෙමින් පවතී...`);
+            const cleanTitle = sanitizeBrandText(currentItem.title);
+            showToast(`${cleanTitle} (${res}) Download ආරම්භ වෙමින් පවතී...`);
             const a = document.createElement('a');
             a.href = currentItem.link;
-            a.setAttribute('download', `${currentItem.title} [${res}].mp4`);
+            a.setAttribute('download', `${cleanTitle} - CineOra LK [${res}].mp4`);
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
             a.style.display = 'none';
@@ -1566,7 +1578,7 @@
             e.preventDefault();
             if (!currentItem) return;
             const movieId = currentItem.id;
-            const movieTitle = currentItem.title;
+            const movieTitle = sanitizeBrandText(currentItem.title);
             const name = document.getElementById('commentName').value.trim();
             const msg = document.getElementById('commentText').value.trim();
             if (!name || !msg) return;
@@ -1682,11 +1694,12 @@
             btn.disabled = true;
             btn.innerText = "Sending...";
 
+            const cleanTitle = sanitizeBrandText(currentItem.title);
             const timeStr = formatTimeNow();
             const reportedBy = currentUser ? currentUser.name : "Visitor";
             const repEntry = {
                 id: String(Date.now()),
-                movieTitle: currentItem.title,
+                movieTitle: cleanTitle,
                 link: currentItem.link,
                 reportedBy,
                 time: timeStr
@@ -1695,16 +1708,16 @@
             localStorage.setItem('cineora_reports', JSON.stringify(localReports));
 
             try {
-                await sendEmailNotification(`CINEORA LK Broken Link Report: ${currentItem.title}`, {
+                await sendEmailNotification(`CINEORA LK Broken Link Report: ${cleanTitle}`, {
                     type: "Broken Link Report",
-                    movie_title: currentItem.title,
+                    movie_title: cleanTitle,
                     broken_link: currentItem.link,
                     reported_by: reportedBy,
                     time: timeStr
                 });
-                showToast(`"${currentItem.title}" Broken Link Report එක Gmail එකට යැව්වා!`);
+                showToast(`"${cleanTitle}" Broken Link Report එක Gmail එකට යැව්වා!`);
             } catch (err) {
-                showToast(`"${currentItem.title}" Report එක save කළා.`);
+                showToast(`"${cleanTitle}" Report එක save කළා.`);
             } finally {
                 btn.disabled = false;
                 btn.innerText = "Report Broken Link";
