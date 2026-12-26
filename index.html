@@ -17,6 +17,27 @@
             --plyr-video-background: #000000;
             --plyr-menu-background: rgba(15, 23, 42, 0.95);
             --plyr-menu-color: #f8fafc;
+            --bg-main: #090d16;
+            --bg-radial: radial-gradient(circle at top center, #132238 0%, #090d16 65%);
+            --bg-header: rgba(11, 17, 30, 0.92);
+            --bg-card: rgba(20, 28, 46, 0.9);
+            --bg-surface: rgba(15, 23, 42, 0.82);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --border-soft: rgba(186, 230, 253, 0.18);
+            --accent: #38bdf8;
+        }
+
+        body.light-mode {
+            --bg-main: #eef5fc;
+            --bg-radial: radial-gradient(circle at top center, #dbeafe 0%, #eef5fc 70%);
+            --bg-header: rgba(255, 255, 255, 0.92);
+            --bg-card: rgba(255, 255, 255, 0.96);
+            --bg-surface: rgba(241, 245, 249, 0.95);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-soft: rgba(2, 132, 199, 0.25);
+            --accent: #0284c7;
         }
 
         * {
@@ -26,12 +47,17 @@
             font-family: 'Poppins', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #090d16;
-            background-image: radial-gradient(circle at top center, #132238 0%, #090d16 65%);
-            color: #ffffff;
+            background-color: var(--bg-main);
+            background-image: var(--bg-radial);
+            color: var(--text-main);
             overflow-x: hidden;
             min-height: 100vh;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         /* ================= ICE-CUBE BUTTON STYLE ================= */
@@ -48,43 +74,35 @@
             cursor: pointer;
             overflow: hidden;
             box-shadow:
-                0 6px 18px rgba(56, 189, 248, 0.25),
-                inset 0 0 12px rgba(255, 255, 255, 0.45),
-                inset 0 -3px 8px rgba(14, 165, 233, 0.35);
+                0 6px 18px rgba(56, 189, 248, 0.22),
+                inset 0 0 12px rgba(255, 255, 255, 0.4),
+                inset 0 -3px 8px rgba(14, 165, 233, 0.3);
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
-            transition: all 0.3s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
         }
 
-        .ice-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-            transform: skewX(-25deg);
-            transition: 0.6s;
+        body.light-mode .ice-btn {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            border-color: #38bdf8;
+            border-top-color: #bae6fd;
+            text-shadow: none;
         }
-
-        .ice-btn:hover::before { left: 140%; }
 
         .ice-btn:hover {
             transform: translateY(-2px) scale(1.02);
-            background: linear-gradient(135deg, rgba(224, 247, 255, 0.5) 0%, rgba(56, 189, 248, 0.35) 100%);
-            box-shadow: 0 8px 25px rgba(125, 211, 252, 0.55), inset 0 0 18px rgba(255, 255, 255, 0.75);
+            box-shadow: 0 8px 22px rgba(125, 211, 252, 0.48), inset 0 0 16px rgba(255, 255, 255, 0.65);
             border-color: #ffffff;
         }
 
         .ice-btn.active {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.65) 0%, rgba(2, 132, 199, 0.75) 100%);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.78) 0%, rgba(2, 132, 199, 0.9) 100%);
             border-color: #ffffff;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.7), inset 0 0 14px rgba(255, 255, 255, 0.7);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.7);
         }
 
         /* ================= INTRO SCREEN ================= */
@@ -97,7 +115,7 @@
             justify-content: center;
             align-items: center;
             z-index: 10000;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
         }
 
         #intro-screen.hidden { opacity: 0; visibility: hidden; }
@@ -109,7 +127,7 @@
             letter-spacing: 8px;
             color: #fff;
             text-shadow: 0 0 20px rgba(56, 189, 248, 0.9), 0 0 45px rgba(229, 9, 20, 0.6);
-            animation: zoomGlow 2.2s ease-in-out forwards;
+            animation: zoomGlow 2.1s ease-in-out forwards;
         }
 
         .intro-logo span { color: #38bdf8; }
@@ -121,7 +139,7 @@
             color: #bae6fd;
             text-transform: uppercase;
             opacity: 0;
-            animation: fadeInText 1.4s ease forwards 0.5s;
+            animation: fadeInText 1.3s ease forwards 0.4s;
         }
 
         .loader-bar {
@@ -137,11 +155,11 @@
             width: 0%;
             height: 100%;
             background: linear-gradient(90deg, #38bdf8, #ffffff, #e50914);
-            animation: loadBar 2.2s ease-in-out forwards;
+            animation: loadBar 2.1s ease-in-out forwards;
         }
 
         @keyframes zoomGlow {
-            0% { transform: scale(0.7); opacity: 0; letter-spacing: 15px; }
+            0% { transform: scale(0.72); opacity: 0; letter-spacing: 14px; }
             60% { transform: scale(1.05); opacity: 1; }
             100% { transform: scale(1); opacity: 1; letter-spacing: 8px; }
         }
@@ -161,180 +179,326 @@
 
         /* ================= NAVBAR ================= */
         header {
-            background: rgba(11, 17, 30, 0.9);
+            background: var(--bg-header);
             backdrop-filter: blur(12px);
-            padding: 14px 5%;
+            padding: 12px 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(186, 230, 253, 0.2);
-            gap: 12px;
+            border-bottom: 1px solid var(--border-soft);
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .logo {
             font-family: 'Orbitron', sans-serif;
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 900;
-            color: #fff;
+            color: var(--text-main);
             text-decoration: none;
             letter-spacing: 2px;
-            text-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
         }
 
-        .logo span { color: #38bdf8; }
+        .logo span { color: var(--accent); }
 
         nav ul {
             list-style: none;
             display: flex;
-            gap: 18px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
         nav ul li a {
-            color: #cbd5e1;
+            color: var(--text-muted);
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.25s;
+            transition: 0.2s;
         }
 
-        nav ul li a:hover, nav ul li a.active { color: #38bdf8; }
+        nav ul li a:hover, nav ul li a.active { color: var(--accent); }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .search-box {
-            background-color: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(186, 230, 253, 0.3);
-            padding: 8px 15px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-soft);
+            padding: 7px 14px;
             border-radius: 25px;
-            color: white;
+            color: var(--text-main);
             outline: none;
-            width: 185px;
+            width: 165px;
+            font-size: 12.5px;
         }
 
-        .search-box:focus { border-color: #38bdf8; }
+        .search-box:focus { border-color: var(--accent); }
 
-        .small-ice { padding: 8px 14px; font-size: 13px; }
+        .small-ice { padding: 7px 12px; font-size: 12px; }
+
+        .notif-dot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #e11d48;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 999px;
+        }
 
         /* ================= HERO ================= */
         .hero {
-            min-height: 370px;
-            background: linear-gradient(to right, #090d16 25%, rgba(9, 13, 22, 0.5)),
+            min-height: 340px;
+            background: linear-gradient(to right, rgba(9, 13, 22, 0.92) 28%, rgba(9, 13, 22, 0.45)),
                         url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
             display: flex;
             align-items: center;
-            padding: 35px 5%;
-            border-bottom: 1px solid rgba(186, 230, 253, 0.15);
+            padding: 32px 4%;
+            border-bottom: 1px solid var(--border-soft);
         }
 
-        .hero-content { max-width: 640px; }
+        .hero-content { max-width: 660px; color: #ffffff; }
 
         .badge {
-            background: rgba(56, 189, 248, 0.2);
-            border: 1px solid rgba(186, 230, 253, 0.6);
+            background: rgba(56, 189, 248, 0.22);
+            border: 1px solid rgba(186, 230, 253, 0.65);
             color: #e0f2fe;
-            padding: 5px 14px;
+            padding: 4px 13px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             display: inline-block;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .hero-content h1 { font-size: 38px; margin-bottom: 12px; line-height: 1.2; }
-        .hero-content p { color: #cbd5e1; font-size: 14.5px; margin-bottom: 22px; line-height: 1.6; }
+        .hero-content h1 { font-size: 36px; margin-bottom: 10px; line-height: 1.2; }
+        .hero-content p { color: #cbd5e1; font-size: 14px; margin-bottom: 18px; line-height: 1.55; }
 
-        /* ================= CATALOG & FILTERS ================= */
-        .container { padding: 35px 5%; }
+        .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
+        /* ================= CURATED SPOTLIGHT ROWS ================= */
+        .main-wrap { padding: 26px 4% 40px; }
+
+        .shelf-section {
+            margin-bottom: 28px;
+        }
+
+        .shelf-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .shelf-title {
+            font-size: 17px;
+            font-weight: 700;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        .shelf-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .shelf-row {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: thin;
+        }
+
+        .mini-card {
+            min-width: 155px;
+            max-width: 155px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .mini-poster {
+            height: 210px;
+            position: relative;
+            background: #1e293b;
+        }
+
+        .mini-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mini-badge {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            background: rgba(9, 13, 22, 0.85);
+            color: #7dd3fc;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+
+        .mini-body { padding: 8px 10px; }
+        .mini-title {
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mini-meta {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .upcoming-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .upcoming-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ================= CATALOG & ADVANCED FILTERS ================= */
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-bottom: 18px;
+            gap: 12px;
+            margin-bottom: 14px;
         }
 
         .section-title {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 700;
-            border-left: 4px solid #38bdf8;
+            border-left: 4px solid var(--accent);
             padding-left: 12px;
         }
 
-        .filter-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
-        .filter-btn { padding: 7px 16px; font-size: 13px; }
+        .filter-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn { padding: 6px 14px; font-size: 12.5px; }
+
+        .advanced-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+        }
+
+        .select-filter {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-soft);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            outline: none;
+        }
 
         .collection-bar {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 24px;
-            padding: 12px 15px;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(186, 230, 253, 0.16);
+            margin-bottom: 22px;
+            padding: 11px 14px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
             border-radius: 12px;
         }
 
-        .collection-label { font-size: 13px; color: #bae6fd; font-weight: 600; }
+        .collection-label { font-size: 12.5px; color: var(--accent); font-weight: 600; }
 
         .col-pill {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(186, 230, 253, 0.25);
-            color: #e2e8f0;
-            padding: 6px 13px;
+            background: rgba(148, 163, 184, 0.12);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.25s;
+            transition: 0.2s;
         }
 
         .col-pill:hover, .col-pill.active {
             background: rgba(56, 189, 248, 0.35);
-            border-color: #ffffff;
-            color: #ffffff;
+            border-color: var(--accent);
         }
 
         .movie-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 18px;
         }
 
         .movie-card {
-            background: rgba(20, 28, 46, 0.88);
+            background: var(--bg-card);
             border-radius: 12px;
             overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             cursor: pointer;
-            border: 1px solid rgba(186, 230, 253, 0.18);
+            border: 1px solid var(--border-soft);
             display: flex;
             flex-direction: column;
             position: relative;
         }
 
         .movie-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 12px 28px rgba(56, 189, 248, 0.28);
-            border-color: rgba(186, 230, 253, 0.8);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 26px rgba(56, 189, 248, 0.24);
+            border-color: var(--accent);
         }
 
         .poster-wrapper {
             position: relative;
-            height: 285px;
+            height: 275px;
             overflow: hidden;
             background: linear-gradient(135deg, #132238, #1e293b);
         }
@@ -343,10 +507,10 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: 0.4s;
+            transition: transform 0.35s ease;
         }
 
-        .movie-card:hover .poster-wrapper img { transform: scale(1.06); }
+        .movie-card:hover .poster-wrapper img { transform: scale(1.05); }
 
         .play-overlay {
             position: absolute;
@@ -356,19 +520,19 @@
             justify-content: center;
             align-items: center;
             opacity: 0;
-            transition: 0.3s;
+            transition: 0.25s;
         }
 
         .movie-card:hover .play-overlay { opacity: 1; }
 
-        .play-circle { width: 54px; height: 54px; border-radius: 50%; font-size: 20px; }
+        .play-circle { width: 52px; height: 52px; border-radius: 50%; font-size: 19px; }
 
         .lang-tag {
             position: absolute;
-            top: 9px;
-            left: 9px;
+            top: 8px;
+            left: 8px;
             color: #fff;
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 700;
             padding: 3px 8px;
             border-radius: 5px;
@@ -380,45 +544,55 @@
 
         .imdb-tag {
             position: absolute;
-            bottom: 9px;
-            left: 9px;
-            background: rgba(9, 13, 22, 0.86);
+            bottom: 8px;
+            left: 8px;
+            background: rgba(9, 13, 22, 0.88);
             border: 1px solid rgba(250, 204, 21, 0.65);
             color: #facc15;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
-            padding: 2px 8px;
+            padding: 2px 7px;
             border-radius: 6px;
             z-index: 2;
         }
 
-        .fav-btn {
+        .card-actions-top {
             position: absolute;
-            top: 9px;
-            right: 9px;
+            top: 8px;
+            right: 8px;
             z-index: 3;
-            background: rgba(9, 13, 22, 0.78);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .icon-circle-btn {
+            background: rgba(9, 13, 22, 0.8);
             border: 1px solid rgba(255, 255, 255, 0.35);
             color: #fff;
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 15px;
-            transition: 0.25s;
+            font-size: 13px;
+            transition: 0.2s;
         }
 
-        .fav-btn.saved {
-            background: rgba(225, 29, 72, 0.9);
+        .icon-circle-btn.active {
+            background: rgba(225, 29, 72, 0.92);
             border-color: #fda4af;
-            color: #fff;
+        }
+
+        .icon-circle-btn.watchlist-on {
+            background: rgba(2, 132, 199, 0.92);
+            border-color: #bae6fd;
         }
 
         .movie-info {
-            padding: 12px;
+            padding: 11px 12px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
@@ -426,9 +600,9 @@
         }
 
         .movie-title {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             line-height: 1.35;
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -437,16 +611,14 @@
         }
 
         .movie-meta {
-            font-size: 11.5px;
-            color: #94a3b8;
+            font-size: 11px;
+            color: var(--text-muted);
             display: flex;
             justify-content: space-between;
         }
 
-        /* ================= 18+ ADULTS ONLY / GRAPHIC WARNING MODAL ================= */
-        #adultWarningModal {
-            z-index: 4500;
-        }
+        /* ================= 18+ ADULTS ONLY WARNING MODAL ================= */
+        #adultWarningModal { z-index: 4500; }
 
         .adult-warn-card {
             width: 100%;
@@ -457,73 +629,35 @@
             border: 1.5px solid rgba(244, 63, 94, 0.65);
             box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95), 0 0 35px rgba(225, 29, 72, 0.3);
             text-align: center;
-            animation: warnPop 0.25s ease-out;
-        }
-
-        @keyframes warnPop {
-            from { transform: scale(0.92); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
         }
 
         .adult-warn-banner {
             background: linear-gradient(135deg, #be123c 0%, #e11d48 55%, #9f1239 100%);
-            padding: 20px 18px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 18px;
         }
 
         .adult-warn-banner h3 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 900;
-            letter-spacing: 1px;
             color: #ffffff;
             line-height: 1.35;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
 
-        .adult-warn-body {
-            padding: 22px 22px 24px;
-            background: radial-gradient(circle at top, rgba(225, 29, 72, 0.14), rgba(9, 11, 16, 0.98) 70%);
-        }
-
-        .adult-warn-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: #fda4af;
-            margin-bottom: 10px;
-        }
-
-        .adult-warn-text {
-            font-size: 13.5px;
-            color: #e2e8f0;
-            line-height: 1.65;
-            margin-bottom: 20px;
-        }
-
-        .adult-warn-actions {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
+        .adult-warn-body { padding: 20px; }
+        .adult-warn-title { font-size: 13px; font-weight: 700; color: #fda4af; margin-bottom: 8px; }
+        .adult-warn-text { font-size: 13px; color: #e2e8f0; line-height: 1.6; margin-bottom: 18px; }
+        .adult-warn-actions { display: flex; flex-direction: column; align-items: center; gap: 9px; }
 
         .adult-ok-btn {
             background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
             border: 1.5px solid rgba(255, 255, 255, 0.65);
-            border-top: 2.5px solid rgba(255, 255, 255, 0.9);
             color: #ffffff;
             font-weight: 700;
-            font-size: 14px;
-            padding: 9px 34px;
+            font-size: 13.5px;
+            padding: 8px 32px;
             border-radius: 10px;
             cursor: pointer;
-            box-shadow: 0 8px 22px rgba(225, 29, 72, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .adult-ok-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(244, 63, 94, 0.65);
         }
 
         .adult-cancel-btn {
@@ -533,217 +667,61 @@
             font-size: 12px;
             cursor: pointer;
             text-decoration: underline;
-            padding: 2px 6px;
         }
 
-        .adult-cancel-btn:hover { color: #f8fafc; }
-
-        .adult-countdown {
-            margin-top: 12px;
-            font-size: 12px;
-            color: #94a3b8;
-            letter-spacing: 0.3px;
-        }
+        .adult-countdown { margin-top: 10px; font-size: 12px; color: #94a3b8; }
 
         /* ================= MODALS ================= */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(4, 7, 15, 0.93);
+            background: rgba(4, 7, 15, 0.92);
             backdrop-filter: blur(8px);
             z-index: 3200;
             justify-content: center;
             align-items: center;
-            padding: 18px;
+            padding: 16px;
             overflow-y: auto;
         }
 
         .modal-card {
-            background: #101726;
+            background: var(--bg-card);
+            color: var(--text-main);
             width: 100%;
             max-width: 880px;
             border-radius: 14px;
-            border: 1.5px solid rgba(186, 230, 253, 0.35);
+            border: 1.5px solid var(--border-soft);
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
             margin: auto;
             max-height: 92vh;
             overflow-y: auto;
         }
 
-        .modal-card.narrow { max-width: 440px; padding: 28px 26px; position: relative; }
-        .modal-card.medium { max-width: 680px; padding: 24px; position: relative; }
-
-        /* Auth Card Styling */
-        .auth-card {
-            background: linear-gradient(165deg, rgba(22, 31, 61, 0.96) 0%, rgba(12, 17, 36, 0.98) 100%);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            border-radius: 18px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-        }
-
-        .auth-title {
-            text-align: center;
-            font-size: 24px;
-            font-weight: 700;
-            color: #f8fafc;
-            margin-bottom: 6px;
-        }
-
-        .auth-subtitle {
-            text-align: center;
-            font-size: 13px;
-            color: #94a3b8;
-            margin-bottom: 20px;
-        }
-
-        .oauth-btn {
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(148, 163, 184, 0.28);
-            color: #f1f5f9;
-            font-size: 13.5px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: all 0.22s ease;
-            margin-bottom: 10px;
-        }
-
-        .oauth-btn:hover {
-            background: rgba(255, 255, 255, 0.09);
-            border-color: rgba(186, 230, 253, 0.55);
-            transform: translateY(-1px);
-        }
-
-        .auth-divider {
-            text-align: center;
-            font-size: 12px;
-            color: #64748b;
-            margin: 14px 0 16px;
-        }
-
-        .auth-label {
-            display: block;
-            font-size: 12.5px;
-            font-weight: 500;
-            color: #e2e8f0;
-            margin-bottom: 6px;
-        }
-
-        .auth-pass-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-        }
-
-        .auth-forgot {
-            font-size: 12px;
-            color: #94a3b8;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .auth-forgot:hover { color: #38bdf8; }
-
-        .auth-input {
-            width: 100%;
-            padding: 11px 13px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            color: #ffffff;
-            font-size: 13.5px;
-            outline: none;
-            transition: border-color 0.2s ease, background 0.2s ease;
-        }
-
-        .auth-input::placeholder { color: #64748b; }
-
-        .auth-input:focus {
-            border-color: #c084fc;
-            background: rgba(255, 255, 255, 0.09);
-        }
-
-        .auth-submit-btn {
-            width: 100%;
-            padding: 11px 16px;
-            margin-top: 16px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #b589d6 0%, #d4a5e8 100%);
-            color: #1e1035;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .auth-submit-btn:hover {
-            opacity: 0.95;
-            transform: translateY(-1px);
-        }
-
-        .auth-switch {
-            text-align: center;
-            margin-top: 16px;
-            font-size: 12.5px;
-            color: #94a3b8;
-        }
-
-        .auth-switch a {
-            color: #e2e8f0;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .auth-switch a:hover { color: #38bdf8; }
-
-        .account-box {
-            text-align: center;
-            padding: 10px 0 4px;
-        }
-
-        .account-badge {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 20px;
-            background: rgba(56, 189, 248, 0.16);
-            border: 1px solid rgba(125, 211, 252, 0.45);
-            color: #bae6fd;
-            font-size: 12.5px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
+        .modal-card.narrow { max-width: 450px; padding: 26px 24px; position: relative; }
+        .modal-card.medium { max-width: 720px; padding: 22px; position: relative; }
 
         .modal-head {
-            padding: 14px 20px;
-            background: rgba(15, 23, 42, 0.96);
+            padding: 13px 18px;
+            background: var(--bg-surface);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(186, 230, 253, 0.2);
+            border-bottom: 1px solid var(--border-soft);
             position: sticky;
             top: 0;
             z-index: 20;
         }
 
         .close-x {
-            font-size: 28px;
-            color: #cbd5e1;
+            font-size: 26px;
+            color: var(--text-muted);
             cursor: pointer;
             line-height: 1;
         }
 
-        .close-x:hover { color: #38bdf8; }
+        .close-x:hover { color: var(--accent); }
 
         .video-box {
             width: 100%;
@@ -762,7 +740,7 @@
             display: none;
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, #0b1324 0%, #162642 100%);
+            background: linear-gradient(135deg, rgba(11, 19, 36, 0.96) 0%, rgba(22, 38, 66, 0.97) 100%);
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -773,47 +751,25 @@
         }
 
         .stream-fallback-box.show { display: flex; }
-
-        .stream-fallback-box p {
-            max-width: 560px;
-            font-size: 13.5px;
-            color: #cbd5e1;
-            line-height: 1.5;
-        }
-
-        .fallback-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-        }
+        .stream-fallback-box p { max-width: 560px; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+        .fallback-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 
         .ext-player-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             align-items: center;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
             padding: 10px 12px;
             border-radius: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
-        .ext-player-label {
-            font-size: 12px;
-            color: #bae6fd;
-            font-weight: 600;
-            margin-right: 4px;
-        }
+        .ext-player-label { font-size: 12px; color: var(--accent); font-weight: 600; }
+        .mini-pill-btn { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
 
-        .mini-pill-btn {
-            padding: 6px 11px;
-            font-size: 12px;
-            border-radius: 8px;
-        }
-
-        .modal-body { padding: 20px; }
+        .modal-body { padding: 18px 20px 22px; }
         .modal-imdb-line {
             font-size: 13px;
             color: #facc15;
@@ -825,10 +781,10 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-        .desc-text { color: #cbd5e1; font-size: 14px; margin-bottom: 14px; line-height: 1.5; }
+        .desc-text { color: var(--text-muted); font-size: 13.5px; margin-bottom: 14px; line-height: 1.5; }
 
         .dl-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-        .dl-btn { flex: 1; min-width: 145px; padding: 11px 14px; font-size: 13.5px; justify-content: space-between; }
+        .dl-btn { flex: 1; min-width: 140px; padding: 10px 14px; font-size: 13px; justify-content: space-between; }
         .dl-btn span.size {
             font-size: 10.5px;
             background: rgba(0, 0, 0, 0.45);
@@ -843,125 +799,162 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            padding: 10px 0 18px;
-            border-bottom: 1px solid rgba(186, 230, 253, 0.15);
+            padding: 10px 0 16px;
+            border-bottom: 1px solid var(--border-soft);
             font-size: 12px;
-            color: #94a3b8;
+            color: var(--text-muted);
         }
 
-        /* Comments Section */
-        .comments-box { margin-top: 16px; }
-        .comments-box h4 { font-size: 15px; color: #e0f2fe; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+        .similar-strip {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0 16px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .similar-chip {
+            min-width: 150px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 8px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .similar-chip:hover { border-color: var(--accent); }
+
+        .comments-box { margin-top: 14px; }
+        .comments-box h4 { font-size: 14.5px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
 
         .email-pill {
             font-size: 11px;
             background: rgba(34, 197, 94, 0.18);
             border: 1px solid rgba(74, 222, 128, 0.45);
-            color: #86efac;
+            color: #4ade80;
             padding: 2px 9px;
             border-radius: 12px;
         }
 
-        .comment-form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
+        .comment-form { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
 
         .field-input, .field-textarea {
             width: 100%;
-            padding: 10px 12px;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(186, 230, 253, 0.28);
+            padding: 9px 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
             border-radius: 8px;
-            color: #fff;
+            color: var(--text-main);
             outline: none;
-            font-size: 13.5px;
+            font-size: 13px;
         }
 
-        .field-input:focus, .field-textarea:focus { border-color: #38bdf8; }
+        .field-input:focus, .field-textarea:focus { border-color: var(--accent); }
 
-        .comment-list { display: flex; flex-direction: column; gap: 10px; }
-
+        .comment-list { display: flex; flex-direction: column; gap: 9px; }
         .comment-item {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(186, 230, 253, 0.14);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
             border-radius: 8px;
-            padding: 10px 13px;
+            padding: 9px 12px;
         }
+        .comment-top { display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 12px; }
+        .comment-author { font-weight: 700; color: var(--accent); }
+        .comment-time { color: var(--text-muted); font-size: 11px; }
+        .comment-msg { font-size: 13px; line-height: 1.45; }
 
-        .comment-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-            gap: 8px;
-        }
-
-        .comment-author { font-size: 12.5px; font-weight: 700; color: #7dd3fc; }
-        .comment-time { font-size: 11px; color: #64748b; }
-        .comment-msg { font-size: 13.5px; color: #e2e8f0; line-height: 1.45; }
-
-        /* Inbox / Log Modal Tabs & Cards */
-        .inbox-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-        .inbox-item {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(186, 230, 253, 0.2);
+        .auth-title { text-align: center; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+        .auth-subtitle { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px; }
+        .oauth-btn {
+            width: 100%;
+            padding: 10px 14px;
             border-radius: 10px;
-            padding: 12px 14px;
-            margin-bottom: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-bottom: 9px;
+        }
+        .auth-divider { text-align: center; font-size: 11.5px; color: var(--text-muted); margin: 12px 0; }
+        .auth-submit-btn {
+            width: 100%;
+            padding: 10px 16px;
+            margin-top: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .auth-switch { text-align: center; margin-top: 14px; font-size: 12.5px; color: var(--text-muted); }
+        .auth-switch a { color: var(--accent); font-weight: 600; cursor: pointer; }
+
+        .inbox-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+        .inbox-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 11px 13px;
+            margin-bottom: 9px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 12px;
+            gap: 10px;
         }
         .del-mini-btn {
             background: rgba(225, 29, 72, 0.25);
             border: 1px solid rgba(253, 164, 175, 0.45);
             color: #fda4af;
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 6px;
-            font-size: 11.5px;
+            font-size: 11px;
             cursor: pointer;
         }
 
-        /* Toast */
         #toast {
             position: fixed;
-            bottom: 22px;
-            right: 22px;
-            background: rgba(14, 165, 233, 0.94);
+            bottom: 20px;
+            right: 20px;
+            background: rgba(2, 132, 199, 0.96);
             border: 1.5px solid #ffffff;
             color: #fff;
-            padding: 11px 20px;
+            padding: 10px 18px;
             border-radius: 10px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
-            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.45);
             z-index: 9999;
             opacity: 0;
-            transform: translateY(16px);
-            transition: 0.3s ease;
+            transform: translateY(14px);
+            transition: 0.25s ease;
             pointer-events: none;
         }
-
         #toast.show { opacity: 1; transform: translateY(0); }
 
         footer {
-            background-color: #070b13;
+            background-color: var(--bg-header);
             text-align: center;
-            padding: 24px;
-            margin-top: 45px;
-            border-top: 1px solid rgba(186, 230, 253, 0.15);
-            color: #94a3b8;
-            font-size: 13.5px;
+            padding: 22px;
+            border-top: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            font-size: 13px;
         }
 
         @media (max-width: 768px) {
             nav ul { display: none; }
             .intro-logo { font-size: 38px; }
-            .hero-content h1 { font-size: 28px; }
+            .hero-content h1 { font-size: 27px; }
         }
     </style>
 </head>
@@ -970,7 +963,7 @@
     <!-- 1. INTRO -->
     <div id="intro-screen">
         <div class="intro-logo">CINE<span>ORA LK</span></div>
-        <div class="intro-sub">Christmas Edition • Dubbed & Subbed Hub</div>
+        <div class="intro-sub">Cinema & Cartoon Hub • Dubbed & Subbed</div>
         <div class="loader-bar"><div class="loader-progress"></div></div>
     </div>
 
@@ -982,68 +975,153 @@
         <a href="#" class="logo">CINE<span>ORA LK</span></a>
         <nav>
             <ul>
-                <li><a href="#catalog" class="active" onclick="setTypeFilter('all', this)">Home</a></li>
-                <li><a href="#catalog" onclick="setTypeFilter('movies', this)">Movies</a></li>
-                <li><a href="#catalog" onclick="setTypeFilter('cartoons', this)">Cartoons</a></li>
-                <li><a href="#catalog" onclick="setTypeFilter('favorites', this)">Favorites</a></li>
+                <li><a href="#catalog" class="active" onclick="setTypeFilter('all', this)" data-i18n="navHome">Home</a></li>
+                <li><a href="#catalog" onclick="setTypeFilter('movies', this)" data-i18n="navMovies">Movies</a></li>
+                <li><a href="#catalog" onclick="setTypeFilter('cartoons', this)" data-i18n="navCartoons">Cartoons</a></li>
+                <li><a href="#catalog" onclick="setTypeFilter('favorites', this)" data-i18n="navFavs">Favorites</a></li>
+                <li><a href="#catalog" onclick="setTypeFilter('watchlist', this)" data-i18n="navWatchlist">Watchlist</a></li>
+                <li><a href="#catalog" onclick="setTypeFilter('history', this)" data-i18n="navHistory">History</a></li>
             </ul>
         </nav>
         <div class="header-right">
             <input type="text" id="searchInput" class="search-box" placeholder="Search title..." onkeyup="applyFilters()">
-            <button class="ice-btn small-ice" onclick="openRequestModal()">Request</button>
-            <button class="ice-btn small-ice" onclick="openAdminInbox()">Inbox</button>
-            <button class="ice-btn small-ice" id="openSignInBtn" onclick="handleAuthButtonClick()">Sign In</button>
+            <button type="button" class="ice-btn small-ice" id="langToggleBtn" onclick="toggleLanguage()">SI / EN</button>
+            <button type="button" class="ice-btn small-ice" id="themeToggleBtn" onclick="toggleTheme()">🌙</button>
+            <button type="button" class="ice-btn small-ice" onclick="openNotificationsModal()">
+                🔔 <span class="notif-dot" id="notifCountBadge">3</span>
+            </button>
+            <button type="button" class="ice-btn small-ice" onclick="openAdminStudio()">Studio</button>
+            <button type="button" class="ice-btn small-ice" onclick="openRequestModal()">Request</button>
+            <button type="button" class="ice-btn small-ice" onclick="openAdminInbox()">Inbox</button>
+            <button type="button" class="ice-btn small-ice" id="openSignInBtn" onclick="openSignIn()">Sign In</button>
         </div>
     </header>
 
     <!-- 4. HERO -->
     <section class="hero">
         <div class="hero-content">
-            <span class="badge">Merry Christmas • CINEORA LK Final Edition</span>
-            <h1>Sinhala Dubbed & Subbed Cinema</h1>
-            <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Collections, Favorites, IMDb Ratings, සහ Global Comments සමඟින්.</p>
-            <a href="#catalog" class="ice-btn" style="padding:11px 24px;">Explore Catalog</a>
+            <span class="badge">CINEORA LK • Sinhala Dubbed & Subbed Hub</span>
+            <h1 id="heroTitle">Sinhala Dubbed & Subbed Cinema</h1>
+            <p id="heroDesc">Trending, Recently Added, Top Rated, Continue Watching, Watchlist, Favorites, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.</p>
+            <div class="hero-actions">
+                <a href="#catalog" class="ice-btn" style="padding:10px 22px;" id="heroExploreBtn">Explore Catalog</a>
+                <button type="button" class="ice-btn" style="padding:10px 18px;" onclick="openTopRatedPick()">★ Top Rated Pick</button>
+            </div>
         </div>
     </section>
 
-    <!-- 5. CATALOG -->
-    <div class="container" id="catalog">
-        <div class="top-bar">
-            <div class="section-title" id="sectionHeading">All Titles</div>
-            <div class="filter-buttons">
-                <button class="ice-btn filter-btn active" id="btn-all" onclick="setTypeFilter('all', this)">All</button>
-                <button class="ice-btn filter-btn" id="btn-movies" onclick="setTypeFilter('movies', this)">Movies</button>
-                <button class="ice-btn filter-btn" id="btn-cartoons" onclick="setTypeFilter('cartoons', this)">Cartoons</button>
-                <button class="ice-btn filter-btn" id="btn-dub" onclick="setTypeFilter('dub', this)">සිංහල හඬකැවූ</button>
-                <button class="ice-btn filter-btn" id="btn-sub" onclick="setTypeFilter('sub', this)">සිංහල උපසිරැසි</button>
-                <button class="ice-btn filter-btn" id="btn-favorites" onclick="setTypeFilter('favorites', this)">Favorites</button>
+    <!-- 5. SPOTLIGHT ROWS + CATALOG -->
+    <div class="main-wrap">
+
+        <!-- Continue Watching -->
+        <section class="shelf-section" id="continueSection" style="display:none;">
+            <div class="shelf-header">
+                <div class="shelf-title" id="continueTitle">▶ Continue Watching</div>
+                <span class="shelf-sub">ඔබ ළඟදී නැරඹූ Titles</span>
             </div>
+            <div class="shelf-row" id="continueRow"></div>
+        </section>
+
+        <!-- Trending Now -->
+        <section class="shelf-section">
+            <div class="shelf-header">
+                <div class="shelf-title" id="trendingTitle">🔥 Trending Now</div>
+                <span class="shelf-sub">ජනප්‍රිය Movies & Cartoons</span>
+            </div>
+            <div class="shelf-row" id="trendingRow"></div>
+        </section>
+
+        <!-- Recently Added -->
+        <section class="shelf-section">
+            <div class="shelf-header">
+                <div class="shelf-title" id="recentTitle">🆕 Recently Added</div>
+                <span class="shelf-sub">අලුතින් එකතු කළ Titles</span>
+            </div>
+            <div class="shelf-row" id="recentRow"></div>
+        </section>
+
+        <!-- Top Rated -->
+        <section class="shelf-section">
+            <div class="shelf-header">
+                <div class="shelf-title" id="topRatedTitle">⭐ Top Rated (IMDb)</div>
+                <span class="shelf-sub">ඉහළම IMDb Ratings ඇති Titles</span>
+            </div>
+            <div class="shelf-row" id="topRatedRow"></div>
+        </section>
+
+        <!-- Full Catalog -->
+        <div id="catalog">
+            <div class="top-bar">
+                <div class="section-title" id="sectionHeading">All Titles</div>
+                <div class="filter-buttons">
+                    <button type="button" class="ice-btn filter-btn active" id="btn-all" onclick="setTypeFilter('all', this)">All</button>
+                    <button type="button" class="ice-btn filter-btn" id="btn-movies" onclick="setTypeFilter('movies', this)">Movies</button>
+                    <button type="button" class="ice-btn filter-btn" id="btn-cartoons" onclick="setTypeFilter('cartoons', this)">Cartoons</button>
+                    <button type="button" class="ice-btn filter-btn" id="btn-dub" onclick="setTypeFilter('dub', this)">සිංහල හඬකැවූ</button>
+                    <button type="button" class="ice-btn filter-btn" id="btn-sub" onclick="setTypeFilter('sub', this)">සිංහල උපසිරැසි</button>
+                    <button type="button" class="ice-btn filter-btn" id="btn-favorites" onclick="setTypeFilter('favorites', this)">Favorites</button>
+                    <button type="button" class="ice-btn filter-btn" id="btn-watchlist" onclick="setTypeFilter('watchlist', this)">Watchlist</button>
+                    <button type="button" class="ice-btn filter-btn" id="btn-history" onclick="setTypeFilter('history', this)">History</button>
+                </div>
+            </div>
+
+            <!-- Advanced Search Filters (Year, Language, Sort) -->
+            <div class="advanced-bar">
+                <span class="collection-label">Advanced Filter:</span>
+                <select id="yearFilter" class="select-filter" onchange="applyFilters()">
+                    <option value="all">All Years</option>
+                    <option value="2020s">2020 – 2026</option>
+                    <option value="2010s">2010 – 2019</option>
+                    <option value="pre2010">Before 2010</option>
+                </select>
+                <select id="langFilter" class="select-filter" onchange="applyFilters()">
+                    <option value="all">All Languages</option>
+                    <option value="dub">Sinhala Dubbed</option>
+                    <option value="sub">Sinhala Subtitles</option>
+                </select>
+                <select id="sortFilter" class="select-filter" onchange="applyFilters()">
+                    <option value="default">Sort: Default</option>
+                    <option value="imdb">Sort: Highest IMDb</option>
+                    <option value="newest">Sort: Newest Year</option>
+                    <option value="title">Sort: A - Z</option>
+                </select>
+                <button type="button" class="ice-btn mini-pill-btn" onclick="resetAllFilters()">Reset</button>
+            </div>
+
+            <!-- Franchise Collections -->
+            <div class="collection-bar">
+                <span class="collection-label">Collections:</span>
+                <button type="button" class="col-pill active" onclick="setCollection('all', this)">All Series</button>
+                <button type="button" class="col-pill" onclick="setCollection('Ice Age', this)">Ice Age</button>
+                <button type="button" class="col-pill" onclick="setCollection('HTTYD', this)">How to Train Your Dragon</button>
+                <button type="button" class="col-pill" onclick="setCollection('Kung Fu Panda', this)">Kung Fu Panda</button>
+                <button type="button" class="col-pill" onclick="setCollection('Hotel Transylvania', this)">Hotel Transylvania</button>
+                <button type="button" class="col-pill" onclick="setCollection('Shrek', this)">Shrek</button>
+                <button type="button" class="col-pill" onclick="setCollection('Cars', this)">Cars</button>
+                <button type="button" class="col-pill" onclick="setCollection('White Snake', this)">White Snake</button>
+                <button type="button" class="col-pill" onclick="setCollection('The Conjuring', this)">The Conjuring Universe</button>
+                <button type="button" class="col-pill" onclick="setCollection('Harry Potter', this)">Harry Potter</button>
+                <button type="button" class="col-pill" onclick="setCollection('Terrifier', this)">Terrifier</button>
+                <button type="button" class="col-pill" onclick="setCollection('Zootopia', this)">Zootopia</button>
+                <button type="button" class="col-pill" onclick="setCollection('John Wick', this)">John Wick</button>
+                <button type="button" class="col-pill" onclick="setCollection('It', this)">It</button>
+                <button type="button" class="col-pill" onclick="setCollection('Transformers', this)">Transformers</button>
+            </div>
+
+            <div class="movie-grid" id="movieGrid"></div>
         </div>
 
-        <!-- Franchise Collections -->
-        <div class="collection-bar">
-            <span class="collection-label">Collections:</span>
-            <button class="col-pill active" onclick="setCollection('all', this)">All Series</button>
-            <button class="col-pill" onclick="setCollection('Ice Age', this)">Ice Age</button>
-            <button class="col-pill" onclick="setCollection('HTTYD', this)">How to Train Your Dragon</button>
-            <button class="col-pill" onclick="setCollection('Kung Fu Panda', this)">Kung Fu Panda</button>
-            <button class="col-pill" onclick="setCollection('Hotel Transylvania', this)">Hotel Transylvania</button>
-            <button class="col-pill" onclick="setCollection('Shrek', this)">Shrek</button>
-            <button class="col-pill" onclick="setCollection('Cars', this)">Cars</button>
-            <button class="col-pill" onclick="setCollection('White Snake', this)">White Snake</button>
-            <button class="col-pill" onclick="setCollection('The Conjuring', this)">The Conjuring Universe</button>
-            <button class="col-pill" onclick="setCollection('Harry Potter', this)">Harry Potter</button>
-            <button class="col-pill" onclick="setCollection('Terrifier', this)">Terrifier</button>
-            <button class="col-pill" onclick="setCollection('Zootopia', this)">Zootopia</button>
-            <button class="col-pill" onclick="setCollection('John Wick', this)">John Wick</button>
-            <button class="col-pill" onclick="setCollection('It', this)">It</button>
-            <button class="col-pill" onclick="setCollection('Transformers', this)">Transformers</button>
-        </div>
-
-        <div class="movie-grid" id="movieGrid"></div>
+        <!-- Upcoming Movies Shelf -->
+        <section class="shelf-section" style="margin-top:34px;">
+            <div class="shelf-header">
+                <div class="shelf-title">📅 Upcoming Movies & Cartoons</div>
+                <span class="shelf-sub">ඉදිරියේදී එකතු වන Titles</span>
+            </div>
+            <div class="upcoming-grid" id="upcomingGrid"></div>
+        </section>
     </div>
 
-    <!-- 5B. SELECTIVE 18+ ADULTS ONLY / GRAPHIC WARNING MODAL -->
+    <!-- 5B. SELECTIVE 18+ ADULTS ONLY WARNING MODAL -->
     <div class="modal-backdrop" id="adultWarningModal">
         <div class="adult-warn-card">
             <div class="adult-warn-banner">
@@ -1063,7 +1141,7 @@
         </div>
     </div>
 
-    <!-- 6. PLYR PLAYER + EXTERNAL VLC/MX FALLBACK + DOWNLOAD + GLOBAL COMMENTS MODAL -->
+    <!-- 6. VIDEO PLAYER + FALLBACK + DOWNLOAD + SIMILAR + GLOBAL COMMENTS MODAL -->
     <div class="modal-backdrop" id="videoModal">
         <div class="modal-card">
             <div class="modal-head">
@@ -1073,25 +1151,26 @@
             <div class="video-box">
                 <video id="moviePlayer" playsinline controls preload="metadata"></video>
                 <div class="stream-fallback-box" id="streamFallbackBox">
-                    <strong style="font-size:16px; color:#7dd3fc;">MKV / HEVC / External Stream Player</strong>
-                    <p id="fallbackMsg">මෙම video එක MKV/HEVC codec හෝ external link එකක් නිසා browser එකේ කෙලින්ම play නොවේ. පහළ buttons වලින් <strong>VLC / MX Player</strong> හරහා download නොකර online බලන්න පුළුවන්!</p>
+                    <strong style="font-size:16px; color:#7dd3fc;">Direct Stream / External Player Ready</strong>
+                    <p id="fallbackMsg">මෙම link එක browser එක ඇතුළේ direct play වීමට සීමා වී ඇති බැවින් Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න පුළුවන්.</p>
                     <div class="fallback-actions">
+                        <a id="externalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Direct Stream</a>
                         <a id="vlcIntentBtn" href="#" class="ice-btn small-ice">Open in VLC (Phone)</a>
                         <a id="mxIntentBtn" href="#" class="ice-btn small-ice">Open in MX Player</a>
-                        <a id="externalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Direct Link</a>
                         <button type="button" class="ice-btn small-ice" onclick="copyVlcStreamLink()">Copy Link for PC VLC</button>
-                        <button type="button" class="ice-btn small-ice" onclick="retryBrowserStream()">Try Browser Player</button>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="modal-imdb-line">
                     <span id="modalMovieImdb">★ IMDb: N/A</span>
-                    <a id="directStreamTabBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Direct Link</a>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="ice-btn mini-pill-btn" id="modalWatchlistBtn" onclick="toggleWatchlistFromModal()">+ Watchlist</button>
+                        <a id="directStreamTabBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn mini-pill-btn">Open Direct Link</a>
+                    </div>
                 </div>
                 <p class="desc-text" id="modalMovieDesc"></p>
 
-                <!-- Always-Available External Player Stream Bar -->
                 <div class="ext-player-bar">
                     <span class="ext-player-label">Stream in App (No Download):</span>
                     <a id="barVlcBtn" href="#" class="ice-btn mini-pill-btn">VLC App (Android)</a>
@@ -1100,15 +1179,15 @@
                 </div>
 
                 <div class="dl-row">
-                    <button class="ice-btn dl-btn" onclick="startDirectDownload('480p')">
+                    <button type="button" class="ice-btn dl-btn" onclick="startDirectDownload('480p')">
                         <span>Download 480p</span>
                         <span class="size">SD</span>
                     </button>
-                    <button class="ice-btn dl-btn" onclick="startDirectDownload('720p')">
+                    <button type="button" class="ice-btn dl-btn" onclick="startDirectDownload('720p')">
                         <span>Download 720p</span>
                         <span class="size">HD</span>
                     </button>
-                    <button class="ice-btn dl-btn" onclick="startDirectDownload('1080p')">
+                    <button type="button" class="ice-btn dl-btn" onclick="startDirectDownload('1080p')">
                         <span>Download 1080p</span>
                         <span class="size">Full HD</span>
                     </button>
@@ -1116,13 +1195,19 @@
 
                 <div class="action-strip">
                     <span>PC VLC එකේ බලන්න: Copy URL ඔබලා VLC එකේ Ctrl+N ගහලා Paste කරන්න.</span>
-                    <button class="ice-btn small-ice" id="reportBrokenBtn" onclick="reportBrokenLink()">Report Broken Link</button>
+                    <button type="button" class="ice-btn small-ice" id="reportBrokenBtn" onclick="reportBrokenLink()">Report Broken Link</button>
+                </div>
+
+                <!-- You May Also Like -->
+                <div style="margin-top:12px;">
+                    <div style="font-size:13.5px; font-weight:700; color:var(--accent);">🎯 You May Also Like</div>
+                    <div class="similar-strip" id="similarStrip"></div>
                 </div>
 
                 <!-- Global Comments Box -->
                 <div class="comments-box">
                     <h4>
-                        <span>Comments (<span id="commentCount">0</span>)</span>
+                        <span>Comments & Reviews (<span id="commentCount">0</span>)</span>
                         <span class="email-pill" id="commentSyncBadge">Google Sheet Sync</span>
                     </h4>
                     <form class="comment-form" onsubmit="addComment(event)">
@@ -1141,7 +1226,7 @@
         <div class="modal-card narrow">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeRequestModal()">&times;</span>
             <h3 style="margin-bottom:14px;">Request a Film / Cartoon</h3>
-            <form onsubmit="submitFilmRequest(event)" style="display:flex; flex-direction:column; gap:12px;">
+            <form onsubmit="submitFilmRequest(event)" style="display:flex; flex-direction:column; gap:11px;">
                 <input type="text" id="reqUserName" class="field-input" placeholder="ඔයාගේ නම (Optional)">
                 <input type="text" id="reqFilmName" class="field-input" placeholder="අවශ්‍ය Movie / Cartoon එකේ නම" required>
                 <select id="reqLangType" class="field-input">
@@ -1149,17 +1234,17 @@
                     <option value="සිංහල උපසිරැසි">සිංහල උපසිරැසි</option>
                 </select>
                 <textarea id="reqNote" rows="2" class="field-textarea" placeholder="අමතර විස්තරයක් තියේ නම්..."></textarea>
-                <button type="submit" class="ice-btn" id="sendReqBtn" style="padding:11px;">Send Request</button>
+                <button type="submit" class="ice-btn" id="sendReqBtn" style="padding:10px;">Send Request</button>
             </form>
         </div>
     </div>
 
-    <!-- 8. INBOX MODAL (REQUESTS + BROKEN REPORTS LOG) -->
+    <!-- 8. INBOX MODAL -->
     <div class="modal-backdrop" id="adminInboxModal">
         <div class="modal-card medium">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeAdminInbox()">&times;</span>
             <h3 style="margin-bottom:6px;">CINEORA LK — Requests & Reports Log</h3>
-            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:16px;">සෑම Request එකක්ම සහ Broken Report එකක්ම ඔයාගේ Gmail එකටත් එනවා; මෙතනින්ද බලන්න පුළුවන්.</p>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">සෑම Request එකක්ම සහ Broken Report එකක්ම ඔයාගේ Gmail එකටත් එනවා; මෙතනින්ද බලන්න පුළුවන්.</p>
 
             <div class="inbox-tabs">
                 <button type="button" class="ice-btn small-ice active" id="tabReqBtn" onclick="switchInboxTab('requests')">Film Requests (<span id="reqTotalCount">0</span>)</button>
@@ -1169,66 +1254,38 @@
         </div>
     </div>
 
-    <!-- 9. WELCOME BACK SIGN IN / ACCOUNT MODAL -->
+    <!-- 9. SIGN IN / ACCOUNT MODAL -->
     <div class="modal-backdrop" id="signInModal">
-        <div class="modal-card narrow auth-card">
+        <div class="modal-card narrow">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeSignIn()">&times;</span>
-
-            <!-- Logged-in Account View -->
-            <div id="loggedInView" class="account-box" style="display:none;">
-                <div class="account-badge" id="activeProviderBadge">Signed In</div>
+            <div id="loggedInView" style="display:none; text-align:center;">
                 <h2 class="auth-title" id="activeUserName">User</h2>
-                <p class="auth-subtitle" id="activeUserEmail" style="margin-bottom:20px;">user@example.com</p>
+                <p class="auth-subtitle" id="activeUserEmail">user@example.com</p>
+                <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;" id="userStatsSummary"></div>
                 <button type="button" class="auth-submit-btn" onclick="closeSignIn()">Continue Watching</button>
-                <button type="button" class="oauth-btn" style="margin-top:12px;" onclick="handleSignOut()">Sign Out</button>
+                <button type="button" class="oauth-btn" style="margin-top:10px;" onclick="handleSignOut()">Sign Out</button>
             </div>
-
-            <!-- Sign In / Sign Up Form View -->
             <div id="authFormView">
                 <h2 class="auth-title" id="authHeading">Welcome Back</h2>
-                <p class="auth-subtitle" id="authSubheading">Sign in to watch your favorite movies</p>
-
-                <button type="button" class="oauth-btn" onclick="socialSignIn('Google')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.21v3.1C3.18 21.44 7.26 24 12 24z"/>
-                        <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.61H1.21A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.21 5.39l4.06-3.1z"/>
-                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.26 0 3.18 2.56 1.21 6.61l4.06 3.1c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                    </svg>
-                    <span>Continue with Google</span>
-                </button>
-
-                <button type="button" class="oauth-btn" onclick="socialSignIn('Apple')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
-                    </svg>
-                    <span>Continue with Apple</span>
-                </button>
-
+                <p class="auth-subtitle" id="authSubheading">Sign in to save Favorites, Watchlist & History</p>
+                <button type="button" class="oauth-btn" onclick="socialSignIn('Google')">Continue with Google</button>
+                <button type="button" class="oauth-btn" onclick="socialSignIn('Apple')">Continue with Apple</button>
                 <div class="auth-divider">or continue with email</div>
-
                 <form onsubmit="handleAuthSubmit(event)">
-                    <div id="signUpNameGroup" style="display:none; margin-bottom:12px;">
-                        <label class="auth-label" for="authNameInput">Display Name</label>
-                        <input type="text" id="authNameInput" class="auth-input" placeholder="Your name">
+                    <div id="signUpNameGroup" style="display:none; margin-bottom:10px;">
+                        <label style="font-size:12px; display:block; margin-bottom:4px;">Display Name</label>
+                        <input type="text" id="authNameInput" class="field-input" placeholder="Your name">
                     </div>
-
-                    <div style="margin-bottom:12px;">
-                        <label class="auth-label" for="authEmailInput">Email</label>
-                        <input type="email" id="authEmailInput" class="auth-input" placeholder="you@example.com" required>
+                    <div style="margin-bottom:10px;">
+                        <label style="font-size:12px; display:block; margin-bottom:4px;">Email</label>
+                        <input type="email" id="authEmailInput" class="field-input" placeholder="you@example.com" required>
                     </div>
-
                     <div>
-                        <div class="auth-pass-row">
-                            <label class="auth-label" for="authPasswordInput" style="margin-bottom:0;">Password</label>
-                            <a class="auth-forgot" onclick="handleForgotPassword()">Forgot password?</a>
-                        </div>
-                        <input type="password" id="authPasswordInput" class="auth-input" placeholder="••••••••" required>
+                        <label style="font-size:12px; display:block; margin-bottom:4px;">Password</label>
+                        <input type="password" id="authPasswordInput" class="field-input" placeholder="••••••••" required>
                     </div>
-
                     <button type="submit" class="auth-submit-btn" id="authSubmitBtn">Sign In</button>
                 </form>
-
                 <div class="auth-switch" id="authSwitchText">
                     Don't have an account? <a onclick="toggleAuthMode()">Sign Up</a>
                 </div>
@@ -1236,21 +1293,56 @@
         </div>
     </div>
 
+    <!-- 10. NOTIFICATIONS MODAL -->
+    <div class="modal-backdrop" id="notificationsModal">
+        <div class="modal-card narrow">
+            <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeNotificationsModal()">&times;</span>
+            <h3 style="margin-bottom:12px;">🔔 Notifications</h3>
+            <div class="inbox-item"><div><strong>New Franchise Added:</strong> The Conjuring Universe, John Wick, Transformers & Zootopia collections live!</div></div>
+            <div class="inbox-item"><div><strong>Watchlist & History:</strong> Favorite (❤️) සහ Watchlist (🔖) buttons භාවිතා කර ඔබේ list එක හදාගන්න.</div></div>
+            <div class="inbox-item"><div><strong>Studio Preview:</strong> Header එකේ <em>Studio</em> ඔබා local browser catalog එකට අලුත් item එකක් add කරලා test කරන්න පුළුවන්.</div></div>
+        </div>
+    </div>
+
+    <!-- 11. LOCAL STUDIO PREVIEW MODAL -->
+    <div class="modal-backdrop" id="studioModal">
+        <div class="modal-card medium">
+            <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeAdminStudio()">&times;</span>
+            <h3 style="margin-bottom:6px;">🛠️ CINEORA Studio (Local Browser Preview)</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">මෙතනින් add කරන item එක ඔබේ browser එකේ localStorage වල save වෙයි. හැම visitor කෙනෙකුටම permanent වෙන්න `moviesData` array එකට දාන්න.</p>
+            <form onsubmit="addLocalStudioItem(event)" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:16px;">
+                <input type="text" id="stTitle" class="field-input" placeholder="Title (e.g. Avatar 2 Sinhala Dubbed)" required>
+                <input type="text" id="stYear" class="field-input" placeholder="Year (e.g. 2024)" value="2025">
+                <select id="stCategory" class="field-input">
+                    <option value="movies">Movies</option>
+                    <option value="cartoons">Cartoons</option>
+                </select>
+                <select id="stMode" class="field-input">
+                    <option value="dub">සිංහල හඬකැවූ (Dub)</option>
+                    <option value="sub">සිංහල උපසිරැසි (Sub)</option>
+                </select>
+                <input type="text" id="stImdb" class="field-input" placeholder="IMDb (e.g. 7.8/10)" value="7.5/10">
+                <input type="text" id="stPoster" class="field-input" placeholder="Poster path (e.g. logo.jpeg)" value="logo.jpeg">
+                <input type="url" id="stLink" class="field-input" style="grid-column: 1 / -1;" placeholder="Direct Video Stream URL (.mp4 / stream link)" required>
+                <button type="submit" class="ice-btn small-ice" style="grid-column: 1 / -1; padding:10px;">+ Add to Local Catalog</button>
+            </form>
+            <div id="customStudioList"></div>
+        </div>
+    </div>
+
     <div id="toast">CINEORA LK</div>
 
     <footer>
-        <p>&copy; 2026 <strong style="color:#fff;">CINEORA LK</strong> (<strong style="color:#7dd3fc;">CineOraLK.com</strong>) — Movies & Cartoons. Merry Christmas</p>
+        <p>&copy; 2026 <strong style="color:var(--text-main);">CINEORA LK</strong> (<strong style="color:var(--accent);">CineOraLK.com</strong>) — Sinhala Dubbed & Subbed Movies & Cartoons.</p>
     </footer>
 
     <!-- Plyr JS -->
     <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
     <script>
-        // ================= WEB3FORMS + GOOGLE SHEET GLOBAL COMMENTS CONFIG =================
         const WEB3FORMS_ACCESS_KEY = "847e649d-5057-473b-ad4a-e44dfb17a08a";
         const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
         const GOOGLE_COMMENTS_URL = "https://script.google.com/macros/s/AKfycby8MTPiA6EYjMMGwGgH23F9jv5yKjM8wiZxhoyI_LEZeMcXhznV-W8yaqIlbdyFZx3s/exec";
 
-        // Replace CineSubz.com / CineSubz labels with CineOraLK.com (keeps stream link intact)
         function sanitizeBrandText(text) {
             return String(text || '')
                 .replace(/www\.cinesubz\.(com|co|lk|net|org)/gi, 'CineOraLK.com')
@@ -1260,26 +1352,19 @@
         }
 
         async function sendEmailNotification(subject, fields) {
-            if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("YOUR_WEB3FORMS")) {
-                return false;
-            }
+            if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("YOUR_WEB3FORMS")) return false;
             const res = await fetch(WEB3FORMS_ENDPOINT, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
                 body: JSON.stringify({
                     access_key: WEB3FORMS_ACCESS_KEY,
-                    subject: subject,
+                    subject,
                     from_name: "CINEORA LK Website",
                     ...fields
                 })
             });
             const data = await res.json();
-            if (!res.ok || !data.success) {
-                throw new Error(data.message || "Web3Forms error");
-            }
+            if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms error");
             return true;
         }
 
@@ -1290,9 +1375,8 @@
             });
         }
 
-        // ================= 86 ITEMS DATA (64 PREVIOUS + 22 NEW ITEMS) =================
-        // Note: Set `adultWarning: true` ONLY on mature/graphic/explicit titles (e.g., Terrifier, Game of Thrones).
-        const moviesData = [
+        // ================= 86 BASE ITEMS DATA =================
+        const baseMoviesData = [
             { id: 1, title: "Home Alone (1990) Sinhala Dubbed", query: "Home Alone 1990", category: "movies", mode: "dub", collection: "", year: "1990", imdb: "7.8/10", poster: "posters/1.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone/Home%20Alone%20(1990)%201080p.mp4.mp4", desc: "නත්තල් නිවාඩුවට පවුලේ අය යද්දී ගෙදර තනිවෙන කෙවින්ගේ සිංහල හඬකැවූ චිත්‍රපටය." },
             { id: 2, title: "Home Alone 2 Sinhala Dubbed", query: "Home Alone 2 Lost in New York", category: "movies", mode: "dub", collection: "", year: "1992", imdb: "6.9/10", poster: "posters/2.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone-2/Home_Alone_2_Lost_in_New_York_1992_1080p.mp4.mp4", desc: "නිව්යෝර්ක් නගරයේ තනිවෙන කෙවින්ගේ අලුත් නත්තල් වික්‍රමය - සිංහල හඬකැවූ." },
             { id: 3, title: "Big Hero 6 Sinhala Dubbed", query: "Big Hero 6", category: "cartoons", mode: "dub", collection: "", year: "2014", imdb: "7.8/10", poster: "posters/3.jpeg", link: "https://dl.sinhalacartoons.com/Big-Hero-6/Big%20Hero%206%20sinhala%20dubbed.mp4", desc: "හීරෝ සහ බේමැක්ස් රොබෝවා එක්ව නගරය බේරගන්නා සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
@@ -1350,38 +1434,30 @@
             { id: 55, title: "White Snake (2019) Sinhala Dubbed", query: "White Snake 2019", category: "cartoons", mode: "dub", collection: "White Snake", year: "2019", imdb: "7.0/10", poster: "posters/55.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/White_Snake_2019_480P_%E0%B7%83%E0%B7%92%E0%B6%82%E0%B7%84%E0%B6%BD_%E0%B7%84%E0%B6%A9%E0%B6%9A%E0%B7%90%E0%B7%80%E0%B7%96_%E0%B6%A0%E0%B7%92%E0%B6%AD%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B6%B4%E0%B6%A7%E0%B6%BA_%40sinhalafilmsgo_mp4.mp4", desc: "White Snake (2019) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
             { id: 56, title: "Green Snake (White Snake 2) Sinhala Dubbed", query: "White Snake 2 Green Snake", category: "cartoons", mode: "dub", collection: "White Snake", year: "2021", imdb: "N/A", poster: "posters/56.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/White.Snake.2.%20green.snake%20Sinhala.Dubbed.720P.AAC.10bit..mp4", desc: "Green Snake (White Snake 2) සිංහල හඬකැවූ කාටූන්." },
             { id: 57, title: "White Snake 3 : Afloat Sinhala Subtitles", query: "White Snake Afloat", category: "cartoons", mode: "sub", collection: "White Snake", year: "2024", imdb: "7.0/10", poster: "posters/57.jpeg", link: "https://dl.sinhalacartoons.com/White-Snake/video.mp4", desc: "White Snake 3: Afloat - සිංහල උපසිරැසි සහිතයි." },
-            // === THE CONJURING FRANCHISE ===
             { id: 58, title: "The Conjuring (2013) Sinhala Dubbed", query: "The Conjuring 2013", category: "movies", mode: "dub", collection: "The Conjuring", year: "2013", imdb: "7.5/10", poster: "posters/58.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=8TGybkBPxWw1lLNA", desc: "The Conjuring (2013) සිංහල හඬකැවූ ත්‍රාසජනක චිත්‍රපටය — CineOraLK.com.", customFallback: true },
             { id: 59, title: "The Conjuring 2 Sinhala Dubbed", query: "The Conjuring 2 2016", category: "movies", mode: "dub", collection: "The Conjuring", year: "2016", imdb: "7.3/10", poster: "posters/59.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=GUQdCO7D7oMvTyhk", desc: "The Conjuring 2 (2016) සිංහල හඬකැවූ ත්‍රාසජනක චිත්‍රපටය — CineOraLK.com.", customFallback: true },
             { id: 60, title: "The Conjuring: The Devil Made Me Do It (2021) Sinhala Subtitles", query: "The Conjuring The Devil Made Me Do It", category: "movies", mode: "sub", collection: "The Conjuring", year: "2021", imdb: "6.3/10", poster: "posters/60.jpeg", link: "https://t1.zedacloud.xyz/The.Conjuring.The.Devil.Made.Me.Do.It.(2021)%5Bwww.CineSubz.com%5D-720p.mp4?token=tqnpsp.UJ4rac8XnhmVnwgMpJijhm&dl=1&d=XaTkcaUEBy_y", desc: "The Conjuring: The Devil Made Me Do It (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 61, title: "The Conjuring: Last Rites (2025) Sinhala Subtitles", query: "The Conjuring Last Rites 2025", category: "movies", mode: "sub", collection: "The Conjuring", year: "2025", imdb: "N/A", poster: "posters/61.jpeg", link: "https://t45.zedacloud.xyz/The%20Conjuring%20Last%20Rites%20(2025)%20English%20WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqnpvt.Tf0_qHSLKdOQpNV4spDp_k&dl=1&d=4rHIrMBVdGf5", desc: "The Conjuring: Last Rites (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            // === HARRY POTTER FRANCHISE ===
             { id: 62, title: "Harry Potter And The Philosopher's Stone (2001) Sinhala Dubbed - CineOraLK.com", query: "Harry Potter and the Sorcerer's Stone 2001", category: "movies", mode: "dub", collection: "Harry Potter", year: "2001", imdb: "7.6/10", poster: "posters/62.jpeg", link: "https://t1.zedacloud.xyz/Harry%20Potter%201%20(2001)%20720p%20-%20www.CineSubz.com.mp4?token=tqnxqf.BhjyPJwR2nGjniTm2Wb0__&dl=1&d=eSGi50Jbscp1", desc: "Harry Potter And The Philosopher's Stone (2001) සිංහල හඬකැවූ චිත්‍රපටය — CineOraLK.com." },
             { id: 63, title: "Harry Potter And The Chamber Of Secrets (2002) Sinhala Dubbed - CineOraLK.com", query: "Harry Potter and the Chamber of Secrets 2002", category: "movies", mode: "dub", collection: "Harry Potter", year: "2002", imdb: "7.4/10", poster: "posters/63.jpeg", link: "https://t1.zedacloud.xyz/Harry.Potter%202(2002).720p.%20-%20www.CineSubz.com.mp4?token=tqnxwd.mTvAgnlEZZxfCLy5L1tDrH&dl=1&d=3yVGZR2q-quo", desc: "Harry Potter And The Chamber Of Secrets (2002) සිංහල හඬකැවූ චිත්‍රපටය — CineOraLK.com." },
             { id: 64, title: "Harry Potter And The Prisoner Of Azkaban (2004) Sinhala Dubbed - CineOraLK.com", query: "Harry Potter and the Prisoner of Azkaban 2004", category: "movies", mode: "dub", collection: "Harry Potter", year: "2004", imdb: "7.9/10", poster: "posters/64.jpeg", link: "https://t1.zedacloud.xyz/Harry%20Potter%203%20(2004)%20720p%20%20-%20www.CineSubz.com.mp4?token=tqnxzp.NNL72oTIJIS_aUmnSbtBXe&dl=1&d=fp_sCop2_2WR", desc: "Harry Potter And The Prisoner Of Azkaban (2004) සිංහල හඬකැවූ චිත්‍රපටය — CineOraLK.com." },
-            // === TERRIFIER FRANCHISE (18+ / GRAPHIC VIOLENCE WARNING ENABLED) ===
             { id: 65, title: "Terrifier (2016) Sinhala Subtitles - CineOraLK.com", query: "Terrifier 2016", category: "movies", mode: "sub", collection: "Terrifier", year: "2016", imdb: "5.6/10", poster: "posters/65.jpeg", link: "https://t2.zedacloud.xyz/Terrifier.2017.BluRay-%5BCineSubz.co%5D-720p.mp4?token=tqow6z.jbRT2uEKWRgoAN404M8tCe&dl=1&d=oI-f6H14X0Xh", desc: "Terrifier (2016) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", adultWarning: true },
             { id: 66, title: "Terrifier 2 (2022) Sinhala Subtitles - CineOraLK.com", query: "Terrifier 2 2022", category: "movies", mode: "sub", collection: "Terrifier", year: "2022", imdb: "6.1/10", poster: "posters/66.jpeg", link: "https://t2.zedacloud.xyz/Terrifier.2.2022.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqowcw.kNo8d8EEV9BNKwGw7cUJtg&dl=1&d=HmiIyc0qT0dR", desc: "Terrifier 2 (2022) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", adultWarning: true },
             { id: 67, title: "Terrifier 3 (2024) Sinhala Subtitles - CineOraLK.com", query: "Terrifier 3 2024", category: "movies", mode: "sub", collection: "Terrifier", year: "2024", imdb: "6.2/10", poster: "posters/67.jpeg", link: "https://t45.zedacloud.xyz/Terrifier.3.2024.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqowg3.VGwBmOI-x0WCW5F-2nz2QX&dl=1&d=Jvg50seUExV5", desc: "Terrifier 3 (2024) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", adultWarning: true },
-            // === ZOOTOPIA FRANCHISE ===
             { id: 68, title: "Zootopia (2016) Sinhala Subtitles - CineOraLK.com", query: "Zootopia 2016", category: "cartoons", mode: "sub", collection: "Zootopia", year: "2016", imdb: "8.0/10", poster: "posters/68.jpeg", link: "https://t2.zedacloud.xyz/Zootopia.2016.BluRay-720P%20%5BWith%20Sinhala%20Sub%20-%20CineSubz.com%5D%20.mp4?token=tqox3m.KNDnpgUdC97ey8bmH2WhGv&dl=1&d=3pgWMYrFe2qj", desc: "Zootopia (2016) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 69, title: "Zootopia 2 (2025) Sinhala Subtitles - CineOraLK.com", query: "Zootopia 2 2025", category: "cartoons", mode: "sub", collection: "Zootopia", year: "2025", imdb: "N/A", poster: "posters/69.jpeg", link: "https://t6.zedacloud.xyz/Zootopia%202%20(2025)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqox6d.IWV3atiHj6A7kLD_jw-now&dl=1&d=1imeSu1Vi66s", desc: "Zootopia 2 (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            // === JOHN WICK FRANCHISE ===
             { id: 70, title: "John Wick (2014) Sinhala Subtitles - CineOraLK.com", query: "John Wick 2014", category: "movies", mode: "sub", collection: "John Wick", year: "2014", imdb: "7.5/10", poster: "posters/70.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20John.Wick.2014.720p.mp4?token=tqoydw.0PSkvTwBPolyLYptODbpkO&dl=1&d=VfGJa2saL8Ol", desc: "John Wick (2014) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 71, title: "John Wick: Chapter 2 (2017) Sinhala Subtitles - CineOraLK.com", query: "John Wick Chapter 2 2017", category: "movies", mode: "sub", collection: "John Wick", year: "2017", imdb: "7.4/10", poster: "posters/71.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20John.Wick.Chapter.2.2017.720p.mp4?token=tqoyha.5V02_1rk0yFqQNE1S_VMti&dl=1&d=wnfxQlKkUnwL", desc: "John Wick: Chapter 2 (2017) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 72, title: "John Wick: Chapter 3 - Parabellum (2019) Sinhala Subtitles - CineOraLK.com", query: "John Wick Chapter 3 Parabellum 2019", category: "movies", mode: "sub", collection: "John Wick", year: "2019", imdb: "7.4/10", poster: "posters/72.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20John.Wick.3.2019.720p.BrRip.mp4?token=tqoykt.6o0rAdOFzKq0oFADncQHXb&dl=1&d=ftLT6jY0YHZZ", desc: "John Wick: Chapter 3 - Parabellum (2019) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 73, title: "John Wick: Chapter 4 (2023) Sinhala Subtitles - CineOraLK.com", query: "John Wick Chapter 4 2023", category: "movies", mode: "sub", collection: "John Wick", year: "2023", imdb: "7.7/10", poster: "posters/73.jpeg", link: "https://t2.zedacloud.xyz/John.Wick.Chapter.4.2023.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqoyph.4sppX6PDmjhnhlM5DAzTnX&dl=1&d=YkxKsS-HL-IV", desc: "John Wick: Chapter 4 (2023) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            // === IT FRANCHISE ===
             { id: 74, title: "It (2017) Sinhala Subtitles - CineOraLK.com", query: "It 2017", category: "movies", mode: "sub", collection: "It", year: "2017", imdb: "7.3/10", poster: "posters/74.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20It.2017.720p.BluRay.mp4?token=tqoz0y.BzP78RqMMq-oaRyZ91vr0w&dl=1&d=GuX0wSO3iFNo", desc: "It (2017) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 75, title: "It Chapter 2 (2019) Sinhala Subtitles - CineOraLK.com", query: "It Chapter Two 2019", category: "movies", mode: "sub", collection: "It", year: "2019", imdb: "6.5/10", poster: "posters/75.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20It.Chapter.Two.2019.720p.Bluray.mp4?token=tqoz4c.5LhKqEcUPL7Au3MQOofR9_&dl=1&d=9Z7NgF84OP5J", desc: "It Chapter 2 (2019) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            // === TRANSFORMERS FRANCHISE ===
             { id: 76, title: "Transformers (2007) Sinhala Subtitles - CineOraLK.com", query: "Transformers 2007", category: "movies", mode: "sub", collection: "Transformers", year: "2007", imdb: "7.0/10", poster: "posters/76.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Transformers.2007.%20720p.mp4?token=tqoz91.zDlu1Wm4KfahERTaMRgKfw&dl=1&d=vZU2Uo_sX3yG", desc: "Transformers (2007) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 77, title: "Transformers: Revenge Of The Fallen (2009) Sinhala Subtitles - CineOraLK.com", query: "Transformers Revenge of the Fallen 2009", category: "movies", mode: "sub", collection: "Transformers", year: "2009", imdb: "6.0/10", poster: "posters/77.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Transformers.Revenge.of.the.Fallen.IMAX.EDITION.2009.720p.BrRip.mkv?token=tqozdk.DjGoyPXMdrR-cMuoX7awhe&dl=1&d=Us5skMWCa2z5", desc: "Transformers: Revenge Of The Fallen (2009) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 78, title: "Transformers: Dark Of The Moon (2011) Sinhala Subtitles - CineOraLK.com", query: "Transformers Dark of the Moon 2011", category: "movies", mode: "sub", collection: "Transformers", year: "2011", imdb: "6.2/10", poster: "posters/78.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Transformer.3.2011.720p.mp4?token=tqozg2.EgHdBlMvKF65aUZLdNtGNb&dl=1&d=cAPMqyEA1VLR", desc: "Transformers: Dark Of The Moon (2011) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 79, title: "Transformers: Age Of Extinction (2014) Sinhala Subtitles - CineOraLK.com", query: "Transformers Age of Extinction 2014", category: "movies", mode: "sub", collection: "Transformers", year: "2014", imdb: "5.6/10", poster: "posters/79.jpeg", link: "https://t7.zedacloud.xyz/Transformers%20Age%20of%20Extinction%20(2014)%20English%20BluRay-%5BCineSubz.co%5D-720p.mp4?token=tqozjj.QyIBV4fiAG1k-37tZ1UHyC&dl=1&d=77DfcxaWly8Q", desc: "Transformers: Age Of Extinction (2014) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 80, title: "Transformers: The Last Knight (2017) Sinhala Subtitles - CineOraLK.com", query: "Transformers The Last Knight 2017", category: "movies", mode: "sub", collection: "Transformers", year: "2017", imdb: "5.2/10", poster: "posters/80.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Transformers.The.Last.Knight.2017%20480p.mp4?token=tqozly.R3UVWmhay8q4qTOb_juo7K&dl=1&d=Lja5_C7gKEKw", desc: "Transformers: The Last Knight (2017) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 81, title: "Bumblebee (2018) Sinhala Subtitles - CineOraLK.com", query: "Bumblebee 2018", category: "movies", mode: "sub", collection: "Transformers", year: "2018", imdb: "6.7/10", poster: "posters/81.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Bumblebee.2018.720p.BluRay.mp4?token=tqoznx.bEgpDJzVd-twKAGLZjNWeT&dl=1&d=gEyDAPsZuo7m", desc: "Bumblebee (2018) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            // === THE NUN & ANNABELLE (CONJURING UNIVERSE) ===
             { id: 82, title: "The Nun (2018) Sinhala Subtitles - CineOraLK.com", query: "The Nun 2018", category: "movies", mode: "sub", collection: "The Conjuring", year: "2018", imdb: "5.3/10", poster: "posters/82.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20The.Nun.2018.WEBRip-720p.mp4?token=tqozt0.rxJvneOkX-t2ZUJ41aK5_M&dl=1&d=jTNEBA1XCtGs", desc: "The Nun (2018) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 83, title: "The Nun II (2023) Sinhala Subtitles - CineOraLK.com", query: "The Nun II 2023", category: "movies", mode: "sub", collection: "The Conjuring", year: "2023", imdb: "5.6/10", poster: "posters/83.jpeg", link: "https://t3.zedacloud.xyz/The.Nun.II.2023.WEBRip%20REPACK-%5BCineSubz.co%5D-720p.mp4?token=tqozvd.J-a1Ywb2WUN0mUhbLLQ7rV&dl=1&d=MYkoxhq9etNk", desc: "The Nun II (2023) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 84, title: "Annabelle (2014) Sinhala Subtitles - CineOraLK.com", query: "Annabelle 2014", category: "movies", mode: "sub", collection: "The Conjuring", year: "2014", imdb: "5.4/10", poster: "posters/84.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Annabelle.2014.720P.mp4?token=tqozxy.o5UmPtVGH6qHNWUfq53ejG&dl=1&d=hBRMdYrP8SKn", desc: "Annabelle (2014) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
@@ -1389,7 +1465,16 @@
             { id: 86, title: "Annabelle Comes Home (2019) Sinhala Subtitles - CineOraLK.com", query: "Annabelle Comes Home 2019", category: "movies", mode: "sub", collection: "The Conjuring", year: "2019", imdb: "5.9/10", poster: "posters/86.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Annabelle.Comes.Home.2019.720P.mp4?token=tqp04c.dSi4Z29HDx2FvRwXN9lSF6&dl=1&d=J2vDar-EhHOQ", desc: "Annabelle Comes Home (2019) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." }
         ];
 
+        const upcomingList = [
+            { title: "Moana 2 (Sinhala Dubbed)", tag: "Cartoon • Coming Soon" },
+            { title: "Mufasa: The Lion King (Sinhala Dubbed)", tag: "Movie • Coming Soon" },
+            { title: "Sonic The Hedgehog 3 (Sinhala Sub)", tag: "Movie • Coming Soon" },
+            { title: "How to Train Your Dragon Live Action", tag: "Movie • Coming Soon" }
+        ];
+
         // ================= STATE =================
+        let customStudioItems = JSON.parse(localStorage.getItem('cineora_studio_items') || '[]');
+        let moviesData = [...baseMoviesData, ...customStudioItems];
         let activeType = 'all';
         let activeCollection = 'all';
         let currentItem = null;
@@ -1397,19 +1482,100 @@
         let adultTimerInterval = null;
         let isSignUpMode = false;
         let currentInboxTab = 'requests';
+        let uiLang = localStorage.getItem('cineora_lang') || 'si';
         let favorites = JSON.parse(localStorage.getItem('cineora_favs') || '[]');
+        let watchlist = JSON.parse(localStorage.getItem('cineora_watchlist') || '[]');
+        let watchHistory = JSON.parse(localStorage.getItem('cineora_history') || '[]');
         let localComments = JSON.parse(localStorage.getItem('cineora_comments') || '{}');
         let localRequests = JSON.parse(localStorage.getItem('cineora_requests') || '[]');
         let localReports = JSON.parse(localStorage.getItem('cineora_reports') || '[]');
         let currentUser = JSON.parse(localStorage.getItem('cineora_user') || 'null');
 
-        // ================= RENDER CARDS =================
+        function parseImdbScore(imdbStr) {
+            const m = String(imdbStr || '').match(/([\d.]+)/);
+            return m ? parseFloat(m[1]) : 0;
+        }
+
+        function getItemIndexById(id) {
+            return moviesData.findIndex(x => x.id === id);
+        }
+
+        // ================= RENDER SHELVES & GRID =================
+        function renderMiniShelf(containerId, items, badgeFn) {
+            const row = document.getElementById(containerId);
+            if (!row) return;
+            row.innerHTML = '';
+            items.forEach(item => {
+                const idx = getItemIndexById(item.id);
+                if (idx === -1) return;
+                const cleanTitle = sanitizeBrandText(item.title);
+                const card = document.createElement('div');
+                card.className = 'mini-card';
+                card.onclick = () => handleCardClick(idx);
+                card.innerHTML = `
+                    <div class="mini-poster">
+                        <span class="mini-badge">${badgeFn(item)}</span>
+                        <img src="${item.poster || 'logo.jpeg'}" alt="${cleanTitle}" onerror="this.onerror=null; this.src='logo.jpeg';">
+                    </div>
+                    <div class="mini-body">
+                        <div class="mini-title" title="${cleanTitle}">${cleanTitle}</div>
+                        <div class="mini-meta">
+                            <span>${item.year}</span>
+                            <span>★ ${item.imdb || 'N/A'}</span>
+                        </div>
+                    </div>
+                `;
+                row.appendChild(card);
+            });
+        }
+
+        function renderShelves() {
+            const histSection = document.getElementById('continueSection');
+            const histItems = watchHistory.map(id => moviesData.find(m => m.id === id)).filter(Boolean).slice(0, 10);
+            if (histItems.length > 0) {
+                histSection.style.display = 'block';
+                renderMiniShelf('continueRow', histItems, () => '▶ Watched');
+            } else {
+                histSection.style.display = 'none';
+            }
+
+            const trendingIds = [11, 8, 58, 70, 42, 68, 76, 15, 31, 62];
+            const trendingItems = trendingIds.map(id => moviesData.find(m => m.id === id)).filter(Boolean);
+            renderMiniShelf('trendingRow', trendingItems, () => '🔥 Hot');
+
+            const recentItems = [...moviesData].slice(-10).reverse();
+            renderMiniShelf('recentRow', recentItems, () => '🆕 New');
+
+            const topRatedItems = [...moviesData]
+                .sort((a, b) => parseImdbScore(b.imdb) - parseImdbScore(a.imdb))
+                .slice(0, 10);
+            renderMiniShelf('topRatedRow', topRatedItems, item => `★ ${item.imdb}`);
+
+            const upGrid = document.getElementById('upcomingGrid');
+            upGrid.innerHTML = '';
+            upcomingList.forEach(u => {
+                const div = document.createElement('div');
+                div.className = 'upcoming-card';
+                div.innerHTML = `
+                    <div>
+                        <div style="font-size:13px; font-weight:700;">${u.title}</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${u.tag}</div>
+                    </div>
+                    <button type="button" class="ice-btn mini-pill-btn" onclick="openRequestModal()">Request</button>
+                `;
+                upGrid.appendChild(div);
+            });
+        }
+
         const movieGrid = document.getElementById('movieGrid');
 
         function renderGrid() {
+            moviesData = [...baseMoviesData, ...customStudioItems];
             movieGrid.innerHTML = '';
+
             moviesData.forEach((item, idx) => {
                 const isFav = favorites.includes(item.id);
+                const isWatch = watchlist.includes(item.id);
                 const isSub = item.mode === 'sub';
                 const cleanTitle = sanitizeBrandText(item.title);
                 const card = document.createElement('div');
@@ -1417,18 +1583,20 @@
                 card.dataset.id = item.id;
                 card.dataset.category = item.category;
                 card.dataset.mode = item.mode;
-                card.dataset.collection = item.collection;
+                card.dataset.collection = item.collection || '';
+                card.dataset.year = item.year || '0';
+                card.dataset.imdbScore = parseImdbScore(item.imdb);
                 card.dataset.title = cleanTitle.toLowerCase();
                 card.onclick = () => handleCardClick(idx);
-
-                const safeFallback = item.poster || 'logo.jpeg';
 
                 card.innerHTML = `
                     <div class="poster-wrapper">
                         <span class="lang-tag ${isSub ? 'sub' : 'dub'}">${isSub ? 'සිංහල උපසිරැසි' : 'සිංහල හඬකැවූ'}</span>
-                        <button class="fav-btn ${isFav ? 'saved' : ''}" title="Favorite" onclick="toggleFav(event, ${item.id})">${isFav ? '❤️' : '🤍'}</button>
-                        <img id="poster-${idx}" src="${safeFallback}" alt="${cleanTitle}"
-                             onerror="this.onerror=null; this.src='logo.jpeg';">
+                        <div class="card-actions-top">
+                            <button type="button" class="icon-circle-btn ${isFav ? 'active' : ''}" title="Favorite" onclick="toggleFav(event, ${item.id})">${isFav ? '❤️' : '🤍'}</button>
+                            <button type="button" class="icon-circle-btn ${isWatch ? 'watchlist-on' : ''}" title="Watchlist" onclick="toggleWatchlist(event, ${item.id})">🔖</button>
+                        </div>
+                        <img src="${item.poster || 'logo.jpeg'}" alt="${cleanTitle}" onerror="this.onerror=null; this.src='logo.jpeg';">
                         <span class="imdb-tag">★ ${item.imdb || 'N/A'}</span>
                         <div class="play-overlay">
                             <div class="ice-btn play-circle">▶</div>
@@ -1443,46 +1611,15 @@
                     </div>
                 `;
                 movieGrid.appendChild(card);
-                if (!item.poster) {
-                    loadPosterFromITunes(item.query, idx);
-                }
             });
+
+            renderShelves();
             applyFilters();
-        }
-
-        function loadPosterFromITunes(query, idx) {
-            const mediaType = moviesData[idx].category === 'cartoons' ? '&entity=movie' : '';
-            const cleanQuery = query.replace(/\b(19|20)\d{2}\b/g, '').trim();
-            const searchTerms = [query, cleanQuery];
-
-            function trySearch(termIndex) {
-                if (termIndex >= searchTerms.length) return;
-                const cb = `cineoraPoster_${idx}_${termIndex}`;
-                window[cb] = function(data) {
-                    const img = document.getElementById('poster-' + idx);
-                    const hit = data && data.results && data.results.find(r => r.artworkUrl100);
-                    if (img && hit) {
-                        img.src = hit.artworkUrl100.replace('100x100bb', '600x900bb');
-                    } else {
-                        trySearch(termIndex + 1);
-                    }
-                    delete window[cb];
-                };
-                const s = document.createElement('script');
-                s.src = `https://itunes.apple.com/search?term=${encodeURIComponent(searchTerms[termIndex])}&media=movie${mediaType}&limit=5&callback=${cb}`;
-                s.onerror = function() {
-                    delete window[cb];
-                    trySearch(termIndex + 1);
-                };
-                document.body.appendChild(s);
-            }
-
-            trySearch(0);
         }
 
         renderGrid();
 
-        // ================= SELECTIVE 18+ / GRAPHIC VIOLENCE WARNING LOGIC =================
+        // ================= SELECTIVE 18+ WARNING =================
         const adultWarningModal = document.getElementById('adultWarningModal');
         const adultCountdownText = document.getElementById('adultCountdownText');
 
@@ -1495,7 +1632,8 @@
 
         function handleCardClick(idx) {
             const item = moviesData[idx];
-            if (item && item.adultWarning === true) {
+            if (!item) return;
+            if (item.adultWarning === true) {
                 openAdultWarning(idx);
             } else {
                 openPlayer(idx);
@@ -1526,9 +1664,7 @@
             const targetIdx = pendingAdultItemIdx;
             pendingAdultItemIdx = null;
             adultWarningModal.style.display = 'none';
-            if (targetIdx !== null && targetIdx !== undefined) {
-                openPlayer(targetIdx);
-            }
+            if (targetIdx !== null && targetIdx !== undefined) openPlayer(targetIdx);
         }
 
         function cancelAdultWarning() {
@@ -1537,7 +1673,7 @@
             adultWarningModal.style.display = 'none';
         }
 
-        // ================= FILTERS =================
+        // ================= FILTERS & SORTING =================
         function setTypeFilter(type, el) {
             activeType = type;
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -1555,16 +1691,47 @@
             applyFilters();
         }
 
+        function resetAllFilters() {
+            activeType = 'all';
+            activeCollection = 'all';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('yearFilter').value = 'all';
+            document.getElementById('langFilter').value = 'all';
+            document.getElementById('sortFilter').value = 'default';
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-all').classList.add('active');
+            document.querySelectorAll('.col-pill').forEach(p => p.classList.remove('active'));
+            document.querySelector('.collection-bar .col-pill').classList.add('active');
+            applyFilters();
+        }
+
         function applyFilters() {
             const q = document.getElementById('searchInput').value.toLowerCase().trim();
-            let visible = 0;
+            const yr = document.getElementById('yearFilter').value;
+            const lng = document.getElementById('langFilter').value;
+            const sort = document.getElementById('sortFilter').value;
 
-            document.querySelectorAll('.movie-card').forEach(card => {
+            const cards = Array.from(document.querySelectorAll('.movie-card'));
+
+            if (sort === 'imdb') {
+                cards.sort((a, b) => parseFloat(b.dataset.imdbScore) - parseFloat(a.dataset.imdbScore));
+            } else if (sort === 'newest') {
+                cards.sort((a, b) => parseInt(b.dataset.year, 10) - parseInt(a.dataset.year, 10));
+            } else if (sort === 'title') {
+                cards.sort((a, b) => a.dataset.title.localeCompare(b.dataset.title));
+            } else {
+                cards.sort((a, b) => parseInt(a.dataset.id, 10) - parseInt(b.dataset.id, 10));
+            }
+
+            let visible = 0;
+            cards.forEach(card => {
+                movieGrid.appendChild(card);
                 const id = Number(card.dataset.id);
                 const cat = card.dataset.category;
                 const mode = card.dataset.mode;
                 const col = card.dataset.collection;
                 const title = card.dataset.title;
+                const yearNum = parseInt(card.dataset.year, 10) || 0;
 
                 let ok = true;
                 if (activeType === 'movies' && cat !== 'movies') ok = false;
@@ -1572,6 +1739,14 @@
                 if (activeType === 'dub' && mode !== 'dub') ok = false;
                 if (activeType === 'sub' && mode !== 'sub') ok = false;
                 if (activeType === 'favorites' && !favorites.includes(id)) ok = false;
+                if (activeType === 'watchlist' && !watchlist.includes(id)) ok = false;
+                if (activeType === 'history' && !watchHistory.includes(id)) ok = false;
+
+                if (yr === '2020s' && yearNum < 2020) ok = false;
+                if (yr === '2010s' && (yearNum < 2010 || yearNum > 2019)) ok = false;
+                if (yr === 'pre2010' && yearNum >= 2010) ok = false;
+
+                if (lng !== 'all' && mode !== lng) ok = false;
                 if (activeCollection !== 'all' && col !== activeCollection) ok = false;
                 if (q && !title.includes(q)) ok = false;
 
@@ -1583,7 +1758,15 @@
             document.getElementById('sectionHeading').innerText = `Showing ${visible} Titles${colText}`;
         }
 
-        // ================= FAVORITES =================
+        function openTopRatedPick() {
+            const top = [...moviesData].sort((a, b) => parseImdbScore(b.imdb) - parseImdbScore(a.imdb))[0];
+            if (top) {
+                const idx = getItemIndexById(top.id);
+                if (idx !== -1) openPlayer(idx);
+            }
+        }
+
+        // ================= FAVORITES, WATCHLIST & HISTORY =================
         function toggleFav(e, id) {
             e.stopPropagation();
             if (favorites.includes(id)) {
@@ -1597,10 +1780,43 @@
             renderGrid();
         }
 
-        // ================= PLYR CINEMA PLAYER + SMART FALLBACK =================
+        function toggleWatchlist(e, id) {
+            e.stopPropagation();
+            if (watchlist.includes(id)) {
+                watchlist = watchlist.filter(x => x !== id);
+                showToast("Watchlist වලින් ඉවත් කළා");
+            } else {
+                watchlist.push(id);
+                showToast("Watchlist වලට එකතු කළා!");
+            }
+            localStorage.setItem('cineora_watchlist', JSON.stringify(watchlist));
+            updateModalWatchlistBtn();
+            renderGrid();
+        }
+
+        function toggleWatchlistFromModal() {
+            if (!currentItem) return;
+            toggleWatchlist({ stopPropagation: () => {} }, currentItem.id);
+        }
+
+        function updateModalWatchlistBtn() {
+            const btn = document.getElementById('modalWatchlistBtn');
+            if (!btn || !currentItem) return;
+            const inList = watchlist.includes(currentItem.id);
+            btn.innerText = inList ? "✓ In Watchlist" : "+ Watchlist";
+        }
+
+        function recordWatchHistory(id) {
+            watchHistory = [id, ...watchHistory.filter(x => x !== id)].slice(0, 20);
+            localStorage.setItem('cineora_history', JSON.stringify(watchHistory));
+            renderShelves();
+        }
+
+        // ================= PLAYER & STREAM FALLBACK =================
         const videoModal = document.getElementById('videoModal');
         const moviePlayerEl = document.getElementById('moviePlayer');
         const streamFallbackBox = document.getElementById('streamFallbackBox');
+        const fallbackMsgEl = document.getElementById('fallbackMsg');
         const externalOpenBtn = document.getElementById('externalOpenBtn');
         const directStreamTabBtn = document.getElementById('directStreamTabBtn');
         const vlcIntentBtn = document.getElementById('vlcIntentBtn');
@@ -1626,41 +1842,26 @@
             return `intent://${clean}#Intent;scheme=${scheme};type=video/*;package=${packageName};end`;
         }
 
-        function isBrowserIncompatibleLink(item) {
-            if (!item || !item.link) return true;
-            if (item.customFallback) return true;
-            const lower = item.link.toLowerCase();
-            if (lower.endsWith('.mkv') || lower.includes('x265') || lower.includes('hevc')) return true;
-            if (lower.includes('workers.dev')) return true;
-            return false;
+        function isBrowserIncompatibleUrl(url, item) {
+            if (!url) return true;
+            if (item && item.customFallback) return true;
+            const lower = url.toLowerCase();
+            return lower.includes('workers.dev') || lower.includes('drive.google.com') || lower.includes('docs.google.com') || lower.endsWith('.mkv') || lower.includes('x265') || lower.includes('hevc');
         }
 
-        function showCustomFallbackBox() {
-            if (!currentItem) return;
+        function showExternalStreamFallback(url, customMessage) {
             if (plyrInstance) plyrInstance.pause();
             else moviePlayerEl.pause();
+            moviePlayerEl.removeAttribute('src');
+            fallbackMsgEl.innerText = customMessage || "මෙම link එක browser එක ඇතුළේ direct play වීමට සීමා වී ඇති බැවින් Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න පුළුවන්.";
+            externalOpenBtn.href = url;
+            vlcIntentBtn.href = buildAndroidIntentUrl(url, 'org.videolan.vlc');
+            mxIntentBtn.href = buildAndroidIntentUrl(url, 'com.mxtech.videoplayer.ad');
             streamFallbackBox.classList.add('show');
         }
 
-        function hideCustomFallbackBox() {
+        function hideExternalStreamFallback() {
             streamFallbackBox.classList.remove('show');
-        }
-
-        moviePlayerEl.addEventListener('error', () => {
-            if (currentItem && videoModal.style.display === 'flex') {
-                showCustomFallbackBox();
-            }
-        });
-
-        function retryBrowserStream() {
-            if (!currentItem || !currentItem.link) return;
-            hideCustomFallbackBox();
-            moviePlayerEl.src = currentItem.link;
-            moviePlayerEl.load();
-            const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
-            if (playPromise && playPromise.catch) {
-                playPromise.catch(() => {});
-            }
         }
 
         function copyVlcStreamLink() {
@@ -1668,60 +1869,83 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(currentItem.link).then(() => {
                     showToast("Stream URL copied! VLC එකේ Ctrl+N ඔබලා Paste කරන්න.");
-                }).catch(() => {
-                    showToast("Link: " + currentItem.link);
-                });
+                }).catch(() => showToast("Link: " + currentItem.link));
             } else {
                 showToast("Link: " + currentItem.link);
             }
         }
 
+        function renderSimilarTitles(item) {
+            const strip = document.getElementById('similarStrip');
+            strip.innerHTML = '';
+            const pool = moviesData.filter(m => m.id !== item.id && (
+                (item.collection && m.collection === item.collection) ||
+                m.category === item.category
+            )).slice(0, 8);
+
+            pool.forEach(sim => {
+                const idx = getItemIndexById(sim.id);
+                const chip = document.createElement('div');
+                chip.className = 'similar-chip';
+                chip.onclick = () => openPlayer(idx);
+                chip.innerHTML = `<div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${sanitizeBrandText(sim.title)}</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">★ ${sim.imdb || 'N/A'} • ${sim.year}</div>`;
+                strip.appendChild(chip);
+            });
+        }
+
         function openPlayer(idx) {
             currentItem = moviesData[idx];
-            hideCustomFallbackBox();
+            if (!currentItem) return;
+
+            recordWatchHistory(currentItem.id);
+            updateModalWatchlistBtn();
 
             const cleanTitle = sanitizeBrandText(currentItem.title);
             const cleanDesc = sanitizeBrandText(currentItem.desc);
-            const vlcIntent = buildAndroidIntentUrl(currentItem.link, 'org.videolan.vlc');
-            const mxIntent = buildAndroidIntentUrl(currentItem.link, 'com.mxtech.videoplayer.ad');
-
             document.getElementById('modalMovieTitle').innerText = cleanTitle;
             document.getElementById('modalMovieImdb').innerText = `★ IMDb: ${currentItem.imdb || 'N/A'}`;
             document.getElementById('modalMovieDesc').innerText = cleanDesc;
 
             directStreamTabBtn.href = currentItem.link;
-            externalOpenBtn.href = currentItem.link;
-            vlcIntentBtn.href = vlcIntent;
-            mxIntentBtn.href = mxIntent;
-            barVlcBtn.href = vlcIntent;
-            barMxBtn.href = mxIntent;
-
-            if (isBrowserIncompatibleLink(currentItem)) {
-                moviePlayerEl.pause();
-                moviePlayerEl.removeAttribute('src');
-                showCustomFallbackBox();
-            } else {
-                moviePlayerEl.src = currentItem.link;
-                moviePlayerEl.load();
-                const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
-                if (playPromise && playPromise.catch) {
-                    playPromise.catch(() => {});
-                }
-            }
+            barVlcBtn.href = buildAndroidIntentUrl(currentItem.link, 'org.videolan.vlc');
+            barMxBtn.href = buildAndroidIntentUrl(currentItem.link, 'com.mxtech.videoplayer.ad');
 
             if (currentUser && !document.getElementById('commentName').value) {
                 document.getElementById('commentName').value = currentUser.name;
             }
+
+            renderSimilarTitles(currentItem);
             renderComments();
             videoModal.style.display = 'flex';
+
+            if (isBrowserIncompatibleUrl(currentItem.link, currentItem)) {
+                showExternalStreamFallback(
+                    currentItem.link,
+                    "මෙම video link එක browser එක ඇතුළේ direct stream නොවන බැවින් 'Open Direct Stream', 'VLC', 'MX Player' හෝ 'Copy Link for PC VLC' ඔබා නරඹන්න!"
+                );
+            } else {
+                hideExternalStreamFallback();
+                moviePlayerEl.src = currentItem.link;
+                moviePlayerEl.load();
+                const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
+                if (playPromise && playPromise.catch) playPromise.catch(() => {});
+            }
         }
+
+        moviePlayerEl.addEventListener('error', () => {
+            if (!currentItem || videoModal.style.display !== 'flex') return;
+            showExternalStreamFallback(
+                currentItem.link,
+                "මෙම stream link එක browser එකේ load වීමට අපොහොසත් වුණා — 'Open Direct Stream', 'VLC', හෝ 'MX Player' මඟින් නරඹන්න."
+            );
+        });
 
         function closePlayer() {
             if (plyrInstance) plyrInstance.pause();
             else moviePlayerEl.pause();
             moviePlayerEl.removeAttribute('src');
             moviePlayerEl.load();
-            hideCustomFallbackBox();
+            hideExternalStreamFallback();
             videoModal.style.display = 'none';
         }
 
@@ -1740,17 +1964,15 @@
             document.body.removeChild(a);
         }
 
-        // ================= GLOBAL COMMENTS (GOOGLE SHEET) + EMAIL ALERT =================
+        // ================= GLOBAL COMMENTS =================
         function renderCommentItems(listData) {
             document.getElementById('commentCount').innerText = listData.length;
             const list = document.getElementById('commentList');
             list.innerHTML = '';
-
             if (!listData || listData.length === 0) {
-                list.innerHTML = `<div style="font-size:12.5px; color:#64748b;">තවම comments නැහැ. පළමු comment එක ඔයා දාන්න!</div>`;
+                list.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted);">තවම comments නැහැ. පළමු comment එක ඔයා දාන්න!</div>`;
                 return;
             }
-
             listData.forEach(c => {
                 const div = document.createElement('div');
                 div.className = 'comment-item';
@@ -1769,31 +1991,25 @@
             if (!currentItem) return;
             const movieId = currentItem.id;
             const badge = document.getElementById('commentSyncBadge');
-            const localList = localComments[movieId] || [];
-            renderCommentItems(localList);
+            renderCommentItems(localComments[movieId] || []);
 
             if (!GOOGLE_COMMENTS_URL || GOOGLE_COMMENTS_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
                 badge.innerText = "Local Only";
                 return;
             }
-
             badge.innerText = "Syncing...";
             try {
                 const res = await fetch(`${GOOGLE_COMMENTS_URL}?movieId=${encodeURIComponent(movieId)}&t=${Date.now()}`);
                 const data = await res.json();
                 if (!currentItem || currentItem.id !== movieId) return;
-
                 if (data && Array.isArray(data.comments)) {
                     localComments[movieId] = data.comments;
                     localStorage.setItem('cineora_comments', JSON.stringify(localComments));
                     renderCommentItems(data.comments);
                     badge.innerText = "Global Live";
-                } else {
-                    badge.innerText = "Sheet Ready";
                 }
             } catch (err) {
-                if (!currentItem || currentItem.id !== movieId) return;
-                badge.innerText = "Cached View";
+                if (currentItem && currentItem.id === movieId) badge.innerText = "Cached View";
             }
         }
 
@@ -1811,10 +2027,8 @@
             btn.innerText = "Posting...";
 
             const timeStr = formatTimeNow();
-            const newComment = { name, msg, time: timeStr };
-
             if (!localComments[movieId]) localComments[movieId] = [];
-            localComments[movieId].unshift(newComment);
+            localComments[movieId].unshift({ name, msg, time: timeStr });
             localStorage.setItem('cineora_comments', JSON.stringify(localComments));
             document.getElementById('commentText').value = '';
             renderCommentItems(localComments[movieId]);
@@ -1825,29 +2039,14 @@
                         method: "POST",
                         mode: "no-cors",
                         headers: { "Content-Type": "text/plain;charset=utf-8" },
-                        body: JSON.stringify({
-                            movieId: movieId,
-                            name: name,
-                            msg: msg,
-                            time: timeStr
-                        })
+                        body: JSON.stringify({ movieId, name, msg, time: timeStr })
                     });
                 }
-
                 sendEmailNotification(`CINEORA LK New Comment: ${movieTitle}`, {
-                    type: "New Comment",
-                    movie_title: movieTitle,
-                    commenter_name: name,
-                    comment_message: msg,
-                    time: timeStr
+                    type: "New Comment", movie_title: movieTitle, commenter_name: name, comment_message: msg, time: timeStr
                 }).catch(() => {});
-
-                showToast("Comment එක Global Sheet එකේ save කළා!");
-                setTimeout(() => {
-                    if (currentItem && currentItem.id === movieId) {
-                        renderComments();
-                    }
-                }, 1200);
+                showToast("Comment එක save කළා!");
+                setTimeout(() => { if (currentItem && currentItem.id === movieId) renderComments(); }, 1200);
             } catch (err) {
                 showToast("Comment එක save කළා.");
             } finally {
@@ -1856,7 +2055,7 @@
             }
         }
 
-        // ================= FILM REQUESTS & BROKEN REPORTS -> EMAIL =================
+        // ================= REQUESTS, BROKEN REPORTS & INBOX =================
         function openRequestModal() {
             if (currentUser && !document.getElementById('reqUserName').value) {
                 document.getElementById('reqUserName').value = currentUser.name;
@@ -1876,35 +2075,21 @@
             const btn = document.getElementById('sendReqBtn');
             btn.disabled = true;
             btn.innerText = "Sending...";
-
             const timeStr = formatTimeNow();
-            const reqEntry = {
-                id: String(Date.now()),
-                userName,
-                filmName,
-                langType,
-                note,
-                time: timeStr
-            };
-            localRequests.unshift(reqEntry);
+            localRequests.unshift({ id: String(Date.now()), userName, filmName, langType, note, time: timeStr });
             localStorage.setItem('cineora_requests', JSON.stringify(localRequests));
 
             try {
                 await sendEmailNotification(`CINEORA LK Film Request: ${filmName}`, {
-                    type: "Film / Cartoon Request",
-                    requested_film: filmName,
-                    language_type: langType,
-                    requested_by: userName,
-                    note: note || "None",
-                    time: timeStr
+                    type: "Film / Cartoon Request", requested_film: filmName, language_type: langType, requested_by: userName, note: note || "None", time: timeStr
                 });
                 closeRequestModal();
                 e.target.reset();
-                showToast(`"${filmName}" Request එක ඔයාගේ Gmail එකට යැව්වා!`);
+                showToast(`"${filmName}" Request එක යැව්වා!`);
             } catch (err) {
                 closeRequestModal();
                 e.target.reset();
-                showToast(`"${filmName}" Request එක save කළා (Email network check කරන්න).`);
+                showToast(`"${filmName}" Request එක save කළා.`);
             } finally {
                 btn.disabled = false;
                 btn.innerText = "Send Request";
@@ -1916,29 +2101,17 @@
             const btn = document.getElementById('reportBrokenBtn');
             btn.disabled = true;
             btn.innerText = "Sending...";
-
             const cleanTitle = sanitizeBrandText(currentItem.title);
             const timeStr = formatTimeNow();
             const reportedBy = currentUser ? currentUser.name : "Visitor";
-            const repEntry = {
-                id: String(Date.now()),
-                movieTitle: cleanTitle,
-                link: currentItem.link,
-                reportedBy,
-                time: timeStr
-            };
-            localReports.unshift(repEntry);
+            localReports.unshift({ id: String(Date.now()), movieTitle: cleanTitle, link: currentItem.link, reportedBy, time: timeStr });
             localStorage.setItem('cineora_reports', JSON.stringify(localReports));
 
             try {
                 await sendEmailNotification(`CINEORA LK Broken Link Report: ${cleanTitle}`, {
-                    type: "Broken Link Report",
-                    movie_title: cleanTitle,
-                    broken_link: currentItem.link,
-                    reported_by: reportedBy,
-                    time: timeStr
+                    type: "Broken Link Report", movie_title: cleanTitle, broken_link: currentItem.link, reported_by: reportedBy, time: timeStr
                 });
-                showToast(`"${cleanTitle}" Broken Link Report එක Gmail එකට යැව්වා!`);
+                showToast(`"${cleanTitle}" Broken Link Report එක යැව්වා!`);
             } catch (err) {
                 showToast(`"${cleanTitle}" Report එක save කළා.`);
             } finally {
@@ -1947,15 +2120,11 @@
             }
         }
 
-        // ================= INBOX LOG VIEWER =================
         function openAdminInbox() {
             document.getElementById('adminInboxModal').style.display = 'flex';
             loadInboxCountsAndRender();
         }
-
-        function closeAdminInbox() {
-            document.getElementById('adminInboxModal').style.display = 'none';
-        }
+        function closeAdminInbox() { document.getElementById('adminInboxModal').style.display = 'none'; }
 
         function switchInboxTab(tab) {
             currentInboxTab = tab;
@@ -1969,43 +2138,22 @@
             document.getElementById('repTotalCount').innerText = localReports.length;
             const container = document.getElementById('inboxItemsContainer');
             container.innerHTML = '';
+            const list = currentInboxTab === 'requests' ? localRequests : localReports;
 
-            if (currentInboxTab === 'requests') {
-                if (localRequests.length === 0) {
-                    container.innerHTML = `<div style="color:#64748b; font-size:13px;">මේ browser එකේ saved Film Requests නැහැ. (සියලුම requests ඔයාගේ Gmail එකට එනවා).</div>`;
-                    return;
-                }
-                localRequests.forEach(item => {
-                    const div = document.createElement('div');
-                    div.className = 'inbox-item';
-                    div.innerHTML = `
-                        <div>
-                            <div style="font-weight:700; color:#7dd3fc; font-size:14px;">${escapeHtml(item.filmName)} <span style="font-size:11px; color:#fde047;">(${escapeHtml(item.langType || '')})</span></div>
-                            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">By: ${escapeHtml(item.userName || 'Visitor')} • ${escapeHtml(item.time || '')}</div>
-                            ${item.note ? `<div style="font-size:12.5px; color:#e2e8f0; margin-top:5px;">Note: ${escapeHtml(item.note)}</div>` : ''}
-                        </div>
-                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('requests', '${item.id}')">Delete</button>
-                    `;
-                    container.appendChild(div);
-                });
-            } else {
-                if (localReports.length === 0) {
-                    container.innerHTML = `<div style="color:#64748b; font-size:13px;">මේ browser එකේ saved Broken Reports නැහැ. (සියලුම reports ඔයාගේ Gmail එකට එනවා).</div>`;
-                    return;
-                }
-                localReports.forEach(item => {
-                    const div = document.createElement('div');
-                    div.className = 'inbox-item';
-                    div.innerHTML = `
-                        <div>
-                            <div style="font-weight:700; color:#fda4af; font-size:14px;">${escapeHtml(item.movieTitle)}</div>
-                            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">Reported by: ${escapeHtml(item.reportedBy || 'Visitor')} • ${escapeHtml(item.time || '')}</div>
-                        </div>
-                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('reports', '${item.id}')">Delete</button>
-                    `;
-                    container.appendChild(div);
-                });
+            if (list.length === 0) {
+                container.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">Saved items නැහැ.</div>`;
+                return;
             }
+            list.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'inbox-item';
+                if (currentInboxTab === 'requests') {
+                    div.innerHTML = `<div><strong>${escapeHtml(item.filmName)}</strong> (${escapeHtml(item.langType || '')})<br><small>By ${escapeHtml(item.userName)} • ${escapeHtml(item.time)}</small></div><button type="button" class="del-mini-btn" onclick="deleteInboxItem('requests','${item.id}')">Delete</button>`;
+                } else {
+                    div.innerHTML = `<div><strong>${escapeHtml(item.movieTitle)}</strong><br><small>By ${escapeHtml(item.reportedBy)} • ${escapeHtml(item.time)}</small></div><button type="button" class="del-mini-btn" onclick="deleteInboxItem('reports','${item.id}')">Delete</button>`;
+                }
+                container.appendChild(div);
+            });
         }
 
         function deleteInboxItem(type, id) {
@@ -2019,34 +2167,106 @@
             loadInboxCountsAndRender();
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        // ================= STUDIO PREVIEW, NOTIFICATIONS, THEME & LANGUAGE =================
+        function openAdminStudio() {
+            renderStudioList();
+            document.getElementById('studioModal').style.display = 'flex';
+        }
+        function closeAdminStudio() { document.getElementById('studioModal').style.display = 'none'; }
+
+        function addLocalStudioItem(e) {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('stTitle').value.trim(),
+                query: document.getElementById('stTitle').value.trim(),
+                year: document.getElementById('stYear').value.trim() || '2025',
+                category: document.getElementById('stCategory').value,
+                mode: document.getElementById('stMode').value,
+                collection: "",
+                imdb: document.getElementById('stImdb').value.trim() || 'N/A',
+                poster: document.getElementById('stPoster').value.trim() || 'logo.jpeg',
+                link: document.getElementById('stLink').value.trim(),
+                desc: "Added via CINEORA Studio local preview."
+            };
+            customStudioItems.push(newItem);
+            localStorage.setItem('cineora_studio_items', JSON.stringify(customStudioItems));
+            e.target.reset();
+            renderGrid();
+            renderStudioList();
+            showToast("Local catalog එකට add කළා!");
         }
 
-        // ================= PERSISTENT SIGN IN =================
-        function handleAuthButtonClick() {
-            openSignIn();
+        function renderStudioList() {
+            const box = document.getElementById('customStudioList');
+            if (!box) return;
+            box.innerHTML = `<div style="font-size:12.5px; font-weight:700; margin-bottom:8px;">Custom Studio Items (${customStudioItems.length})</div>`;
+            customStudioItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'inbox-item';
+                div.innerHTML = `<div><strong>${escapeHtml(item.title)}</strong> <small>(${item.year})</small></div><button type="button" class="del-mini-btn" onclick="deleteStudioItem(${item.id})">Remove</button>`;
+                box.appendChild(div);
+            });
         }
 
+        function deleteStudioItem(id) {
+            customStudioItems = customStudioItems.filter(x => x.id !== id);
+            localStorage.setItem('cineora_studio_items', JSON.stringify(customStudioItems));
+            renderGrid();
+            renderStudioList();
+        }
+
+        function openNotificationsModal() {
+            document.getElementById('notificationsModal').style.display = 'flex';
+            document.getElementById('notifCountBadge').innerText = '0';
+        }
+        function closeNotificationsModal() { document.getElementById('notificationsModal').style.display = 'none'; }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('cineora_theme', isLight ? 'light' : 'dark');
+            document.getElementById('themeToggleBtn').innerText = isLight ? '☀️' : '🌙';
+        }
+
+        if (localStorage.getItem('cineora_theme') === 'light') {
+            document.body.classList.add('light-mode');
+            document.getElementById('themeToggleBtn').innerText = '☀️';
+        }
+
+        function toggleLanguage() {
+            uiLang = uiLang === 'si' ? 'en' : 'si';
+            localStorage.setItem('cineora_lang', uiLang);
+            applyLanguage();
+            showToast(uiLang === 'si' ? "සිංහල interface" : "English interface");
+        }
+
+        function applyLanguage() {
+            const isEn = uiLang === 'en';
+            document.getElementById('heroTitle').innerText = isEn ? "Sinhala Dubbed & Subbed Cinema" : "Sinhala Dubbed & Subbed Cinema";
+            document.getElementById('heroDesc').innerText = isEn
+                ? "Watch and download Sinhala dubbed & subtitled movies and cartoons with Trending, Top Rated, Watchlist, Favorites, History & Global Comments."
+                : "Trending, Recently Added, Top Rated, Continue Watching, Watchlist, Favorites, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.";
+            document.getElementById('heroExploreBtn').innerText = isEn ? "Explore Catalog" : "Explore Catalog";
+        }
+
+        // ================= SIGN IN =================
         function openSignIn() {
             syncAuthModalView();
             document.getElementById('signInModal').style.display = 'flex';
         }
-
-        function closeSignIn() {
-            document.getElementById('signInModal').style.display = 'none';
-        }
+        function closeSignIn() { document.getElementById('signInModal').style.display = 'none'; }
 
         function syncAuthModalView() {
             const loggedInView = document.getElementById('loggedInView');
             const authFormView = document.getElementById('authFormView');
-
             if (currentUser) {
                 loggedInView.style.display = 'block';
                 authFormView.style.display = 'none';
                 document.getElementById('activeUserName').innerText = currentUser.name;
                 document.getElementById('activeUserEmail').innerText = currentUser.email;
-                document.getElementById('activeProviderBadge').innerText = `Signed in via ${currentUser.provider}`;
+                document.getElementById('userStatsSummary').innerText =
+                    `Favorites: ${favorites.length} • Watchlist: ${watchlist.length} • History: ${watchHistory.length}`;
             } else {
                 loggedInView.style.display = 'none';
                 authFormView.style.display = 'block';
@@ -2058,33 +2278,18 @@
             isSignUpMode = signUp;
             document.getElementById('signUpNameGroup').style.display = signUp ? 'block' : 'none';
             document.getElementById('authHeading').innerText = signUp ? 'Create Account' : 'Welcome Back';
-            document.getElementById('authSubheading').innerText = signUp
-                ? 'Join CINEORA LK to save favorites & comment'
-                : 'Sign in to watch your favorite movies';
             document.getElementById('authSubmitBtn').innerText = signUp ? 'Sign Up' : 'Sign In';
             document.getElementById('authSwitchText').innerHTML = signUp
                 ? `Already have an account? <a onclick="toggleAuthMode()">Sign In</a>`
                 : `Don't have an account? <a onclick="toggleAuthMode()">Sign Up</a>`;
         }
 
-        function toggleAuthMode() {
-            setAuthMode(!isSignUpMode);
-        }
+        function toggleAuthMode() { setAuthMode(!isSignUpMode); }
 
         function socialSignIn(provider) {
-            const existing = JSON.parse(localStorage.getItem('cineora_user') || 'null');
-            const defaultName = existing && existing.provider === provider ? existing.name : `${provider} Member`;
-            const defaultEmail = existing && existing.provider === provider
-                ? existing.email
-                : `member.${provider.toLowerCase()}@cineora.lk`;
-
-            saveUserSession({
-                name: defaultName,
-                email: defaultEmail,
-                provider: provider
-            });
+            saveUserSession({ name: `${provider} Member`, email: `member.${provider.toLowerCase()}@cineora.lk`, provider });
             closeSignIn();
-            showToast(`Signed in with ${provider}! Welcome to CINEORA LK.`);
+            showToast(`Signed in with ${provider}!`);
         }
 
         function handleAuthSubmit(e) {
@@ -2093,26 +2298,11 @@
             const password = document.getElementById('authPasswordInput').value;
             const customName = document.getElementById('authNameInput').value.trim();
             if (!email || !password) return;
-
             const derivedName = customName || email.split('@')[0];
-            saveUserSession({
-                name: derivedName,
-                email: email,
-                provider: isSignUpMode ? 'Email Sign Up' : 'Email'
-            });
-
+            saveUserSession({ name: derivedName, email, provider: isSignUpMode ? 'Sign Up' : 'Email' });
             e.target.reset();
             closeSignIn();
-            showToast(`Welcome to CINEORA LK, ${derivedName}!`);
-        }
-
-        function handleForgotPassword() {
-            const emailVal = document.getElementById('authEmailInput').value.trim();
-            if (emailVal) {
-                showToast(`Password reset instructions sent to ${emailVal}`);
-            } else {
-                showToast("කරුණාකර Email address එක ඇතුළත් කරන්න.");
-            }
+            showToast(`Welcome, ${derivedName}!`);
         }
 
         function saveUserSession(userObj) {
@@ -2126,17 +2316,15 @@
             localStorage.removeItem('cineora_user');
             applyUserToUI();
             syncAuthModalView();
-            showToast("Signed out from CINEORA LK.");
+            showToast("Signed out.");
         }
 
         function applyUserToUI() {
             const btn = document.getElementById('openSignInBtn');
-            const commentNameInput = document.getElementById('commentName');
+            const cName = document.getElementById('commentName');
             if (currentUser) {
                 btn.innerText = currentUser.name;
-                if (commentNameInput) {
-                    commentNameInput.value = currentUser.name;
-                }
+                if (cName) cName.value = currentUser.name;
             } else {
                 btn.innerText = "Sign In";
             }
@@ -2144,30 +2332,25 @@
 
         applyUserToUI();
 
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
         function showToast(msg) {
             const t = document.getElementById('toast');
             t.innerText = msg;
             t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 3200);
+            setTimeout(() => t.classList.remove('show'), 3000);
         }
 
         // ================= INTRO & SNOWFALL =================
         function hideIntroScreen() {
             const intro = document.getElementById('intro-screen');
-            if (intro && !intro.classList.contains('hidden')) {
-                intro.classList.add('hidden');
-            }
+            if (intro && !intro.classList.contains('hidden')) intro.classList.add('hidden');
         }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(hideIntroScreen, 1600);
-        });
-
-        window.addEventListener('load', () => {
-            setTimeout(hideIntroScreen, 2200);
-        });
-
-        setTimeout(hideIntroScreen, 3500);
+        document.addEventListener('DOMContentLoaded', () => setTimeout(hideIntroScreen, 1500));
+        window.addEventListener('load', () => setTimeout(hideIntroScreen, 2100));
+        setTimeout(hideIntroScreen, 3400);
 
         const canvas = document.getElementById('snow-canvas');
         const ctx = canvas.getContext('2d');
@@ -2175,17 +2358,17 @@
         let h = canvas.height = window.innerHeight;
         window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
 
-        const flakes = Array.from({ length: 105 }, () => ({
+        const flakes = Array.from({ length: 90 }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: Math.random() * 3.5 + 1,
-            sy: Math.random() * 1.4 + 0.5,
+            r: Math.random() * 3.2 + 1,
+            sy: Math.random() * 1.3 + 0.5,
             sx: Math.random() * 0.6 - 0.3
         }));
 
         setInterval(() => {
             ctx.clearRect(0, 0, w, h);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
             ctx.beginPath();
             flakes.forEach(f => {
                 ctx.moveTo(f.x, f.y);
@@ -2194,7 +2377,7 @@
                 if (f.y > h) { f.y = 0; f.x = Math.random() * w; }
             });
             ctx.fill();
-        }, 25);
+        }, 28);
 
         window.onclick = function(e) {
             if (e.target === document.getElementById('adultWarningModal')) cancelAdultWarning();
@@ -2202,6 +2385,8 @@
             if (e.target === document.getElementById('requestModal')) closeRequestModal();
             if (e.target === document.getElementById('adminInboxModal')) closeAdminInbox();
             if (e.target === document.getElementById('signInModal')) closeSignIn();
+            if (e.target === document.getElementById('notificationsModal')) closeNotificationsModal();
+            if (e.target === document.getElementById('studioModal')) closeAdminStudio();
         };
     </script>
 </body>
