@@ -443,6 +443,108 @@
             justify-content: space-between;
         }
 
+        /* ================= 18+ ADULTS ONLY / GRAPHIC WARNING MODAL ================= */
+        #adultWarningModal {
+            z-index: 4500;
+        }
+
+        .adult-warn-card {
+            width: 100%;
+            max-width: 430px;
+            background: #090b10;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1.5px solid rgba(244, 63, 94, 0.65);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95), 0 0 35px rgba(225, 29, 72, 0.3);
+            text-align: center;
+            animation: warnPop 0.25s ease-out;
+        }
+
+        @keyframes warnPop {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .adult-warn-banner {
+            background: linear-gradient(135deg, #be123c 0%, #e11d48 55%, #9f1239 100%);
+            padding: 20px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .adult-warn-banner h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #ffffff;
+            line-height: 1.35;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .adult-warn-body {
+            padding: 22px 22px 24px;
+            background: radial-gradient(circle at top, rgba(225, 29, 72, 0.14), rgba(9, 11, 16, 0.98) 70%);
+        }
+
+        .adult-warn-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fda4af;
+            margin-bottom: 10px;
+        }
+
+        .adult-warn-text {
+            font-size: 13.5px;
+            color: #e2e8f0;
+            line-height: 1.65;
+            margin-bottom: 20px;
+        }
+
+        .adult-warn-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .adult-ok-btn {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            border-top: 2.5px solid rgba(255, 255, 255, 0.9);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 9px 34px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(225, 29, 72, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .adult-ok-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(244, 63, 94, 0.65);
+        }
+
+        .adult-cancel-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 2px 6px;
+        }
+
+        .adult-cancel-btn:hover { color: #f8fafc; }
+
+        .adult-countdown {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #94a3b8;
+            letter-spacing: 0.3px;
+        }
+
         /* ================= MODALS ================= */
         .modal-backdrop {
             display: none;
@@ -936,6 +1038,26 @@
         <div class="movie-grid" id="movieGrid"></div>
     </div>
 
+    <!-- 5B. SELECTIVE 18+ ADULTS ONLY / GRAPHIC VIOLENCE WARNING MODAL -->
+    <div class="modal-backdrop" id="adultWarningModal">
+        <div class="adult-warn-card">
+            <div class="adult-warn-banner">
+                <h3>🔞 🙅‍♂️ ADULTS ONLY<br>MOVIE 🙅‍♂️ 🔞</h3>
+            </div>
+            <div class="adult-warn-body">
+                <div class="adult-warn-title" id="adultWarnMovieTitle">Movie Title</div>
+                <p class="adult-warn-text">
+                    මෙම චිත්‍රපටයේ වැඩිහිටියන්ට පමණක් සුදුසු දර්ශන / අධික ලේ හෝ අමානුෂික ප්‍රචණ්ඩ දර්ශන ඇතුළත් විය හැක. ඒ පිළිබඳව සැලකිලිමත් වන්න.
+                </p>
+                <div class="adult-warn-actions">
+                    <button type="button" class="adult-ok-btn" onclick="proceedAfterAdultWarning()">OK</button>
+                    <button type="button" class="adult-cancel-btn" onclick="cancelAdultWarning()">Go Back</button>
+                </div>
+                <div class="adult-countdown" id="adultCountdownText">Closing in 8 seconds</div>
+            </div>
+        </div>
+    </div>
+
     <!-- 6. PLYR PLAYER + EXTERNAL VLC/MX FALLBACK + DOWNLOAD + GLOBAL COMMENTS MODAL -->
     <div class="modal-backdrop" id="videoModal">
         <div class="modal-card">
@@ -1164,6 +1286,7 @@
         }
 
         // ================= 64 ITEMS DATA (57 ORIGINAL + 4 CONJURING + 3 HARRY POTTER) =================
+        // Note: Set `adultWarning: true` ONLY on mature/graphic/explicit titles (e.g., Terrifier, Game of Thrones).
         const moviesData = [
             { id: 1, title: "Home Alone (1990) Sinhala Dubbed", query: "Home Alone 1990", category: "movies", mode: "dub", collection: "", year: "1990", imdb: "7.8/10", poster: "posters/1.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone/Home%20Alone%20(1990)%201080p.mp4.mp4", desc: "නත්තල් නිවාඩුවට පවුලේ අය යද්දී ගෙදර තනිවෙන කෙවින්ගේ සිංහල හඬකැවූ චිත්‍රපටය." },
             { id: 2, title: "Home Alone 2 Sinhala Dubbed", query: "Home Alone 2 Lost in New York", category: "movies", mode: "dub", collection: "", year: "1992", imdb: "6.9/10", poster: "posters/2.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone-2/Home_Alone_2_Lost_in_New_York_1992_1080p.mp4.mp4", desc: "නිව්යෝර්ක් නගරයේ තනිවෙන කෙවින්ගේ අලුත් නත්තල් වික්‍රමය - සිංහල හඬකැවූ." },
@@ -1227,7 +1350,7 @@
             { id: 59, title: "The Conjuring 2 Sinhala Dubbed", query: "The Conjuring 2 2016", category: "movies", mode: "dub", collection: "The Conjuring", year: "2016", imdb: "7.3/10", poster: "posters/59.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=GUQdCO7D7oMvTyhk", desc: "The Conjuring 2 (2016) සිංහල හඬකැවූ ත්‍රාසජනක චිත්‍රපටය — CineOraLK.com.", customFallback: true },
             { id: 60, title: "The Conjuring: The Devil Made Me Do It (2021) Sinhala Subtitles", query: "The Conjuring The Devil Made Me Do It", category: "movies", mode: "sub", collection: "The Conjuring", year: "2021", imdb: "6.3/10", poster: "posters/60.jpeg", link: "https://t1.zedacloud.xyz/The.Conjuring.The.Devil.Made.Me.Do.It.(2021)%5Bwww.CineSubz.com%5D-720p.mp4?token=tqnpsp.UJ4rac8XnhmVnwgMpJijhm&dl=1&d=XaTkcaUEBy_y", desc: "The Conjuring: The Devil Made Me Do It (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 61, title: "The Conjuring: Last Rites (2025) Sinhala Subtitles", query: "The Conjuring Last Rites 2025", category: "movies", mode: "sub", collection: "The Conjuring", year: "2025", imdb: "N/A", poster: "posters/61.jpeg", link: "https://t45.zedacloud.xyz/The%20Conjuring%20Last%20Rites%20(2025)%20English%20WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqnpvt.Tf0_qHSLKdOQpNV4spDp_k&dl=1&d=4rHIrMBVdGf5", desc: "The Conjuring: Last Rites (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            // === HARRY POTTER FRANCHISE (NEWLY ADDED) ===
+            // === HARRY POTTER FRANCHISE ===
             { id: 62, title: "Harry Potter And The Philosopher's Stone (2001) Sinhala Dubbed - CineOraLK.com", query: "Harry Potter and the Sorcerer's Stone 2001", category: "movies", mode: "dub", collection: "Harry Potter", year: "2001", imdb: "7.6/10", poster: "posters/62.jpeg", link: "https://t1.zedacloud.xyz/Harry%20Potter%201%20(2001)%20720p%20-%20www.CineSubz.com.mp4?token=tqnxqf.BhjyPJwR2nGjniTm2Wb0__&dl=1&d=eSGi50Jbscp1", desc: "Harry Potter And The Philosopher's Stone (2001) සිංහල හඬකැවූ චිත්‍රපටය — CineOraLK.com." },
             { id: 63, title: "Harry Potter And The Chamber Of Secrets (2002) Sinhala Dubbed - CineOraLK.com", query: "Harry Potter and the Chamber of Secrets 2002", category: "movies", mode: "dub", collection: "Harry Potter", year: "2002", imdb: "7.4/10", poster: "posters/63.jpeg", link: "https://t1.zedacloud.xyz/Harry.Potter%202(2002).720p.%20-%20www.CineSubz.com.mp4?token=tqnxwd.mTvAgnlEZZxfCLy5L1tDrH&dl=1&d=3yVGZR2q-quo", desc: "Harry Potter And The Chamber Of Secrets (2002) සිංහල හඬකැවූ චිත්‍රපටය — CineOraLK.com." },
             { id: 64, title: "Harry Potter And The Prisoner Of Azkaban (2004) Sinhala Dubbed - CineOraLK.com", query: "Harry Potter and the Prisoner of Azkaban 2004", category: "movies", mode: "dub", collection: "Harry Potter", year: "2004", imdb: "7.9/10", poster: "posters/64.jpeg", link: "https://t1.zedacloud.xyz/Harry%20Potter%203%20(2004)%20720p%20%20-%20www.CineSubz.com.mp4?token=tqnxzp.NNL72oTIJIS_aUmnSbtBXe&dl=1&d=fp_sCop2_2WR", desc: "Harry Potter And The Prisoner Of Azkaban (2004) සිංහල හඬකැවූ චිත්‍රපටය — CineOraLK.com." }
@@ -1237,6 +1360,8 @@
         let activeType = 'all';
         let activeCollection = 'all';
         let currentItem = null;
+        let pendingAdultItemIdx = null;
+        let adultTimerInterval = null;
         let isSignUpMode = false;
         let currentInboxTab = 'requests';
         let favorites = JSON.parse(localStorage.getItem('cineora_favs') || '[]');
@@ -1261,7 +1386,7 @@
                 card.dataset.mode = item.mode;
                 card.dataset.collection = item.collection;
                 card.dataset.title = cleanTitle.toLowerCase();
-                card.onclick = () => openPlayer(idx);
+                card.onclick = () => handleCardClick(idx);
 
                 const safeFallback = item.poster || 'logo.jpeg';
 
@@ -1323,6 +1448,61 @@
         }
 
         renderGrid();
+
+        // ================= SELECTIVE 18+ / GRAPHIC VIOLENCE WARNING LOGIC =================
+        const adultWarningModal = document.getElementById('adultWarningModal');
+        const adultCountdownText = document.getElementById('adultCountdownText');
+
+        function clearAdultWarningTimer() {
+            if (adultTimerInterval) {
+                clearInterval(adultTimerInterval);
+                adultTimerInterval = null;
+            }
+        }
+
+        function handleCardClick(idx) {
+            const item = moviesData[idx];
+            if (item && item.adultWarning === true) {
+                openAdultWarning(idx);
+            } else {
+                openPlayer(idx);
+            }
+        }
+
+        function openAdultWarning(idx) {
+            clearAdultWarningTimer();
+            pendingAdultItemIdx = idx;
+            const item = moviesData[idx];
+            document.getElementById('adultWarnMovieTitle').innerText = sanitizeBrandText(item.title);
+            let secondsLeft = 8;
+            adultCountdownText.innerText = `Closing in ${secondsLeft} seconds`;
+            adultWarningModal.style.display = 'flex';
+
+            adultTimerInterval = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft > 0) {
+                    adultCountdownText.innerText = `Closing in ${secondsLeft} seconds`;
+                } else {
+                    proceedAfterAdultWarning();
+                }
+            }, 1000);
+        }
+
+        function proceedAfterAdultWarning() {
+            clearAdultWarningTimer();
+            const targetIdx = pendingAdultItemIdx;
+            pendingAdultItemIdx = null;
+            adultWarningModal.style.display = 'none';
+            if (targetIdx !== null && targetIdx !== undefined) {
+                openPlayer(targetIdx);
+            }
+        }
+
+        function cancelAdultWarning() {
+            clearAdultWarningTimer();
+            pendingAdultItemIdx = null;
+            adultWarningModal.style.display = 'none';
+        }
 
         // ================= FILTERS =================
         function setTypeFilter(type, el) {
@@ -1984,6 +2164,7 @@
         }, 25);
 
         window.onclick = function(e) {
+            if (e.target === document.getElementById('adultWarningModal')) cancelAdultWarning();
             if (e.target === document.getElementById('videoModal')) closePlayer();
             if (e.target === document.getElementById('requestModal')) closeRequestModal();
             if (e.target === document.getElementById('adminInboxModal')) closeAdminInbox();
