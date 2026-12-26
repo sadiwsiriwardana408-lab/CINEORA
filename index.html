@@ -177,7 +177,7 @@
             z-index: 9000;
         }
 
-        /* ================= NAVBAR ================= */
+        /* ================= NAVBAR & LIVE SEARCH DROPDOWN ================= */
         header {
             background: var(--bg-header);
             backdrop-filter: blur(12px);
@@ -230,18 +230,153 @@
             flex-wrap: wrap;
         }
 
+        .search-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
         .search-box {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-soft);
-            padding: 7px 14px;
+            padding: 7px 30px 7px 14px;
             border-radius: 25px;
             color: var(--text-main);
             outline: none;
-            width: 165px;
+            width: 215px;
             font-size: 12.5px;
+            transition: width 0.2s ease, border-color 0.2s ease;
         }
 
-        .search-box:focus { border-color: var(--accent); }
+        .search-box:focus {
+            border-color: var(--accent);
+            width: 245px;
+        }
+
+        .search-clear-btn {
+            position: absolute;
+            right: 9px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1;
+            cursor: pointer;
+            display: none;
+            padding: 2px 4px;
+        }
+
+        .search-clear-btn.visible { display: inline-flex; }
+        .search-clear-btn:hover { color: var(--accent); }
+
+        .search-dropdown {
+            display: none;
+            position: fixed;
+            top: 62px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(520px, 94vw);
+            max-height: 76vh;
+            overflow-y: auto;
+            background: #f8fafc;
+            color: #0f172a;
+            border-radius: 20px;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(148, 163, 184, 0.35);
+            z-index: 2500;
+            padding: 10px 0 8px;
+        }
+
+        body:not(.light-mode) .search-dropdown {
+            background: #0f172a;
+            color: #f8fafc;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(56, 189, 248, 0.35);
+        }
+
+        .search-dropdown.open { display: block; }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 9px 16px;
+            cursor: pointer;
+            transition: background 0.16s ease;
+        }
+
+        .search-result-item:hover {
+            background: rgba(56, 189, 248, 0.14);
+        }
+
+        .search-thumb {
+            width: 72px;
+            height: 46px;
+            border-radius: 9px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #1e293b;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .search-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .search-item-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.32;
+            color: #0284c7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        body:not(.light-mode) .search-item-title {
+            color: #7dd3fc;
+        }
+
+        .search-item-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .search-see-all {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 11px 14px 7px;
+            margin-top: 4px;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            font-size: 13px;
+            font-weight: 600;
+            color: #0284c7;
+            background: transparent;
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+            cursor: pointer;
+        }
+
+        body:not(.light-mode) .search-see-all {
+            color: #38bdf8;
+        }
+
+        .search-see-all:hover {
+            text-decoration: underline;
+        }
+
+        .search-empty {
+            padding: 18px 16px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
 
         .small-ice { padding: 7px 12px; font-size: 12px; }
 
@@ -955,6 +1090,8 @@
             nav ul { display: none; }
             .intro-logo { font-size: 38px; }
             .hero-content h1 { font-size: 27px; }
+            .search-box { width: 155px; }
+            .search-box:focus { width: 175px; }
         }
     </style>
 </head>
@@ -984,7 +1121,10 @@
             </ul>
         </nav>
         <div class="header-right">
-            <input type="text" id="searchInput" class="search-box" placeholder="Search title..." onkeyup="applyFilters()">
+            <div class="search-wrapper" id="searchWrapper">
+                <input type="text" id="searchInput" class="search-box" placeholder="Search title..." autocomplete="off" oninput="onSearchInput()" onfocus="onSearchFocus()">
+                <button type="button" class="search-clear-btn" id="searchClearBtn" title="Clear search" onclick="clearSearchInput()">&times;</button>
+            </div>
             <button type="button" class="ice-btn small-ice" id="langToggleBtn" onclick="toggleLanguage()">SI / EN</button>
             <button type="button" class="ice-btn small-ice" id="themeToggleBtn" onclick="toggleTheme()">🌙</button>
             <button type="button" class="ice-btn small-ice" onclick="openNotificationsModal()">
@@ -996,6 +1136,9 @@
             <button type="button" class="ice-btn small-ice" id="openSignInBtn" onclick="openSignIn()">Sign In</button>
         </div>
     </header>
+
+    <!-- LIVE INSTANT SEARCH DROPDOWN -->
+    <div class="search-dropdown" id="searchDropdown"></div>
 
     <!-- 4. HERO -->
     <section class="hero">
@@ -1504,6 +1647,110 @@
             return moviesData.findIndex(x => x.id === id);
         }
 
+        // ================= LIVE DROPDOWN SEARCH =================
+        const searchInputEl = document.getElementById('searchInput');
+        const searchClearBtn = document.getElementById('searchClearBtn');
+        const searchDropdownEl = document.getElementById('searchDropdown');
+
+        function onSearchInput() {
+            const rawVal = searchInputEl.value;
+            const q = rawVal.toLowerCase().trim();
+            searchClearBtn.classList.toggle('visible', rawVal.length > 0);
+            applyFilters();
+            renderSearchDropdown(q, rawVal.trim());
+        }
+
+        function onSearchFocus() {
+            const q = searchInputEl.value.toLowerCase().trim();
+            if (q.length > 0) {
+                renderSearchDropdown(q, searchInputEl.value.trim());
+            }
+        }
+
+        function clearSearchInput() {
+            searchInputEl.value = '';
+            searchClearBtn.classList.remove('visible');
+            closeSearchDropdown();
+            applyFilters();
+            searchInputEl.focus();
+        }
+
+        function closeSearchDropdown() {
+            searchDropdownEl.classList.remove('open');
+        }
+
+        function renderSearchDropdown(q, displayQuery) {
+            if (!q) {
+                closeSearchDropdown();
+                return;
+            }
+
+            const matches = moviesData.filter(item => {
+                const cleanTitle = sanitizeBrandText(item.title).toLowerCase();
+                const qField = String(item.query || '').toLowerCase();
+                const colField = String(item.collection || '').toLowerCase();
+                return cleanTitle.includes(q) || qField.includes(q) || colField.includes(q);
+            });
+
+            searchDropdownEl.innerHTML = '';
+
+            if (matches.length === 0) {
+                searchDropdownEl.innerHTML = `
+                    <div class="search-empty">
+                        "<strong>${escapeHtml(displayQuery)}</strong>" සඳහා results හමුවුණේ නැහැ.
+                    </div>
+                `;
+                searchDropdownEl.classList.add('open');
+                return;
+            }
+
+            const previewItems = matches.slice(0, 6);
+            previewItems.forEach(item => {
+                const idx = getItemIndexById(item.id);
+                const cleanTitle = sanitizeBrandText(item.title);
+                const modeLabel = item.mode === 'sub' ? 'Sinhala Sub' : 'Sinhala Dubbed';
+                const row = document.createElement('div');
+                row.className = 'search-result-item';
+                row.onclick = () => {
+                    closeSearchDropdown();
+                    handleCardClick(idx);
+                };
+                row.innerHTML = `
+                    <img class="search-thumb" src="${item.poster || 'logo.jpeg'}" alt="${escapeHtml(cleanTitle)}" onerror="this.onerror=null; this.src='logo.jpeg';">
+                    <div class="search-item-info">
+                        <div class="search-item-title">${escapeHtml(cleanTitle)}</div>
+                        <div class="search-item-sub">
+                            <span>${modeLabel}</span>
+                            <span>• ${escapeHtml(item.year || '')}</span>
+                            ${item.imdb && item.imdb !== 'N/A' ? `<span>• ★ ${escapeHtml(item.imdb)}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+                searchDropdownEl.appendChild(row);
+            });
+
+            const seeAllBtn = document.createElement('button');
+            seeAllBtn.type = 'button';
+            seeAllBtn.className = 'search-see-all';
+            seeAllBtn.innerText = `See all results for "${displayQuery}" (${matches.length})`;
+            seeAllBtn.onclick = () => {
+                closeSearchDropdown();
+                applyFilters();
+                const catEl = document.getElementById('catalog');
+                if (catEl) catEl.scrollIntoView({ behavior: 'smooth' });
+            };
+            searchDropdownEl.appendChild(seeAllBtn);
+
+            searchDropdownEl.classList.add('open');
+        }
+
+        document.addEventListener('click', (e) => {
+            const insideSearch = e.target.closest('#searchWrapper') || e.target.closest('#searchDropdown');
+            if (!insideSearch) {
+                closeSearchDropdown();
+            }
+        });
+
         // ================= RENDER SHELVES & GRID =================
         function renderMiniShelf(containerId, items, badgeFn) {
             const row = document.getElementById(containerId);
@@ -1699,6 +1946,8 @@
             activeType = 'all';
             activeCollection = 'all';
             document.getElementById('searchInput').value = '';
+            searchClearBtn.classList.remove('visible');
+            closeSearchDropdown();
             document.getElementById('yearFilter').value = 'all';
             document.getElementById('langFilter').value = 'all';
             document.getElementById('sortFilter').value = 'default';
@@ -1941,6 +2190,7 @@
             currentItem = moviesData[idx];
             if (!currentItem) return;
             forceBrowserAttempt = false;
+            closeSearchDropdown();
 
             recordWatchHistory(currentItem.id);
             updateModalWatchlistBtn();
