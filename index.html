@@ -752,6 +752,107 @@
             justify-content: space-between;
         }
 
+        /* ================= CAMERA COPY ALERT MODAL (HD CAM COPIES ONLY) ================= */
+        #camCopyAlertModal { z-index: 4600; }
+
+        .cam-alert-card {
+            width: 100%;
+            max-width: 420px;
+            background: #0d0f14;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1.5px solid #e11d48;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95), 0 0 32px rgba(225, 29, 72, 0.35);
+            text-align: center;
+            color: #f3f4f6;
+            animation: camPopIn 0.2s ease-out;
+        }
+
+        @keyframes camPopIn {
+            from { transform: scale(0.94); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .cam-alert-banner {
+            background: linear-gradient(135deg, #be123c 0%, #e11d48 60%, #9f1239 100%);
+            padding: 18px 16px 14px;
+        }
+
+        .cam-alert-banner h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .cam-alert-close-mark {
+            margin-top: 4px;
+            font-size: 20px;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.78);
+            user-select: none;
+        }
+
+        .cam-alert-body {
+            padding: 20px 20px 22px;
+        }
+
+        .cam-alert-movie {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #fda4af;
+            margin-bottom: 10px;
+        }
+
+        .cam-alert-text {
+            font-size: 13.5px;
+            color: #e5e7eb;
+            line-height: 1.72;
+            margin-bottom: 20px;
+        }
+
+        .cam-alert-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cam-ok-btn {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13.5px;
+            min-width: 110px;
+            padding: 8px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .cam-ok-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+
+        .cam-cancel-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .cam-countdown {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
         /* ================= 18+ ADULTS ONLY WARNING MODAL ================= */
         #adultWarningModal { z-index: 4500; }
 
@@ -1270,6 +1371,27 @@
         </section>
     </div>
 
+    <!-- 5A. SELECTIVE CAMERA COPY ALERT MODAL (ONLY FOR camCopy: true ITEMS) -->
+    <div class="modal-backdrop" id="camCopyAlertModal">
+        <div class="cam-alert-card">
+            <div class="cam-alert-banner">
+                <h3>CAMERA COPY ALERT</h3>
+                <div class="cam-alert-close-mark">&times;</div>
+            </div>
+            <div class="cam-alert-body">
+                <div class="cam-alert-movie" id="camAlertMovieTitle">Movie Title</div>
+                <p class="cam-alert-text">
+                    මෙම ලබා දී ඇති පිටපත HD කැමරා පිටපතකි. මෙහි ශබ්ද හා රූපරාමු වල ගුණාත්මක බව අඩුවේ. ඔරිජිනල් පිටපත පැමිණෙන තෙක් බලා සිටීමට නොහැකි නම් පමණක් මෙය ලබා ගන්න. ඉදිරියේ ඔරිජිනල් වෙබ් පිටපත් නිකුත් වූ පසු ඉක්මනින් යාවත්කාලීන කරනු ලැබේ. රැඳී සිටින්න අප සමගම
+                </p>
+                <div class="cam-alert-actions">
+                    <button type="button" class="cam-ok-btn" onclick="proceedAfterCamCopyAlert()">OK</button>
+                    <button type="button" class="cam-cancel-btn" onclick="cancelCamCopyAlert()">Go Back</button>
+                </div>
+                <div class="cam-countdown" id="camAlertCountdownText">Closing in 3 seconds</div>
+            </div>
+        </div>
+    </div>
+
     <!-- 5B. SELECTIVE 18+ ADULTS ONLY WARNING MODAL -->
     <div class="modal-backdrop" id="adultWarningModal">
         <div class="adult-warn-card">
@@ -1625,13 +1747,13 @@
             { id: 92, title: "Spider-Man: Homecoming (2017) Sinhala Subtitles - CineOraLK.com", query: "Spider-Man Homecoming 2017", category: "movies", mode: "sub", collection: "Spider-Man", year: "2017", imdb: "7.4/10", poster: "posters/92.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-Spider-Man.Homecoming.2017%20720p.mp4?token=tqph73.mdrwxvXSL-L5CtLQp3e6vc&dl=1&d=ZCo3LbQGmS5H", desc: "Spider-Man: Homecoming (2017) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 93, title: "Spider-Man: Far From Home (2019) Sinhala Subtitles - CineOraLK.com", query: "Spider-Man Far From Home 2019", category: "movies", mode: "sub", collection: "Spider-Man", year: "2019", imdb: "7.4/10", poster: "posters/93.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Spider-Man.Far.From.Home.2019%20720p.mp4?token=tqphbu.oiMNncdgfklXKPWNhkbyAs&dl=1&d=SOuoaxnOOgsm", desc: "Spider-Man: Far From Home (2019) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 94, title: "Spider-Man: No Way Home (2021) Sinhala Subtitles - CineOraLK.com", query: "Spider-Man No Way Home 2021", category: "movies", mode: "sub", collection: "Spider-Man", year: "2021", imdb: "8.2/10", poster: "posters/94.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Spider-Man.No.Way.Home.2021.BrRip-720P.mp4?token=tqphe1.kogopsgioHL0lKKXdp5ZJj&dl=1&d=_rCc1cCCPHar", desc: "Spider-Man: No Way Home (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            { id: 95, title: "Spider-Man: Brand New Day (2026) Sinhala Subtitles - CineOraLK.com", query: "Spider-Man Brand New Day 2026", category: "movies", mode: "sub", collection: "Spider-Man", year: "2026", imdb: "N/A", poster: "posters/95.jpeg", link: "https://t7.zedacloud.xyz/Spider-Man%20Brand%20New%20Day%20(2026)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqphig.OStaJYQcHizH5m099Wb5yv&dl=1&d=PDyXrtm11u1b", desc: "Spider-Man: Brand New Day (2026) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 95, title: "Spider-Man: Brand New Day (2026) Sinhala Subtitles - CineOraLK.com", query: "Spider-Man Brand New Day 2026", category: "movies", mode: "sub", collection: "Spider-Man", year: "2026", imdb: "N/A", poster: "posters/95.jpeg", link: "https://t7.zedacloud.xyz/Spider-Man%20Brand%20New%20Day%20(2026)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqphig.OStaJYQcHizH5m099Wb5yv&dl=1&d=PDyXrtm11u1b", desc: "Spider-Man: Brand New Day (2026) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", camCopy: true },
             { id: 96, title: "Uncharted (2022) Sinhala Subtitles - CineOraLK.com", query: "Uncharted 2022", category: "movies", mode: "sub", collection: "", year: "2022", imdb: "6.3/10", poster: "posters/96.jpeg", link: "https://t2.zedacloud.xyz/Uncharted.2022.BluRay-%5BCineSubz.com%5D-720P.mp4?token=tqphkx.2HakwiC7qhaeP3wTnfqxvZ&dl=1&d=8dTQE6Wr0C9b", desc: "Uncharted (2022) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 97, title: "The Avengers (2012) Sinhala Subtitles - CineOraLK.com", query: "The Avengers 2012", category: "movies", mode: "sub", collection: "Avengers", year: "2012", imdb: "8.0/10", poster: "posters/97.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20The.Avengers.2012%20720p.mp4?token=tqphon.czBkN_fc3Sz9Y052rX9O3u&dl=1&d=a_JeONCE0tbo", desc: "The Avengers (2012) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 98, title: "Avengers: Age Of Ultron (2015) Sinhala Subtitles - CineOraLK.com", query: "Avengers Age of Ultron 2015", category: "movies", mode: "sub", collection: "Avengers", year: "2015", imdb: "7.3/10", poster: "posters/98.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Avengers.Age.of.Ultron.2015.-720p.mp4?token=tqphrj.cOlx_F7Gm4NV1WYb8JV2qY&dl=1&d=FZGWEUD_IKwb", desc: "Avengers: Age Of Ultron (2015) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 99, title: "Avengers: Infinity War (2018) Sinhala Dubbed", query: "Avengers Infinity War 2018", category: "movies", mode: "dub", collection: "Avengers", year: "2018", imdb: "8.4/10", poster: "posters/99.jpeg", link: "https://cartoons.lk/avengers-infinity-war-2018-sinhala-dubbed-movie/", desc: "Avengers: Infinity War (2018) සිංහල හඬකැවූ චිත්‍රපටය.", customFallback: true },
             { id: 100, title: "Avengers: Endgame (2019) Sinhala Subtitles - CineOraLK.com", query: "Avengers Endgame 2019", category: "movies", mode: "sub", collection: "Avengers", year: "2019", imdb: "8.4/10", poster: "posters/100.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Avengers.Endgame.2019%20-720p.mp4?token=tqpi1q.aWE0EaEqdgx5B4ZtEWe9uU&dl=1&d=r_ArzxacfZVb", desc: "Avengers: Endgame (2019) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            { id: 101, title: "Avengers Doomsday (2026) Sinhala Subtitles - CineOraLK.com", query: "Avengers Doomsday 2026", category: "movies", mode: "sub", collection: "Avengers", year: "2026", imdb: "N/A", poster: "posters/101.jpeg", link: "https://t7.zedacloud.xyz/Avengers%20Doomsday%20(2026)%20English%20CamCopy-%5BCineSubz.co%5D-720p.mp4?token=tqpi5u.DRWcfgg60ItBD5RdNDldSR&dl=1&d=sKBMHievYmC_", desc: "Avengers Doomsday (2026) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 101, title: "Avengers Doomsday (2026) Sinhala Subtitles - CineOraLK.com", query: "Avengers Doomsday 2026", category: "movies", mode: "sub", collection: "Avengers", year: "2026", imdb: "N/A", poster: "posters/101.jpeg", link: "https://t7.zedacloud.xyz/Avengers%20Doomsday%20(2026)%20English%20CamCopy-%5BCineSubz.co%5D-720p.mp4?token=tqpi5u.DRWcfgg60ItBD5RdNDldSR&dl=1&d=sKBMHievYmC_", desc: "Avengers Doomsday (2026) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", camCopy: true },
             { id: 102, title: "Lord Of The Rings (2001) Sinhala Dubbed", query: "The Lord of the Rings The Fellowship of the Ring 2001", category: "movies", mode: "dub", collection: "Lord of the Rings", year: "2001", imdb: "8.9/10", poster: "posters/102.jpeg", link: "https://cartoons.lk/the-lord-of-the-rings-1-sinhala-dubbed-movie/", desc: "Lord Of The Rings (2001) සිංහල හඬකැවූ චිත්‍රපටය.", customFallback: true },
             { id: 103, title: "Lord Of The Rings: The Two Towers (2002) Sinhala Dubbed", query: "The Lord of the Rings The Two Towers 2002", category: "movies", mode: "dub", collection: "Lord of the Rings", year: "2002", imdb: "8.8/10", poster: "posters/103.jpeg", link: "https://cartoons.lk/lord-of-the-rings-2-sinhala-dubbed-movie/", desc: "Lord Of The Rings: The Two Towers (2002) සිංහල හඬකැවූ චිත්‍රපටය.", customFallback: true },
             { id: 104, title: "Lord Of The Rings: The Return Of The Kings (2003) Sinhala Dubbed", query: "The Lord of the Rings The Return of the King 2003", category: "movies", mode: "dub", collection: "Lord of the Rings", year: "2003", imdb: "9.0/10", poster: "posters/104.jpeg", link: "https://cartoons.lk/lord-of-the-rings-3-sinhala-dubbed-movie/", desc: "Lord Of The Rings: The Return Of The King (2003) සිංහල හඬකැවූ චිත්‍රපටය.", customFallback: true },
@@ -1642,7 +1764,7 @@
             { id: 109, title: "Harry Potter And The Deathly Hallows – Part 2 (2011) Sinhala Subtitles - CineOraLK.com", query: "Harry Potter and the Deathly Hallows Part 2 2011", category: "movies", mode: "sub", collection: "Harry Potter", year: "2011", imdb: "8.1/10", poster: "posters/109.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Harry.Potter.And.The.Deathly.Hallows.Part.2.2011%20-720p.mp4?token=tqpjby.rdpUehiPWvM_b0XlJcGwj4&dl=1&d=kCqmIkyDTK6-", desc: "Harry Potter And The Deathly Hallows – Part 2 (2011) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 110, title: "Avatar (2009) Sinhala Dubbed", query: "Avatar 2009", category: "movies", mode: "dub", collection: "Avatar", year: "2009", imdb: "7.9/10", poster: "posters/110.jpeg", link: "https://cartoons.lk/avatar-2009-sinhala-dubbed-movie/", desc: "Avatar (2009) සිංහල හඬකැවූ චිත්‍රපටය.", customFallback: true },
             { id: 111, title: "Avatar: The Way Of Water (2022) Sinhala Subtitles - CineOraLK.com", query: "Avatar The Way of Water 2022", category: "movies", mode: "sub", collection: "Avatar", year: "2022", imdb: "7.6/10", poster: "posters/111.jpeg", link: "https://t6.zedacloud.xyz/Avatar%20The%20Way%20of%20Water%20(2022)%20English%20BluRay-%5BCineSubz.co%5D-720p.mp4?token=tqpjow.l-RXzrn5CkO30IXBbcFURU&dl=1&d=VvHy34nw_JYh", desc: "Avatar: The Way Of Water (2022) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            { id: 112, title: "Avatar: Fire And Ash (2025) Sinhala Subtitles - CineOraLK.com", query: "Avatar Fire and Ash 2025", category: "movies", mode: "sub", collection: "Avatar", year: "2025", imdb: "N/A", poster: "posters/112.jpeg", link: "https://t6.zedacloud.xyz/Avatar%20Fire%20and%20Ash%20(2025)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqpjrf.xpF0_ZKeLTPAExQ62mExUe&dl=1&d=2WUzqQAX6Cj1", desc: "Avatar: Fire And Ash (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 112, title: "Avatar: Fire And Ash (2025) Sinhala Subtitles - CineOraLK.com", query: "Avatar Fire and Ash 2025", category: "movies", mode: "sub", collection: "Avatar", year: "2025", imdb: "N/A", poster: "posters/112.jpeg", link: "https://t6.zedacloud.xyz/Avatar%20Fire%20and%20Ash%20(2025)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqpjrf.xpF0_ZKeLTPAExQ62mExUe&dl=1&d=2WUzqQAX6Cj1", desc: "Avatar: Fire And Ash (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", camCopy: true },
             { id: 113, title: "Minions (2015) Sinhala Dubbed", query: "Minions 2015", category: "cartoons", mode: "dub", collection: "Minions", year: "2015", imdb: "6.4/10", poster: "posters/113.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=tGa1IpDtwquTKjXa", desc: "Minions (2015) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය.", customFallback: true },
             { id: 114, title: "Minions: The Rise Of Gru (2022) Sinhala Dubbed", query: "Minions The Rise of Gru 2022", category: "cartoons", mode: "dub", collection: "Minions", year: "2022", imdb: "6.5/10", poster: "posters/114.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=L5iiJFjjHlRh8en5", desc: "Minions: The Rise Of Gru (2022) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය.", customFallback: true },
             { id: 115, title: "Despicable Me (2010) Sinhala Dubbed", query: "Despicable Me 2010", category: "cartoons", mode: "dub", collection: "Minions", year: "2010", imdb: "7.6/10", poster: "posters/115.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=S2fkdTmCdN7CQNHL", desc: "Despicable Me (2010) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය.", customFallback: true },
@@ -1667,6 +1789,8 @@
         let activeCollection = 'all';
         let currentItem = null;
         let forceBrowserAttempt = false;
+        let pendingCamItemIdx = null;
+        let camTimerInterval = null;
         let pendingAdultItemIdx = null;
         let adultTimerInterval = null;
         let isSignUpMode = false;
@@ -1912,9 +2036,18 @@
 
         renderGrid();
 
-        // ================= SELECTIVE 18+ WARNING =================
+        // ================= SELECTIVE CAMERA COPY ALERT & 18+ WARNING =================
+        const camCopyAlertModal = document.getElementById('camCopyAlertModal');
+        const camAlertCountdownText = document.getElementById('camAlertCountdownText');
         const adultWarningModal = document.getElementById('adultWarningModal');
         const adultCountdownText = document.getElementById('adultCountdownText');
+
+        function clearCamCopyTimer() {
+            if (camTimerInterval) {
+                clearInterval(camTimerInterval);
+                camTimerInterval = null;
+            }
+        }
 
         function clearAdultWarningTimer() {
             if (adultTimerInterval) {
@@ -1926,11 +2059,53 @@
         function handleCardClick(idx) {
             const item = moviesData[idx];
             if (!item) return;
-            if (item.adultWarning === true) {
+            if (item.camCopy === true) {
+                openCamCopyAlert(idx);
+            } else if (item.adultWarning === true) {
                 openAdultWarning(idx);
             } else {
                 openPlayer(idx);
             }
+        }
+
+        function openCamCopyAlert(idx) {
+            clearCamCopyTimer();
+            pendingCamItemIdx = idx;
+            const item = moviesData[idx];
+            document.getElementById('camAlertMovieTitle').innerText = sanitizeBrandText(item.title);
+            let secondsLeft = 3;
+            camAlertCountdownText.innerText = `Closing in ${secondsLeft} seconds`;
+            camCopyAlertModal.style.display = 'flex';
+
+            camTimerInterval = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft > 0) {
+                    camAlertCountdownText.innerText = `Closing in ${secondsLeft} ${secondsLeft === 1 ? 'second' : 'seconds'}`;
+                } else {
+                    proceedAfterCamCopyAlert();
+                }
+            }, 1000);
+        }
+
+        function proceedAfterCamCopyAlert() {
+            clearCamCopyTimer();
+            const targetIdx = pendingCamItemIdx;
+            pendingCamItemIdx = null;
+            camCopyAlertModal.style.display = 'none';
+            if (targetIdx !== null && targetIdx !== undefined) {
+                const targetItem = moviesData[targetIdx];
+                if (targetItem && targetItem.adultWarning === true) {
+                    openAdultWarning(targetIdx);
+                } else {
+                    openPlayer(targetIdx);
+                }
+            }
+        }
+
+        function cancelCamCopyAlert() {
+            clearCamCopyTimer();
+            pendingCamItemIdx = null;
+            camCopyAlertModal.style.display = 'none';
         }
 
         function openAdultWarning(idx) {
@@ -2057,7 +2232,7 @@
             const top = [...moviesData].sort((a, b) => parseImdbScore(b.imdb) - parseImdbScore(a.imdb))[0];
             if (top) {
                 const idx = getItemIndexById(top.id);
-                if (idx !== -1) openPlayer(idx);
+                if (idx !== -1) handleCardClick(idx);
             }
         }
 
@@ -2222,7 +2397,7 @@
                 const idx = getItemIndexById(sim.id);
                 const chip = document.createElement('div');
                 chip.className = 'similar-chip';
-                chip.onclick = () => openPlayer(idx);
+                chip.onclick = () => handleCardClick(idx);
                 chip.innerHTML = `<div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${sanitizeBrandText(sim.title)}</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">★ ${sim.imdb || 'N/A'} • ${sim.year}</div>`;
                 strip.appendChild(chip);
             });
@@ -2726,6 +2901,7 @@
         }, 28);
 
         window.onclick = function(e) {
+            if (e.target === document.getElementById('camCopyAlertModal')) cancelCamCopyAlert();
             if (e.target === document.getElementById('adultWarningModal')) cancelAdultWarning();
             if (e.target === document.getElementById('videoModal')) closePlayer();
             if (e.target === document.getElementById('requestModal')) closeRequestModal();
