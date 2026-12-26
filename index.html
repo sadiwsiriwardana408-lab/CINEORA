@@ -82,9 +82,9 @@
         }
 
         .ice-btn.active {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.7) 0%, rgba(2, 132, 199, 0.85) 100%);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.65) 0%, rgba(2, 132, 199, 0.75) 100%);
             border-color: #ffffff;
-            box-shadow: 0 0 22px rgba(56, 189, 248, 0.75), inset 0 0 14px rgba(255, 255, 255, 0.75);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.7), inset 0 0 14px rgba(255, 255, 255, 0.7);
         }
 
         /* ================= INTRO SCREEN ================= */
@@ -745,35 +745,6 @@
 
         .close-x:hover { color: #38bdf8; }
 
-        /* ================= DUAL PLAYER SWITCHER BAR ================= */
-        .player-switch-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 10px 16px;
-            background: rgba(11, 18, 33, 0.98);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-        }
-
-        .player-tabs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .player-tab-btn {
-            padding: 7px 15px;
-            font-size: 12.5px;
-            border-radius: 9px;
-        }
-
-        .player-status-note {
-            font-size: 12px;
-            color: #94a3b8;
-        }
-
         .video-box {
             width: 100%;
             background: #000;
@@ -787,37 +758,24 @@
             outline: none;
         }
 
-        .player2-frame {
-            display: none;
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            background: #050811;
-            z-index: 12;
-        }
-
-        .player2-frame.show { display: block; }
-
         .stream-fallback-box {
             display: none;
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(11, 19, 36, 0.96) 0%, rgba(22, 38, 66, 0.97) 100%);
+            background: linear-gradient(135deg, #0b1324 0%, #162642 100%);
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 20px;
             gap: 12px;
-            z-index: 16;
+            z-index: 15;
         }
 
         .stream-fallback-box.show { display: flex; }
 
         .stream-fallback-box p {
-            max-width: 580px;
+            max-width: 560px;
             font-size: 13.5px;
             color: #cbd5e1;
             line-height: 1.5;
@@ -1043,7 +1001,7 @@
         <div class="hero-content">
             <span class="badge">Merry Christmas • CINEORA LK Final Edition</span>
             <h1>Sinhala Dubbed & Subbed Cinema</h1>
-            <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Dual Player (Player 1 & Player 2), Collections, Favorites, IMDb Ratings, සහ Global Comments සමඟින්.</p>
+            <p>වෙනත් අඩවි වලට නොගොස් CINEORA LK ඇතුළේම Online නරඹන්න සහ Direct Download කරගන්න — Collections, Favorites, IMDb Ratings, සහ Global Comments සමඟින්.</p>
             <a href="#catalog" class="ice-btn" style="padding:11px 24px;">Explore Catalog</a>
         </div>
     </section>
@@ -1105,39 +1063,24 @@
         </div>
     </div>
 
-    <!-- 6. DUAL PLAYER (PLAYER 1 & PLAYER 2) + FALLBACK + DOWNLOAD + GLOBAL COMMENTS MODAL -->
+    <!-- 6. PLYR PLAYER + EXTERNAL VLC/MX FALLBACK + DOWNLOAD + GLOBAL COMMENTS MODAL -->
     <div class="modal-backdrop" id="videoModal">
         <div class="modal-card">
             <div class="modal-head">
                 <h3 id="modalMovieTitle">Title</h3>
                 <span class="close-x" onclick="closePlayer()">&times;</span>
             </div>
-
-            <!-- Player 1 & Player 2 Switcher Bar -->
-            <div class="player-switch-bar">
-                <div class="player-tabs">
-                    <button type="button" class="ice-btn player-tab-btn active" id="player1Btn" onclick="selectPlayerSlot(1, false)">
-                        ▶ Player 1 (HD Stream)
-                    </button>
-                    <button type="button" class="ice-btn player-tab-btn" id="player2Btn" onclick="selectPlayerSlot(2, false)">
-                        ⚡ Player 2 (Alt Stream)
-                    </button>
-                </div>
-                <div class="player-status-note" id="playerSlotNote">Player 1 active • Play නොවුණොත් Player 2 වෙත auto-switch වේ</div>
-            </div>
-
             <div class="video-box">
                 <video id="moviePlayer" playsinline controls preload="metadata"></video>
-                <iframe id="player2Frame" class="player2-frame" allow="autoplay; fullscreen; encrypted-media" allowfullscreen referrerpolicy="no-referrer"></iframe>
                 <div class="stream-fallback-box" id="streamFallbackBox">
-                    <strong style="font-size:16px; color:#7dd3fc;">Player 2 (Alternative Stream) Ready</strong>
-                    <p id="fallbackMsg">මෙම link එක browser embed/CORS නිසා Player 1 එකේ play නොවුණු විට Player 2 හරහා Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න පුළුවන්.</p>
+                    <strong style="font-size:16px; color:#7dd3fc;">MKV / HEVC / External Stream Player</strong>
+                    <p id="fallbackMsg">මෙම video එක MKV/HEVC codec හෝ external link එකක් නිසා browser එකේ කෙලින්ම play නොවේ. පහළ buttons වලින් <strong>VLC / MX Player</strong> හරහා download නොකර online බලන්න පුළුවන්!</p>
                     <div class="fallback-actions">
-                        <button type="button" class="ice-btn small-ice" onclick="forcePlayInHtml5Video()">▶ Play in Video Tag</button>
-                        <a id="externalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Direct Stream</a>
                         <a id="vlcIntentBtn" href="#" class="ice-btn small-ice">Open in VLC (Phone)</a>
                         <a id="mxIntentBtn" href="#" class="ice-btn small-ice">Open in MX Player</a>
+                        <a id="externalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Direct Link</a>
                         <button type="button" class="ice-btn small-ice" onclick="copyVlcStreamLink()">Copy Link for PC VLC</button>
+                        <button type="button" class="ice-btn small-ice" onclick="retryBrowserStream()">Try Browser Player</button>
                     </div>
                 </div>
             </div>
@@ -1307,6 +1250,7 @@
         const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
         const GOOGLE_COMMENTS_URL = "https://script.google.com/macros/s/AKfycby8MTPiA6EYjMMGwGgH23F9jv5yKjM8wiZxhoyI_LEZeMcXhznV-W8yaqIlbdyFZx3s/exec";
 
+        // Replace CineSubz.com / CineSubz labels with CineOraLK.com (keeps stream link intact)
         function sanitizeBrandText(text) {
             return String(text || '')
                 .replace(/www\.cinesubz\.(com|co|lk|net|org)/gi, 'CineOraLK.com')
@@ -1346,7 +1290,8 @@
             });
         }
 
-        // ================= 86 ITEMS DATA (OPTIONAL `link2` SUPPORT FOR PLAYER 2) =================
+        // ================= 86 ITEMS DATA (64 PREVIOUS + 22 NEW ITEMS) =================
+        // Note: Set `adultWarning: true` ONLY on mature/graphic/explicit titles (e.g., Terrifier, Game of Thrones).
         const moviesData = [
             { id: 1, title: "Home Alone (1990) Sinhala Dubbed", query: "Home Alone 1990", category: "movies", mode: "dub", collection: "", year: "1990", imdb: "7.8/10", poster: "posters/1.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone/Home%20Alone%20(1990)%201080p.mp4.mp4", desc: "නත්තල් නිවාඩුවට පවුලේ අය යද්දී ගෙදර තනිවෙන කෙවින්ගේ සිංහල හඬකැවූ චිත්‍රපටය." },
             { id: 2, title: "Home Alone 2 Sinhala Dubbed", query: "Home Alone 2 Lost in New York", category: "movies", mode: "dub", collection: "", year: "1992", imdb: "6.9/10", poster: "posters/2.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone-2/Home_Alone_2_Lost_in_New_York_1992_1080p.mp4.mp4", desc: "නිව්යෝර්ක් නගරයේ තනිවෙන කෙවින්ගේ අලුත් නත්තල් වික්‍රමය - සිංහල හඬකැවූ." },
@@ -1448,9 +1393,6 @@
         let activeType = 'all';
         let activeCollection = 'all';
         let currentItem = null;
-        let activePlayerSlot = 1; // 1 = Player 1, 2 = Player 2
-        let autoFallbackDone = false;
-        let player1Watchdog = null;
         let pendingAdultItemIdx = null;
         let adultTimerInterval = null;
         let isSignUpMode = false;
@@ -1655,15 +1597,10 @@
             renderGrid();
         }
 
-        // ================= REAL DUAL PLAYER (PLAYER 1 & PLAYER 2) + AUTO-FALLBACK =================
+        // ================= PLYR CINEMA PLAYER + SMART FALLBACK =================
         const videoModal = document.getElementById('videoModal');
         const moviePlayerEl = document.getElementById('moviePlayer');
-        const player2Frame = document.getElementById('player2Frame');
         const streamFallbackBox = document.getElementById('streamFallbackBox');
-        const fallbackMsgEl = document.getElementById('fallbackMsg');
-        const player1Btn = document.getElementById('player1Btn');
-        const player2Btn = document.getElementById('player2Btn');
-        const playerSlotNote = document.getElementById('playerSlotNote');
         const externalOpenBtn = document.getElementById('externalOpenBtn');
         const directStreamTabBtn = document.getElementById('directStreamTabBtn');
         const vlcIntentBtn = document.getElementById('vlcIntentBtn');
@@ -1683,232 +1620,117 @@
             });
         }
 
-        function clearPlayer1Watchdog() {
-            if (player1Watchdog) {
-                clearTimeout(player1Watchdog);
-                player1Watchdog = null;
-            }
-        }
-
         function buildAndroidIntentUrl(rawUrl, packageName) {
             const clean = rawUrl.replace(/^https?:\/\//i, '');
             const scheme = rawUrl.startsWith('https') ? 'https' : 'http';
             return `intent://${clean}#Intent;scheme=${scheme};type=video/*;package=${packageName};end`;
         }
 
-        function getUrlForSlot(item, slot) {
-            if (!item) return '';
-            if (slot === 2 && item.link2) return item.link2;
-            return item.link || '';
+        function isBrowserIncompatibleLink(item) {
+            if (!item || !item.link) return true;
+            if (item.customFallback) return true;
+            const lower = item.link.toLowerCase();
+            if (lower.endsWith('.mkv') || lower.includes('x265') || lower.includes('hevc')) return true;
+            if (lower.includes('workers.dev')) return true;
+            return false;
         }
 
-        function isWorkerOrRestrictedStream(url, item) {
-            if (!url) return true;
-            if (item && item.customFallback) return true;
-            const lower = url.toLowerCase();
-            return lower.includes('workers.dev') || lower.includes('drive.google.com') || lower.includes('docs.google.com');
-        }
-
-        function updatePlayerTabUI(slot, noteOverride) {
-            activePlayerSlot = slot;
-            player1Btn.classList.toggle('active', slot === 1);
-            player2Btn.classList.toggle('active', slot === 2);
-            if (noteOverride) {
-                playerSlotNote.innerText = noteOverride;
-            } else if (slot === 1) {
-                playerSlotNote.innerText = "Player 1 active • Play නොවුණොත් Player 2 වෙත auto-switch වේ";
-            } else {
-                playerSlotNote.innerText = "Player 2 active • Alternative Stream / Direct / VLC / MX mode";
-            }
-        }
-
-        function hidePlayer2Overlay() {
-            streamFallbackBox.classList.remove('show');
-            player2Frame.classList.remove('show');
-            player2Frame.removeAttribute('src');
-        }
-
-        function activatePlayer2Engine(item, isAutoFallback) {
-            clearPlayer1Watchdog();
+        function showCustomFallbackBox() {
+            if (!currentItem) return;
             if (plyrInstance) plyrInstance.pause();
             else moviePlayerEl.pause();
-            moviePlayerEl.removeAttribute('src');
-
-            const p2Url = getUrlForSlot(item, 2);
-            const vlcIntent = buildAndroidIntentUrl(p2Url, 'org.videolan.vlc');
-            const mxIntent = buildAndroidIntentUrl(p2Url, 'com.mxtech.videoplayer.ad');
-
-            directStreamTabBtn.href = p2Url;
-            externalOpenBtn.href = p2Url;
-            vlcIntentBtn.href = vlcIntent;
-            mxIntentBtn.href = mxIntent;
-            barVlcBtn.href = vlcIntent;
-            barMxBtn.href = mxIntent;
-
-            updatePlayerTabUI(
-                2,
-                isAutoFallback
-                    ? "Auto-switched to Player 2 • Player 1 stream play නොවුණු නිසා මාරු කළා"
-                    : "Player 2 active • Alternative Stream / Direct / VLC / MX mode"
-            );
-
-            // If a dedicated secondary link2 is provided and is a direct video file, play it in HTML5 video tag
-            const lowerP2 = p2Url.toLowerCase();
-            if (item.link2 && !isWorkerOrRestrictedStream(p2Url, item) && (lowerP2.includes('.mp4') || lowerP2.includes('.webm') || lowerP2.includes('.m3u8'))) {
-                hidePlayer2Overlay();
-                moviePlayerEl.src = p2Url;
-                moviePlayerEl.load();
-                const p = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
-                if (p && p.catch) p.catch(() => {});
-                return;
-            }
-
-            // Otherwise try loading inside Player 2 iframe + show quick Direct / VLC / MX / Play controls
-            player2Frame.src = p2Url;
-            player2Frame.classList.add('show');
-
-            fallbackMsgEl.innerText = isAutoFallback
-                ? "Player 1 එකෙන් play නොවුණු නිසා Player 2 වෙත auto-switch වුණා. පහළ 'Open Direct Stream', 'VLC', 'MX Player' හෝ 'Play in Video Tag' ඔබා නරඹන්න!"
-                : "Player 2 (Alternative Stream) සූදානම්. Direct Stream, VLC (Android/PC), MX Player හෝ Video Tag මඟින් නරඹන්න!";
-
             streamFallbackBox.classList.add('show');
-            if (isAutoFallback) {
-                showToast("Player 1 play නොවුණු නිසා Player 2 වෙත මාරු කළා!");
-            }
         }
 
-        function forcePlayInHtml5Video() {
-            if (!currentItem) return;
-            const targetUrl = getUrlForSlot(currentItem, activePlayerSlot);
-            if (!targetUrl) return;
-            hidePlayer2Overlay();
-            moviePlayerEl.src = targetUrl;
-            moviePlayerEl.load();
-            const p = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
-            if (p && p.catch) {
-                p.catch(() => {
-                    showToast("Browser block කළා — 'Open Direct Stream' හෝ VLC/MX භාවිතා කරන්න.");
-                });
-            }
-        }
-
-        function selectPlayerSlot(slot, isAutoFallback) {
-            if (!currentItem) return;
-            clearPlayer1Watchdog();
-
-            if (slot === 2) {
-                activatePlayer2Engine(currentItem, isAutoFallback);
-                return;
-            }
-
-            // Slot 1: Player 1 (HD Stream)
-            hidePlayer2Overlay();
-            updatePlayerTabUI(1);
-
-            const p1Url = getUrlForSlot(currentItem, 1);
-            const vlcIntent = buildAndroidIntentUrl(p1Url, 'org.videolan.vlc');
-            const mxIntent = buildAndroidIntentUrl(p1Url, 'com.mxtech.videoplayer.ad');
-
-            directStreamTabBtn.href = p1Url;
-            externalOpenBtn.href = p1Url;
-            vlcIntentBtn.href = vlcIntent;
-            mxIntentBtn.href = mxIntent;
-            barVlcBtn.href = vlcIntent;
-            barMxBtn.href = mxIntent;
-
-            // If URL is a Cloudflare worker/restricted link (like Journey 2, Puss in Boots 2, Conjuring 1 & 2) or MKV/HEVC, auto-switch to Player 2
-            const lowerP1 = p1Url.toLowerCase();
-            if (isWorkerOrRestrictedStream(p1Url, currentItem) || lowerP1.endsWith('.mkv') || lowerP1.includes('x265') || lowerP1.includes('hevc')) {
-                if (!autoFallbackDone) {
-                    autoFallbackDone = true;
-                    activatePlayer2Engine(currentItem, true);
-                } else {
-                    activatePlayer2Engine(currentItem, false);
-                }
-                return;
-            }
-
-            moviePlayerEl.src = p1Url;
-            moviePlayerEl.load();
-            const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
-            if (playPromise && playPromise.catch) {
-                playPromise.catch(() => {
-                    if (activePlayerSlot === 1 && !autoFallbackDone) {
-                        autoFallbackDone = true;
-                        activatePlayer2Engine(currentItem, true);
-                    }
-                });
-            }
-
-            // Watchdog: if video hasn't loaded metadata within 6 seconds in Player 1, auto-switch to Player 2
-            player1Watchdog = setTimeout(() => {
-                if (activePlayerSlot === 1 && !autoFallbackDone && moviePlayerEl.readyState < 1) {
-                    autoFallbackDone = true;
-                    activatePlayer2Engine(currentItem, true);
-                }
-            }, 6000);
+        function hideCustomFallbackBox() {
+            streamFallbackBox.classList.remove('show');
         }
 
         moviePlayerEl.addEventListener('error', () => {
-            if (!currentItem || videoModal.style.display !== 'flex') return;
-            if (activePlayerSlot === 1 && !autoFallbackDone) {
-                autoFallbackDone = true;
-                activatePlayer2Engine(currentItem, true);
-            } else {
-                activatePlayer2Engine(currentItem, false);
+            if (currentItem && videoModal.style.display === 'flex') {
+                showCustomFallbackBox();
             }
         });
 
+        function retryBrowserStream() {
+            if (!currentItem || !currentItem.link) return;
+            hideCustomFallbackBox();
+            moviePlayerEl.src = currentItem.link;
+            moviePlayerEl.load();
+            const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
+            if (playPromise && playPromise.catch) {
+                playPromise.catch(() => {});
+            }
+        }
+
         function copyVlcStreamLink() {
             if (!currentItem) return;
-            const targetUrl = getUrlForSlot(currentItem, activePlayerSlot);
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(targetUrl).then(() => {
+                navigator.clipboard.writeText(currentItem.link).then(() => {
                     showToast("Stream URL copied! VLC එකේ Ctrl+N ඔබලා Paste කරන්න.");
                 }).catch(() => {
-                    showToast("Link: " + targetUrl);
+                    showToast("Link: " + currentItem.link);
                 });
             } else {
-                showToast("Link: " + targetUrl);
+                showToast("Link: " + currentItem.link);
             }
         }
 
         function openPlayer(idx) {
             currentItem = moviesData[idx];
-            autoFallbackDone = false;
+            hideCustomFallbackBox();
 
             const cleanTitle = sanitizeBrandText(currentItem.title);
             const cleanDesc = sanitizeBrandText(currentItem.desc);
+            const vlcIntent = buildAndroidIntentUrl(currentItem.link, 'org.videolan.vlc');
+            const mxIntent = buildAndroidIntentUrl(currentItem.link, 'com.mxtech.videoplayer.ad');
 
             document.getElementById('modalMovieTitle').innerText = cleanTitle;
             document.getElementById('modalMovieImdb').innerText = `★ IMDb: ${currentItem.imdb || 'N/A'}`;
             document.getElementById('modalMovieDesc').innerText = cleanDesc;
+
+            directStreamTabBtn.href = currentItem.link;
+            externalOpenBtn.href = currentItem.link;
+            vlcIntentBtn.href = vlcIntent;
+            mxIntentBtn.href = mxIntent;
+            barVlcBtn.href = vlcIntent;
+            barMxBtn.href = mxIntent;
+
+            if (isBrowserIncompatibleLink(currentItem)) {
+                moviePlayerEl.pause();
+                moviePlayerEl.removeAttribute('src');
+                showCustomFallbackBox();
+            } else {
+                moviePlayerEl.src = currentItem.link;
+                moviePlayerEl.load();
+                const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
+                if (playPromise && playPromise.catch) {
+                    playPromise.catch(() => {});
+                }
+            }
 
             if (currentUser && !document.getElementById('commentName').value) {
                 document.getElementById('commentName').value = currentUser.name;
             }
             renderComments();
             videoModal.style.display = 'flex';
-            selectPlayerSlot(1, false);
         }
 
         function closePlayer() {
-            clearPlayer1Watchdog();
             if (plyrInstance) plyrInstance.pause();
             else moviePlayerEl.pause();
             moviePlayerEl.removeAttribute('src');
             moviePlayerEl.load();
-            hidePlayer2Overlay();
+            hideCustomFallbackBox();
             videoModal.style.display = 'none';
         }
 
         function startDirectDownload(res) {
             if (!currentItem) return;
             const cleanTitle = sanitizeBrandText(currentItem.title);
-            const dlUrl = getUrlForSlot(currentItem, activePlayerSlot);
             showToast(`${cleanTitle} (${res}) Download ආරම්භ වෙමින් පවතී...`);
             const a = document.createElement('a');
-            a.href = dlUrl;
+            a.href = currentItem.link;
             a.setAttribute('download', `${cleanTitle} - CineOraLK.com [${res}].mp4`);
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
@@ -2096,14 +1918,12 @@
             btn.innerText = "Sending...";
 
             const cleanTitle = sanitizeBrandText(currentItem.title);
-            const activeUrl = getUrlForSlot(currentItem, activePlayerSlot);
             const timeStr = formatTimeNow();
             const reportedBy = currentUser ? currentUser.name : "Visitor";
             const repEntry = {
                 id: String(Date.now()),
                 movieTitle: cleanTitle,
-                link: activeUrl,
-                playerSlot: activePlayerSlot,
+                link: currentItem.link,
                 reportedBy,
                 time: timeStr
             };
@@ -2111,11 +1931,10 @@
             localStorage.setItem('cineora_reports', JSON.stringify(localReports));
 
             try {
-                await sendEmailNotification(`CINEORA LK Broken Link Report: ${cleanTitle} (Player ${activePlayerSlot})`, {
+                await sendEmailNotification(`CINEORA LK Broken Link Report: ${cleanTitle}`, {
                     type: "Broken Link Report",
                     movie_title: cleanTitle,
-                    player_slot: `Player ${activePlayerSlot}`,
-                    broken_link: activeUrl,
+                    broken_link: currentItem.link,
                     reported_by: reportedBy,
                     time: timeStr
                 });
@@ -2179,7 +1998,7 @@
                     div.className = 'inbox-item';
                     div.innerHTML = `
                         <div>
-                            <div style="font-weight:700; color:#fda4af; font-size:14px;">${escapeHtml(item.movieTitle)} ${item.playerSlot ? `<span style="font-size:11px; color:#fde047;">(Player ${escapeHtml(String(item.playerSlot))})</span>` : ''}</div>
+                            <div style="font-weight:700; color:#fda4af; font-size:14px;">${escapeHtml(item.movieTitle)}</div>
                             <div style="font-size:12px; color:#94a3b8; margin-top:2px;">Reported by: ${escapeHtml(item.reportedBy || 'Visitor')} • ${escapeHtml(item.time || '')}</div>
                         </div>
                         <button type="button" class="del-mini-btn" onclick="deleteInboxItem('reports', '${item.id}')">Delete</button>
