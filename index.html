@@ -1152,8 +1152,9 @@
                 <video id="moviePlayer" playsinline controls preload="metadata"></video>
                 <div class="stream-fallback-box" id="streamFallbackBox">
                     <strong style="font-size:16px; color:#7dd3fc;">Direct Stream / External Player Ready</strong>
-                    <p id="fallbackMsg">මෙම link එක browser එක ඇතුළේ direct play වීමට සීමා වී ඇති බැවින් Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න පුළුවන්.</p>
+                    <p id="fallbackMsg">මෙම link එක browser එක ඇතුළේ direct play වීමට සීමා වී ඇති බැවින් Try Browser Player, Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න පුළුවන්.</p>
                     <div class="fallback-actions">
+                        <button type="button" class="ice-btn small-ice" onclick="tryBrowserPlayer()">▶ Try Browser Player</button>
                         <a id="externalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn small-ice">Open Direct Stream</a>
                         <a id="vlcIntentBtn" href="#" class="ice-btn small-ice">Open in VLC (Phone)</a>
                         <a id="mxIntentBtn" href="#" class="ice-btn small-ice">Open in MX Player</a>
@@ -1165,6 +1166,7 @@
                 <div class="modal-imdb-line">
                     <span id="modalMovieImdb">★ IMDb: N/A</span>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="ice-btn mini-pill-btn" onclick="tryBrowserPlayer()">▶ Try Browser Player</button>
                         <button type="button" class="ice-btn mini-pill-btn" id="modalWatchlistBtn" onclick="toggleWatchlistFromModal()">+ Watchlist</button>
                         <a id="directStreamTabBtn" href="#" target="_blank" rel="noopener noreferrer" class="ice-btn mini-pill-btn">Open Direct Link</a>
                     </div>
@@ -1173,6 +1175,7 @@
 
                 <div class="ext-player-bar">
                     <span class="ext-player-label">Stream in App (No Download):</span>
+                    <button type="button" class="ice-btn mini-pill-btn" onclick="tryBrowserPlayer()">Try Browser Player</button>
                     <a id="barVlcBtn" href="#" class="ice-btn mini-pill-btn">VLC App (Android)</a>
                     <a id="barMxBtn" href="#" class="ice-btn mini-pill-btn">MX Player (Android)</a>
                     <button type="button" class="ice-btn mini-pill-btn" onclick="copyVlcStreamLink()">Copy VLC Network URL (PC)</button>
@@ -1412,7 +1415,7 @@
             { id: 33, title: "Hotel Transylvania 3 Sinhala Dubbed", query: "Hotel Transylvania 3 Summer Vacation", category: "cartoons", mode: "dub", collection: "Hotel Transylvania", year: "2018", imdb: "6.3/10", poster: "posters/33.jpeg", link: "https://dl.sinhalacartoons.com/Hotel-Transylvania-3/Hotel%20Transylvania%20(2018)%20%E2%9C%B3%EF%B8%8F720P.mp4", desc: "Hotel Transylvania 3 සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
             { id: 34, title: "Hotel Transylvania 4 Sinhala Dubbed", query: "Hotel Transylvania Transformania", category: "cartoons", mode: "dub", collection: "Hotel Transylvania", year: "2022", imdb: "6.0/10", poster: "posters/34.jpeg", link: "https://dl.sinhalacartoons.com/Hotel-Transylvania-4/Hotel%20Transylvania%20-%204%20Transformania%202022%20%E2%9C%B3%EF%B8%8F720P.mp4", desc: "Hotel Transylvania 4: Transformania සිංහල හඬකැවූ." },
             { id: 35, title: "The Penguins Of Madagascar (2014) Sinhala Dubbed", query: "Penguins of Madagascar 2014", category: "cartoons", mode: "dub", collection: "", year: "2014", imdb: "N/A", poster: "posters/35.jpeg", link: "https://dl.sinhalacartoons.com/The-Penguins-of-Madagascar-2014/The%20Penguins%20of%20Madagascar%20(2014).mp4", desc: "පෙන්ගුයින් රහස් නියෝජිතයින්ගේ සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
-            { id: 36, title: "Moana (2016) Sinhala Dubbed", query: "Moana 2016", category: "cartoons", mode: "dub", collection: "", year: "2016", imdb: "7.6/10", poster: "posters/36.jpeg", link: "https://dl.sinhalacartoons.com/Moana/%F0%9D%96%AC%F0%9D%97%88%F0%9D%96%BA%F0%9D%97%87%F0%9D%96%BA%202016%20720%F0%9D%97%89%20%F0%9D%96%B2%F0%9D%97%82%F0%9D%97%87%F0%9D%97%81%F0%9D%96%BA%F0%9D%97%85%F0%9D%96%BA%20%F0%9D%96%A3%F0%9D%97%8E%F0%9D%96%BB%F0%9D%96%BB%F0%9D%96%BE%F0%9D%96%BD.mkv.mp4", desc: "මෝනා සහ මාවීගේ සාගර වික්‍රමය - සිංහල හඬකැවූ කාටූන්." },
+            { id: 36, title: "Moana (2016) Sinhala Dubbed", query: "Moana 2016", category: "cartoons", mode: "dub", collection: "", year: "2016", imdb: "7.6/10", poster: "posters/36.jpeg", link: "https://dl.sinhalacartoons.com/Moana/%F0%9D%96%AC%F0%9D%97%88%F0%9D%96%BA%F0%9D%97%87%F0%9D%96%BA%202016%20720%F0%9D%97%89%20%F0%9D%96%B2%F0%9D%97%82%F0%9D%97%87%F0%9D%97%81%F0%9D%96%BA%F0%9D%97%85%F0%9D%96%BA%20%F0%9D%96%A3%F0%9D%97%8E%F0%9D%97%BB%F0%9D%97%BB%F0%9D%96%BE%F0%9D%96%BD.mkv.mp4", desc: "මෝනා සහ මාවීගේ සාගර වික්‍රමය - සිංහල හඬකැවූ කාටූන්." },
             { id: 37, title: "Cars 1 Sinhala Dubbed", query: "Cars 2006", category: "cartoons", mode: "dub", collection: "Cars", year: "2006", imdb: "7.3/10", poster: "posters/37.jpeg", link: "https://dl.sinhalacartoons.com/Cars-1/Cars.2006.720p.mp4.mp4", desc: "Cars 1 සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
             { id: 38, title: "Cars 2 Sinhala Dubbed", query: "Cars 2 2011", category: "cartoons", mode: "dub", collection: "Cars", year: "2011", imdb: "6.2/10", poster: "posters/38.jpeg", link: "https://dl.sinhalacartoons.com/Cars-2/Cars%202.2011.720p.mp4.mp4", desc: "Cars 2 සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
             { id: 39, title: "Cars 3 Sinhala Dubbed", query: "Cars 3 2017", category: "cartoons", mode: "dub", collection: "Cars", year: "2017", imdb: "6.7/10", poster: "posters/39.jpeg", link: "https://dl.sinhalacartoons.com/Cars-1/Cars%203.2017.mkv.mp4", desc: "Cars 3 සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
@@ -1478,6 +1481,7 @@
         let activeType = 'all';
         let activeCollection = 'all';
         let currentItem = null;
+        let forceBrowserAttempt = false;
         let pendingAdultItemIdx = null;
         let adultTimerInterval = null;
         let isSignUpMode = false;
@@ -1812,7 +1816,7 @@
             renderShelves();
         }
 
-        // ================= PLAYER & STREAM FALLBACK =================
+        // ================= PLAYER & STREAM FALLBACK + TRY BROWSER PLAYER =================
         const videoModal = document.getElementById('videoModal');
         const moviePlayerEl = document.getElementById('moviePlayer');
         const streamFallbackBox = document.getElementById('streamFallbackBox');
@@ -1853,7 +1857,7 @@
             if (plyrInstance) plyrInstance.pause();
             else moviePlayerEl.pause();
             moviePlayerEl.removeAttribute('src');
-            fallbackMsgEl.innerText = customMessage || "මෙම link එක browser එක ඇතුළේ direct play වීමට සීමා වී ඇති බැවින් Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න පුළුවන්.";
+            fallbackMsgEl.innerText = customMessage || "මෙම link එක browser එක ඇතුළේ direct play වීමට සීමා වී ඇති බැවින් Try Browser Player, Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න පුළුවන්.";
             externalOpenBtn.href = url;
             vlcIntentBtn.href = buildAndroidIntentUrl(url, 'org.videolan.vlc');
             mxIntentBtn.href = buildAndroidIntentUrl(url, 'com.mxtech.videoplayer.ad');
@@ -1862,6 +1866,46 @@
 
         function hideExternalStreamFallback() {
             streamFallbackBox.classList.remove('show');
+        }
+
+        function tryBrowserPlayer() {
+            if (!currentItem || !currentItem.link) {
+                showToast("Video link එකක් සොයාගත නොහැක.");
+                return;
+            }
+            forceBrowserAttempt = true;
+            hideExternalStreamFallback();
+
+            const url = currentItem.link;
+            showToast("Browser Player එකෙන් play කිරීමට උත්සාහ කරමින් පවතී...");
+
+            if (plyrInstance) {
+                plyrInstance.source = {
+                    type: 'video',
+                    sources: [{ src: url }]
+                };
+                const p = plyrInstance.play();
+                if (p && p.catch) {
+                    p.catch(() => {
+                        showExternalStreamFallback(
+                            url,
+                            "මෙම browser එකට හෝ video format/codec එකට direct play කිරීමට නොහැකි වුණා. Direct Stream, VLC හෝ MX Player භාවිතා කරන්න."
+                        );
+                    });
+                }
+            } else {
+                moviePlayerEl.src = url;
+                moviePlayerEl.load();
+                const p = moviePlayerEl.play();
+                if (p && p.catch) {
+                    p.catch(() => {
+                        showExternalStreamFallback(
+                            url,
+                            "මෙම browser එකට හෝ video format/codec එකට direct play කිරීමට නොහැකි වුණා. Direct Stream, VLC හෝ MX Player භාවිතා කරන්න."
+                        );
+                    });
+                }
+            }
         }
 
         function copyVlcStreamLink() {
@@ -1896,6 +1940,7 @@
         function openPlayer(idx) {
             currentItem = moviesData[idx];
             if (!currentItem) return;
+            forceBrowserAttempt = false;
 
             recordWatchHistory(currentItem.id);
             updateModalWatchlistBtn();
@@ -1921,12 +1966,19 @@
             if (isBrowserIncompatibleUrl(currentItem.link, currentItem)) {
                 showExternalStreamFallback(
                     currentItem.link,
-                    "මෙම video link එක browser එක ඇතුළේ direct stream නොවන බැවින් 'Open Direct Stream', 'VLC', 'MX Player' හෝ 'Copy Link for PC VLC' ඔබා නරඹන්න!"
+                    "මෙම video link එක browser එක ඇතුළේ direct stream නොවන බැවින් 'Try Browser Player', 'Open Direct Stream', 'VLC', 'MX Player' හෝ 'Copy Link for PC VLC' ඔබා නරඹන්න!"
                 );
             } else {
                 hideExternalStreamFallback();
-                moviePlayerEl.src = currentItem.link;
-                moviePlayerEl.load();
+                if (plyrInstance) {
+                    plyrInstance.source = {
+                        type: 'video',
+                        sources: [{ src: currentItem.link }]
+                    };
+                } else {
+                    moviePlayerEl.src = currentItem.link;
+                    moviePlayerEl.load();
+                }
                 const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
                 if (playPromise && playPromise.catch) playPromise.catch(() => {});
             }
@@ -1934,13 +1986,15 @@
 
         moviePlayerEl.addEventListener('error', () => {
             if (!currentItem || videoModal.style.display !== 'flex') return;
-            showExternalStreamFallback(
-                currentItem.link,
-                "මෙම stream link එක browser එකේ load වීමට අපොහොසත් වුණා — 'Open Direct Stream', 'VLC', හෝ 'MX Player' මඟින් නරඹන්න."
-            );
+            const msg = forceBrowserAttempt
+                ? "Browser Player එකෙන් play කිරීමට උත්සාහ කළත් codec/format හෝ stream block වීම නිසා play වුණේ නැහැ — 'Open Direct Stream', 'VLC', හෝ 'MX Player' භාවිතා කරන්න."
+                : "මෙම stream link එක browser එකේ load වීමට අපොහොසත් වුණා — 'Try Browser Player', 'Open Direct Stream', 'VLC', හෝ 'MX Player' මඟින් නරඹන්න.";
+            forceBrowserAttempt = false;
+            showExternalStreamFallback(currentItem.link, msg);
         });
 
         function closePlayer() {
+            forceBrowserAttempt = false;
             if (plyrInstance) plyrInstance.pause();
             else moviePlayerEl.pause();
             moviePlayerEl.removeAttribute('src');
