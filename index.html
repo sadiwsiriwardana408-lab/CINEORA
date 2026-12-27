@@ -774,12 +774,12 @@
 
         .series-tabs {
             display: flex;
-            gap: 8px;
+            gap: 7px;
             flex-wrap: wrap;
         }
 
         .season-pill {
-            padding: 6px 14px;
+            padding: 6px 12px;
             border-radius: 8px;
             font-size: 12px;
             font-weight: 700;
@@ -800,7 +800,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: 290px;
+            max-height: 310px;
             overflow-y: auto;
             padding-right: 4px;
         }
@@ -1558,8 +1558,8 @@
                 <div class="series-browser-box" id="seriesBrowserBox" style="display:none;">
                     <div class="series-header-bar">
                         <div>
-                            <strong style="font-size:14px; color:var(--accent);">📺 Episodes List</strong>
-                            <div style="font-size:11px; color:var(--text-muted);" id="activeEpisodeLabel">Episode 1 selected</div>
+                            <strong style="font-size:14px; color:var(--accent);">📺 Seasons & Episodes (S01–S08 Complete)</strong>
+                            <div style="font-size:11.5px; color:var(--text-muted);" id="activeEpisodeLabel">Season 1 — Episode 01 : Winter Is Coming</div>
                         </div>
                         <div class="series-tabs" id="seasonTabsContainer"></div>
                     </div>
@@ -1694,7 +1694,7 @@
         <div class="modal-card narrow">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeNotificationsModal()">&times;</span>
             <h3 style="margin-bottom:12px;">🔔 Notifications</h3>
-            <div class="inbox-item"><div><strong>TV Series Section Live:</strong> Cinesubz style Season & Episode selector (no episode posters, main poster <code>posters/121.jpeg</code>) added!</div></div>
+            <div class="inbox-item"><div><strong>Game Of Thrones (S01–S08) Live:</strong> සම්පූර්ණ Seasons 01–08 (73 Episodes) poster <code>posters/121.jpeg</code> සහ poster-less episode list සමඟ එකතු කළා!</div></div>
             <div class="inbox-item"><div><strong>Watchlist & History:</strong> Favorite (❤️) සහ Watchlist (🔖) buttons භාවිතා කර ඔබේ list එක හදාගන්න.</div></div>
             <div class="inbox-item"><div><strong>Studio Preview:</strong> Header එකේ <em>Studio</em> ඔබා local browser catalog එකට අලුත් item එකක් add කරලා test කරන්න පුළුවන්.</div></div>
         </div>
@@ -1772,7 +1772,7 @@
             });
         }
 
-        // ================= CATALOG DATA (120 ITEMS + TV SERIES ON posters/121.jpeg) =================
+        // ================= CATALOG DATA (120 MOVIES/CARTOONS + GAME OF THRONES S01-S08 ON posters/121.jpeg) =================
         const baseMoviesData = [
             { id: 1, title: "Home Alone (1990) Sinhala Dubbed", query: "Home Alone 1990", category: "movies", mode: "dub", collection: "", year: "1990", imdb: "7.8/10", poster: "posters/1.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone/Home%20Alone%20(1990)%201080p.mp4.mp4", desc: "නත්තල් නිවාඩුවට පවුලේ අය යද්දී ගෙදර තනිවෙන කෙවින්ගේ සිංහල හඬකැවූ චිත්‍රපටය." },
             { id: 2, title: "Home Alone 2 Sinhala Dubbed", query: "Home Alone 2 Lost in New York", category: "movies", mode: "dub", collection: "", year: "1992", imdb: "6.9/10", poster: "posters/2.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone-2/Home_Alone_2_Lost_in_New_York_1992_1080p.mp4.mp4", desc: "නිව්යෝර්ක් නගරයේ තනිවෙන කෙවින්ගේ අලුත් නත්තල් වික්‍රමය - සිංහල හඬකැවූ." },
@@ -1895,35 +1895,139 @@
             { id: 119, title: "Spider-Man: Into The Spider-Verse (2018) Sinhala Dubbed", query: "Spider-Man Into the Spider-Verse 2018", category: "cartoons", mode: "dub", collection: "Spider-Man", year: "2018", imdb: "8.4/10", poster: "posters/119.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=pBKJqfO07DjwTNEV", desc: "Spider-Man: Into The Spider-Verse (2018) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය.", customFallback: true },
             { id: 120, title: "Spider-Man: Across The Spider-Verse (2023) Sinhala Dubbed", query: "Spider-Man Across the Spider-Verse 2023", category: "cartoons", mode: "dub", collection: "Spider-Man", year: "2023", imdb: "8.6/10", poster: "posters/120.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=x6HWqbAgQretCGDv", desc: "Spider-Man: Across The Spider-Verse (2023) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය.", customFallback: true },
 
-            // ================= TV SERIES (SINGLE SERIES POSTER: posters/121.jpeg, NO EPISODE POSTERS) =================
+            // ================= GAME OF THRONES (2011) S01-S08 (POSTER: posters/121.jpeg, NO EPISODE POSTERS) =================
             {
                 id: 121,
-                title: "Featured TV Series (Sinhala Subtitles) - CineOraLK.com",
-                query: "TV Series Season Episode",
+                title: "Game Of Thrones (2011) Sinhala Subtitles - CineOraLK.com",
+                query: "Game of Thrones GOT S01 S02 S03 S04 S05 S06 S07 S08",
                 category: "series",
                 mode: "sub",
                 collection: "TV Series",
-                year: "2025",
-                imdb: "8.5/10",
+                year: "2011",
+                imdb: "9.2/10",
                 poster: "posters/121.jpeg",
-                link: "https://dl.sinhalacartoons.com/How-to-Train-Your-Dragon/How.To.Train.Your.Dragon.2010.mp4",
-                desc: "Cinesubz style Season & Episode selector සහිත TV Series — Episode වලට වෙනම posters නැතිව Season සහ Episode list එකෙන් කෙලින්ම තෝරා නරඹන්න.",
+                link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E01.mp4?token=tqqrsd.u4okEutzJABauVyi1p0e-2&dl=1&d=uz-pw8AiR6_D",
+                desc: "Game Of Thrones (2011) — Season 01 සිට Season 08 දක්වා සම්පූර්ණ Episodes 73 සිංහල උපසිරැසි සහිතව (CineOraLK.com).",
                 seasons: [
                     {
                         seasonNumber: 1,
-                        label: "Season 1",
+                        label: "Season 01",
                         episodes: [
-                            { epNumber: 1, title: "Episode 01 — Pilot", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/How-to-Train-Your-Dragon/How.To.Train.Your.Dragon.2010.mp4" },
-                            { epNumber: 2, title: "Episode 02 — The Awakening", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/How-to-Train-Your-Dragon/How.To.Train.Your.Dragon.2014.mp4" },
-                            { epNumber: 3, title: "Episode 03 — Hidden Threat", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/How-to-Train-Your-Dragon/How.To.Train.Your.Dragon.The.Hidden.World.2019.mp4" }
+                            { epNumber: 1, title: "Winter Is Coming", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E01.mp4?token=tqqrsd.u4okEutzJABauVyi1p0e-2&dl=1&d=uz-pw8AiR6_D" },
+                            { epNumber: 2, title: "The Kingsroad", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E02.mp4?token=tqqrus.LWfhSVIk5qVnnx1qqIxYXR&dl=1&d=ocSLfxYEt1zs" },
+                            { epNumber: 3, title: "Lord Snow", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E03.mp4?token=tqqrwh.ByvP1KTpQ17pwuerZkN7Ci&dl=1&d=8CYjJt02UJKp" },
+                            { epNumber: 4, title: "Cripples, Bastards, And Broken Things", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E04.mp4?token=tqqryw._po2w4bCKaZhxRaKXW4qpc&dl=1&d=O9Nk0h1wTL9T" },
+                            { epNumber: 5, title: "The Wolf And The Lion", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E05.mp4?token=tqqs0z.PmgRRgY7Gvend_zI_LRnV-&dl=1&d=aHjsm1HH6vKz" },
+                            { epNumber: 6, title: "A Golden Crown", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E06.mp4?token=tqqs2k.kK23yGPgpvaoWCI2MaYMFL&dl=1&d=ql6tK4xH5-Gg" },
+                            { epNumber: 7, title: "You Win Or You Die", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E07.mp4?token=tqqs5i.9bKzMCRwj2u4fmKMXQBtlI&dl=1&d=KEItfJZL6L4C" },
+                            { epNumber: 8, title: "The Pointy End", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E08.mp4?token=tqqs74.3Mt_OwrKjMCiAE31_axJ6U&dl=1&d=AsnKSyBRlNvR" },
+                            { epNumber: 9, title: "Baelor", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E09.mp4?token=tqqs8v.9sQ8d5ETNWjN-x_u1iNu3w&dl=1&d=VcV62pS6PByR" },
+                            { epNumber: 10, title: "Fire And Blood", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S01E10.mp4?token=tqqsap.ulI4E7f03G2FCuXjBn93Um&dl=1&d=faL-Z6s7VXv-" }
                         ]
                     },
                     {
                         seasonNumber: 2,
-                        label: "Season 2",
+                        label: "Season 02",
                         episodes: [
-                            { epNumber: 1, title: "Episode 01 — New Horizon", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/Kung-Fu-Panda-1/Kung%20Fu%20Panda%202008%20720p.mkv.mp4" },
-                            { epNumber: 2, title: "Episode 02 — Final Stand", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/Kung-Fu-Panda-2/Kung%20Fu%20Panda%202011%20720p.mkv.mp4" }
+                            { epNumber: 1, title: "The North Remembers", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E01.mp4?token=tqqsfp.CuudRMTmTQF2F4heRAiX6x&dl=1&d=Ih72jqcucUqq" },
+                            { epNumber: 2, title: "The Night Lands", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E02.mp4?token=tqqsh6.qJyp03k7Ov_uMeQU2fiMan&dl=1&d=NzurwNg9GYkQ" },
+                            { epNumber: 3, title: "What Is Dead May Never Die", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E03.mp4?token=tqqsiw.ISjllYIPeCP8qPXkPv-u88&dl=1&d=i0woDDGVV9IQ" },
+                            { epNumber: 4, title: "Garden Of Bones", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E04.mp4?token=tqqski.apgF2JqMl3xpy3w8yN0175&dl=1&d=QoI2bCMSTFs4" },
+                            { epNumber: 5, title: "The Ghost Of Harrenhal", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E05.mp4?token=tqqsm7.wQgBOFSfYK6lt88RiLJXMd&dl=1&d=zWpnaBuMwJCn" },
+                            { epNumber: 6, title: "The Old Gods And The New", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E06.mp4?token=tqqsny.a4nslM7_WQ8jK9j-yO3KIj&dl=1&d=YZO_fKaFRwx3" },
+                            { epNumber: 7, title: "A Man Without Honor", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E07.mp4?token=tqqspl.as_nF7XwQWCGXYn-hvUsCl&dl=1&d=SNDtks-k2KHY" },
+                            { epNumber: 8, title: "The Prince Of Winterfell", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E08.mp4?token=tqqsrc.-H2-eP9HPuyJuzHJi8g0qw&dl=1&d=LRAIuST6Przz" },
+                            { epNumber: 9, title: "Blackwater", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E09.mp4?token=tqqssv.idnWR9amyN78pek9D2n5hh&dl=1&d=R3nmjcLLaP8m" },
+                            { epNumber: 10, title: "Valar Morghulis", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S02E10.mp4?token=tqqsue.XzMthszwWqLfQPggPaswkV&dl=1&d=Dbd4y8EL3HUS" }
+                        ]
+                    },
+                    {
+                        seasonNumber: 3,
+                        label: "Season 03",
+                        episodes: [
+                            { epNumber: 1, title: "Valar Dohaeris", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E01.mp4?token=tqqsy2.HV_8Kh6MPSggl3l5xWRTc-&dl=1&d=wc5RNt_XlVuC" },
+                            { epNumber: 2, title: "Dark Wings, Dark Words", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E02.mp4?token=tqqszm.GQklQmKCeqbELi8E-o-jo_&dl=1&d=319CNJZ7tkzf" },
+                            { epNumber: 3, title: "Walk Of Punishment", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E03.mp4?token=tqqt17.McsghR8yerJ4eLzihILWsH&dl=1&d=MhpgaJUBDNlg" },
+                            { epNumber: 4, title: "And Now His Watch Is Ended", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E04.mp4?token=tqqt2v.dnmpb7ovd6nT-DlPyh_tuD&dl=1&d=my8LQ1VmnIqc" },
+                            { epNumber: 5, title: "Kissed By Fire", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E05.mp4?token=tqqt4t.ejoK6warLjlKec1rNAzq2o&dl=1&d=-2A0nw9U4gTP" },
+                            { epNumber: 6, title: "The Climb", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E06.mp4?token=tqqt6n.zUrOfhrmvw6ybclou0j9rd&dl=1&d=L8pzKk5X2OrM" },
+                            { epNumber: 7, title: "The Bear And The Maiden Fair", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E07.mp4?token=tqqt96.HOzFVswDxJXnEpSALOCxqJ&dl=1&d=esGuC5SWS9Ti" },
+                            { epNumber: 8, title: "Second Sons", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E08.mp4?token=tqqtan.fkgH7gOY0yhy5aMWxovwtR&dl=1&d=qaeTPrIAl5VV" },
+                            { epNumber: 9, title: "The Rains Of Castamere", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E09.mp4?token=tqqtcm.JoNMxbyIIXGuoc4bkDWeEX&dl=1&d=PM3v9lWtbLat" },
+                            { epNumber: 10, title: "Mhysa", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S03E10.mp4?token=tqqtgk.FZZUj-gmYOTthCG63amIoU&dl=1&d=entXc6RoqHIO" }
+                        ]
+                    },
+                    {
+                        seasonNumber: 4,
+                        label: "Season 04",
+                        episodes: [
+                            { epNumber: 1, title: "Two Swords", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E01.mp4?token=tqqtk3.eN-LQumU5GH-SoSax3m6EX&dl=1&d=JMJEhnDCIQO-" },
+                            { epNumber: 2, title: "The Lion And The Rose", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E02.mp4?token=tqqtlw.N2YC6HZJAyJoJa3ZcZqLfI&dl=1&d=thgyyXPYsy1G" },
+                            { epNumber: 3, title: "Breaker Of Chains", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E03.mp4?token=tqqtnu.qJxLs3nTBkShtRJyaq7Ths&dl=1&d=f3O-_BqW352c" },
+                            { epNumber: 4, title: "Oathkeeper", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E04.mp4?token=tqqtpk.8vGcc2b1MAFRttjtB4FOaM&dl=1&d=rfEIuXt6nBFP" },
+                            { epNumber: 5, title: "First Of His Name", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E05.mp4?token=tqqtr9.jd6-lbrG2F8luoUR3-CIA0&dl=1&d=pDTFRRdH12OQ" },
+                            { epNumber: 6, title: "The Laws Of Gods And Men", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E06.mp4?token=tqqtt1.Kb87xAtZ-r3gJOcYBfqHcL&dl=1&d=CatwOGHglGaZ" },
+                            { epNumber: 7, title: "Mockingbird", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E07.mp4?token=tqqtuc.rlb_JNG9tk7iRFUm2s6u5V&dl=1&d=c28EMMZjTX-w" },
+                            { epNumber: 8, title: "The Mountain And The Viper", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E08.mp4?token=tqqtw1.hOhOwajsNmEdyefXFa1gzV&dl=1&d=d2JI0lpBhCNI" },
+                            { epNumber: 9, title: "The Watchers On The Wall", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E09.mp4?token=tqqtxo.ZKK61HrokGHS9HjYF0cCXB&dl=1&d=7fqmvYlVU0ZP" },
+                            { epNumber: 10, title: "The Children", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game%20Of%20Thrones%20S04E10.mp4?token=tqqtz6.XZfnfpTW9_a1hX38aprj8z&dl=1&d=oO05Ekgoms29" }
+                        ]
+                    },
+                    {
+                        seasonNumber: 5,
+                        label: "Season 05",
+                        episodes: [
+                            { epNumber: 1, title: "The Wars To Come", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E01.mp4?token=tqqu1z.sPTeHeKAdN-ndSjjrLPbOk&dl=1&d=f2EqtCNrxW3o" },
+                            { epNumber: 2, title: "The House Of Black And White", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E02.mp4?token=tqqu3i.vmFUGx4aGDu_m6--jYZHTN&dl=1&d=Jmjjpp1sMZxD" },
+                            { epNumber: 3, title: "High Sparrow", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E03.mp4?token=tqqu53.6QAhQ-7TG_Mx90dXUyejSE&dl=1&d=phuYm-_IY1ne" },
+                            { epNumber: 4, title: "Sons of the Harpy", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E04.mp4?token=tqqu6h.VV51MiAdTVmqcCN0bjE5oC&dl=1&d=C1AD1W3RxIlI" },
+                            { epNumber: 5, title: "Kill The Boy", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E05.mp4?token=tqqu81.Qvou9d6CigmGwxI5dHrsC1&dl=1&d=r7ZI1M13S4eT" },
+                            { epNumber: 6, title: "Unbowed, Unbent, Unbroken", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E06.mp4?token=tqqu9m.8thg62UptaXuszbXGoTeBm&dl=1&d=w5suBaAipANS" },
+                            { epNumber: 7, title: "The Gift", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E07.mp4?token=tqquau.xFAxZsiRlyTJB4FbEDj0Xc&dl=1&d=0wf1WF4-j3j_" },
+                            { epNumber: 8, title: "Hardhome", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E08.mp4?token=tqqucc.U6NP1m3A_UMeJ2NwEpnMrl&dl=1&d=EU5Hz1Au3CRj" },
+                            { epNumber: 9, title: "The Dance Of Dragons", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E09.mp4?token=tqquef.APq3gWI_1aogio4UYvP7y3&dl=1&d=6evjs5I_bLzq" },
+                            { epNumber: 10, title: "Mother's Mercy", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S05E10.mp4?token=tqqugk.cN8iWQME8l0skSsVTJy_M2&dl=1&d=1XvjOFa6zEzi" }
+                        ]
+                    },
+                    {
+                        seasonNumber: 6,
+                        label: "Season 06",
+                        episodes: [
+                            { epNumber: 1, title: "The Red Woman", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E01.mp4?token=tqqukh.Y71ZdEB48rwpyq1cESE7Y3&dl=1&d=MeDyjSZCSMz9" },
+                            { epNumber: 2, title: "Home", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E02.mp4?token=tqqumh.SmUZ-kG8MmXW2KQCNoWz0C&dl=1&d=lvlR5fZ91ysz" },
+                            { epNumber: 3, title: "Oathbreaker", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E03.mp4?token=tqquob.OGdeOwK4YOhTxl61kQ-2pm&dl=1&d=p8P7KDLKRIsQ" },
+                            { epNumber: 4, title: "Book Of The Stranger", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E04.mp4?token=tqqur2.j_iOHKSGCOKJiNoug5ILnb&dl=1&d=nxbijMN2aFAq" },
+                            { epNumber: 5, title: "The Door", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E05.mp4?token=tqqusx.0j0pSrdhEeNNkpH8xTt7Nm&dl=1&d=A9Wxls5nC6GJ" },
+                            { epNumber: 6, title: "Blood Of My Blood", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E06.mp4?token=tqqvf8.ErDop4CemM8UUt9aAkTLfc&dl=1&d=3CGw9SCe26Pt" },
+                            { epNumber: 7, title: "The Broken Man", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E07.mp4?token=tqqvgv.AYJvBAfzPbIRcdWSPlIQWn&dl=1&d=45v3T3Q7T8tt" },
+                            { epNumber: 8, title: "No One", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E08.mp4?token=tqqvi7.L9kEHZT_Ccf0n1lCDVF2Lf&dl=1&d=Xt_-dEBNdGce" },
+                            { epNumber: 9, title: "Battle Of The Bastards", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E09.mp4?token=tqqvkh.Qx3SoRvqpn3yY82e4iiNpb&dl=1&d=r1e8p8GITSS8" },
+                            { epNumber: 10, title: "The Winds Of Winter", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S06E10.mp4?token=tqqvm3.TbSQztGmo0v4-APuQDDg6f&dl=1&d=GGq8wIhQvXTk" }
+                        ]
+                    },
+                    {
+                        seasonNumber: 7,
+                        label: "Season 07",
+                        episodes: [
+                            { epNumber: 1, title: "Dragonstone", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S07E01.mp4?token=tqqvq6.pzMxDn6immhqvWM_E8SS7r&dl=1&d=lwstlhO3UYbf" },
+                            { epNumber: 2, title: "Stormborn", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S07E02.mp4?token=tqqvs8.lN6OO6SdfMhK_aHabzSiaC&dl=1&d=Kozxx0lAvH6o" },
+                            { epNumber: 3, title: "The Queen's Justice", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S07E03.mp4?token=tqqvv8.fCaCNoW_aNmrgE6ejvwyiS&dl=1&d=w_EbQfs42Pp-" },
+                            { epNumber: 4, title: "The Spoils Of War", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S07E04.mp4?token=tqqvxx.WDFdS0YEp_cvoMipnagDjb&dl=1&d=cDeP7x4BF0QY" },
+                            { epNumber: 5, title: "Eastwatch", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S07E05.mp4?token=tqqw05.pZ5djKIe4ACpdAUKkNXe62&dl=1&d=RfFGnwZzTaLp" },
+                            { epNumber: 6, title: "Beyond The Wall", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S07E06.mp4?token=tqqw1z.5Gi6zHwz6H38nfNgcmL4dm&dl=1&d=msKErCdPS_FA" },
+                            { epNumber: 7, title: "The Dragon And The Wolf", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S07E07.mp4?token=tqqw67.vxZ9vx7X_wV5usClw8vcqu&dl=1&d=6Wgxf3f28pE3" }
+                        ]
+                    },
+                    {
+                        seasonNumber: 8,
+                        label: "Season 08",
+                        episodes: [
+                            { epNumber: 1, title: "Winterfell", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S08E01.mp4?token=tqqw94.h63u6rLrwWDrT2ExFMwHY_&dl=1&d=L1zhCc5bRQbG" },
+                            { epNumber: 2, title: "A Knight Of The Seven Kingdoms", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S08E02new.mp4?token=tqqwat.bURqnaa2hNJKlqw3RrNVIt&dl=1&d=w9bKK-nIvD52" },
+                            { epNumber: 3, title: "The Long Night", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S08E03.mp4?token=tqqwci.UJenKIBSOX1kbCo8GafKLk&dl=1&d=HnNKiZM1Axqg" },
+                            { epNumber: 4, title: "The Last Of The Starks", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S08E04.mp4?token=tqqwe7.Zpq2ybJZyut6I5wGeccJXe&dl=1&d=qDjpxsTE1jUk" },
+                            { epNumber: 5, title: "The Bells", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S08E05.mp4?token=tqqwfs.m_h5e5aV9t0t5hgxTQGqTb&dl=1&d=nAenj1D1ScxS" },
+                            { epNumber: 6, title: "The Iron Throne", quality: "Complete ✅", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Game.of.Thrones.S08E06.mp4?token=tqqwhe.GJMg9Zvdm2RC53FX9HIiu5&dl=1&d=q4kqr3i0Ttxq" }
                         ]
                     }
                 ]
@@ -1934,7 +2038,7 @@
             { title: "Moana 2 (Sinhala Dubbed)", tag: "Cartoon • Coming Soon" },
             { title: "Mufasa: The Lion King (Sinhala Dubbed)", tag: "Movie • Coming Soon" },
             { title: "Sonic The Hedgehog 3 (Sinhala Sub)", tag: "Movie • Coming Soon" },
-            { title: "New TV Series Season (Sinhala Sub)", tag: "TV Series • Coming Soon" }
+            { title: "House of the Dragon (Sinhala Sub)", tag: "TV Series • Coming Soon" }
         ];
 
         // ================= STATE =================
@@ -2047,7 +2151,7 @@
             previewItems.forEach(item => {
                 const idx = getItemIndexById(item.id);
                 const cleanTitle = sanitizeBrandText(item.title);
-                const modeLabel = item.category === 'series' ? 'TV Series' : (item.mode === 'sub' ? 'Sinhala Sub' : 'Sinhala Dubbed');
+                const modeLabel = item.category === 'series' ? 'TV Series (S01–S08)' : (item.mode === 'sub' ? 'Sinhala Sub' : 'Sinhala Dubbed');
                 const row = document.createElement('div');
                 row.className = 'search-result-item';
                 row.onclick = () => {
@@ -2199,7 +2303,7 @@
                         <div class="movie-title" title="${cleanTitle}">${cleanTitle}</div>
                         <div class="movie-meta">
                             <span>${typeLabel} • ${item.year}</span>
-                            <span>${item.category === 'series' ? 'Episodes' : 'Watch'}</span>
+                            <span>${item.category === 'series' ? 'S01–S08' : 'Watch'}</span>
                         </div>
                     </div>
                 `;
@@ -2498,7 +2602,9 @@
             episodeListContainer.innerHTML = '';
             if (!season || !Array.isArray(season.episodes)) return;
 
+            const sNum = String(season.seasonNumber || (activeSeasonIdx + 1)).padStart(2, '0');
             season.episodes.forEach((ep, epIdx) => {
+                const eNum = String(ep.epNumber || (epIdx + 1)).padStart(2, '0');
                 const row = document.createElement('div');
                 row.className = `episode-row ${epIdx === activeEpisodeIdx ? 'active-ep' : ''}`;
                 row.onclick = () => {
@@ -2509,11 +2615,11 @@
 
                 row.innerHTML = `
                     <div class="ep-left">
-                        <span class="ep-badge">S${season.seasonNumber || activeSeasonIdx + 1} • E${ep.epNumber || epIdx + 1}</span>
+                        <span class="ep-badge">S${sNum}E${eNum}</span>
                         <span class="ep-title-text">${escapeHtml(ep.title)}</span>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-                        <span class="ep-sub-meta">${escapeHtml(ep.quality || 'HD')}</span>
+                        <span class="ep-sub-meta">${escapeHtml(ep.quality || 'Complete ✅')}</span>
                         <span class="ice-btn mini-pill-btn">▶ Play</span>
                     </div>
                 `;
@@ -2523,8 +2629,10 @@
 
         function playEpisodeSource(ep) {
             if (!ep || !ep.link) return;
-            const seasonNum = currentItem?.seasons?.[activeSeasonIdx]?.seasonNumber || (activeSeasonIdx + 1);
-            activeEpisodeLabel.innerText = `Playing: Season ${seasonNum} — ${ep.title}`;
+            const season = currentItem?.seasons?.[activeSeasonIdx];
+            const sNum = String(season?.seasonNumber || (activeSeasonIdx + 1)).padStart(2, '0');
+            const eNum = String(ep.epNumber || (activeEpisodeIdx + 1)).padStart(2, '0');
+            activeEpisodeLabel.innerText = `Playing: S${sNum}E${eNum} — ${ep.title}`;
             directStreamTabBtn.href = ep.link;
             barVlcBtn.href = buildAndroidIntentUrl(ep.link, 'org.videolan.vlc');
             barMxBtn.href = buildAndroidIntentUrl(ep.link, 'com.mxtech.videoplayer.ad');
@@ -2698,6 +2806,11 @@
             renderSeriesBrowser(currentItem);
 
             const initialUrl = getActiveStreamUrl();
+            if (currentItem.category === 'series' && currentItem.seasons?.[0]?.episodes?.[0]) {
+                const ep0 = currentItem.seasons[0].episodes[0];
+                activeEpisodeLabel.innerText = `Playing: S01E${String(ep0.epNumber || 1).padStart(2, '0')} — ${ep0.title}`;
+            }
+
             directStreamTabBtn.href = initialUrl;
             barVlcBtn.href = buildAndroidIntentUrl(initialUrl, 'org.videolan.vlc');
             barMxBtn.href = buildAndroidIntentUrl(initialUrl, 'com.mxtech.videoplayer.ad');
@@ -2736,10 +2849,17 @@
             if (!currentItem) return;
             const url = getActiveStreamUrl();
             const cleanTitle = sanitizeBrandText(currentItem.title);
-            showToast(`${cleanTitle} (${res}) Download ආරම්භ වෙමින් පවතී...`);
+            let fileLabel = cleanTitle;
+            if (currentItem.category === 'series' && Array.isArray(currentItem.seasons)) {
+                const ep = currentItem.seasons[activeSeasonIdx]?.episodes?.[activeEpisodeIdx];
+                const sNum = String(currentItem.seasons[activeSeasonIdx]?.seasonNumber || (activeSeasonIdx + 1)).padStart(2, '0');
+                const eNum = String(ep?.epNumber || (activeEpisodeIdx + 1)).padStart(2, '0');
+                if (ep) fileLabel = `Game Of Thrones S${sNum}E${eNum} - ${ep.title}`;
+            }
+            showToast(`${fileLabel} (${res}) Download ආරම්භ වෙමින් පවතී...`);
             const a = document.createElement('a');
             a.href = url;
-            a.setAttribute('download', `${cleanTitle} - CineOraLK.com [${res}].mp4`);
+            a.setAttribute('download', `${fileLabel} - CineOraLK.com [${res}].mp4`);
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
             a.style.display = 'none';
@@ -2979,8 +3099,8 @@
             if (cat === 'series') {
                 newItem.seasons = [{
                     seasonNumber: 1,
-                    label: "Season 1",
-                    episodes: [{ epNumber: 1, title: "Episode 01", quality: "HD", link: linkVal }]
+                    label: "Season 01",
+                    episodes: [{ epNumber: 1, title: "Episode 01", quality: "Complete ✅", link: linkVal }]
                 }];
             }
             customStudioItems.push(newItem);
@@ -3028,161 +3148,171 @@
             document.getElementById('themeToggleBtn').innerText = '☀️';
         }
 
+        const i18nMap = {
+            si: {
+                navHome: "මුල් පිටුව",
+                navMovies: "චිත්‍රපට",
+                navCartoons: "කාටූන්",
+                navSeries: "TV Series",
+                navFavs: "ප්‍රියතම",
+                navWatchlist: "Watchlist",
+                navHistory: "ඉතිහාසය",
+                heroTitle: "සිංහල හඬකැවූ & උපසිරැසි සිනමාව",
+                heroExploreBtn: "සියල්ල බලන්න"
+            },
+            en: {
+                navHome: "Home",
+                navMovies: "Movies",
+                navCartoons: "Cartoons",
+                navSeries: "TV Series",
+                navFavs: "Favorites",
+                navWatchlist: "Watchlist",
+                navHistory: "History",
+                heroTitle: "Sinhala Dubbed & Subbed Cinema",
+                heroExploreBtn: "Explore Catalog"
+            }
+        };
+
+        function applyLanguageUI() {
+            const dict = i18nMap[uiLang] || i18nMap.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (dict[key]) el.innerText = dict[key];
+            });
+            document.getElementById('heroTitle').innerText = dict.heroTitle;
+            document.getElementById('heroExploreBtn').innerText = dict.heroExploreBtn;
+            document.getElementById('langToggleBtn').innerText = uiLang === 'si' ? 'EN / SI' : 'SI / EN';
+        }
+
         function toggleLanguage() {
             uiLang = uiLang === 'si' ? 'en' : 'si';
             localStorage.setItem('cineora_lang', uiLang);
-            applyLanguage();
-            showToast(uiLang === 'si' ? "සිංහල interface" : "English interface");
+            applyLanguageUI();
+            showToast(uiLang === 'si' ? "සිංහල UI සක්‍රියයි" : "English UI active");
         }
+        applyLanguageUI();
 
-        function applyLanguage() {
-            const isEn = uiLang === 'en';
-            document.getElementById('heroTitle').innerText = isEn ? "Sinhala Dubbed & Subbed Cinema" : "Sinhala Dubbed & Subbed Cinema";
-            document.getElementById('heroDesc').innerText = isEn
-                ? "Watch and download Sinhala dubbed & subtitled movies, cartoons and TV series with Trending, Top Rated, Watchlist, Favorites, History & Global Comments."
-                : "Movies, Cartoons, සහ Cinesubz style Season/Episode TV Series — Trending, Top Rated, Watchlist, Favorites, History, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.";
-            document.getElementById('heroExploreBtn').innerText = isEn ? "Explore Catalog" : "Explore Catalog";
-        }
+        // ================= AUTH MODAL =================
+        const signInModal = document.getElementById('signInModal');
+        const loggedInView = document.getElementById('loggedInView');
+        const authFormView = document.getElementById('authFormView');
+        const signUpNameGroup = document.getElementById('signUpNameGroup');
+        const openSignInBtn = document.getElementById('openSignInBtn');
 
-        // ================= SIGN IN =================
-        function openSignIn() {
-            syncAuthModalView();
-            document.getElementById('signInModal').style.display = 'flex';
-        }
-        function closeSignIn() { document.getElementById('signInModal').style.display = 'none'; }
-
-        function syncAuthModalView() {
-            const loggedInView = document.getElementById('loggedInView');
-            const authFormView = document.getElementById('authFormView');
+        function syncAuthButtonUI() {
             if (currentUser) {
+                openSignInBtn.innerText = currentUser.name.split(' ')[0];
                 loggedInView.style.display = 'block';
                 authFormView.style.display = 'none';
                 document.getElementById('activeUserName').innerText = currentUser.name;
                 document.getElementById('activeUserEmail').innerText = currentUser.email;
-                document.getElementById('userStatsSummary').innerText =
-                    `Favorites: ${favorites.length} • Watchlist: ${watchlist.length} • History: ${watchHistory.length}`;
+                document.getElementById('userStatsSummary').innerText = `Favorites: ${favorites.length} • Watchlist: ${watchlist.length} • Watched: ${watchHistory.length}`;
             } else {
+                openSignInBtn.innerText = 'Sign In';
                 loggedInView.style.display = 'none';
                 authFormView.style.display = 'block';
-                setAuthMode(false);
             }
         }
+        syncAuthButtonUI();
 
-        function setAuthMode(signUp) {
-            isSignUpMode = signUp;
-            document.getElementById('signUpNameGroup').style.display = signUp ? 'block' : 'none';
-            document.getElementById('authHeading').innerText = signUp ? 'Create Account' : 'Welcome Back';
-            document.getElementById('authSubmitBtn').innerText = signUp ? 'Sign Up' : 'Sign In';
-            document.getElementById('authSwitchText').innerHTML = signUp
+        function openSignIn() { isSignUpMode = false; updateAuthModeUI(); syncAuthButtonUI(); signInModal.style.display = 'flex'; }
+        function closeSignIn() { signInModal.style.display = 'none'; }
+
+        function toggleAuthMode() { isSignUpMode = !isSignUpMode; updateAuthModeUI(); }
+        function updateAuthModeUI() {
+            signUpNameGroup.style.display = isSignUpMode ? 'block' : 'none';
+            document.getElementById('authHeading').innerText = isSignUpMode ? 'Create Account' : 'Welcome Back';
+            document.getElementById('authSubheading').innerText = isSignUpMode ? 'Join CINEORA LK to save your list' : 'Sign in to save Favorites, Watchlist & History';
+            document.getElementById('authSubmitBtn').innerText = isSignUpMode ? 'Create Account' : 'Sign In';
+            document.getElementById('authSwitchText').innerHTML = isSignUpMode
                 ? `Already have an account? <a onclick="toggleAuthMode()">Sign In</a>`
                 : `Don't have an account? <a onclick="toggleAuthMode()">Sign Up</a>`;
-        }
-
-        function toggleAuthMode() { setAuthMode(!isSignUpMode); }
-
-        function socialSignIn(provider) {
-            saveUserSession({ name: `${provider} Member`, email: `member.${provider.toLowerCase()}@cineora.lk`, provider });
-            closeSignIn();
-            showToast(`Signed in with ${provider}!`);
         }
 
         function handleAuthSubmit(e) {
             e.preventDefault();
             const email = document.getElementById('authEmailInput').value.trim();
-            const password = document.getElementById('authPasswordInput').value;
-            const customName = document.getElementById('authNameInput').value.trim();
-            if (!email || !password) return;
-            const derivedName = customName || email.split('@')[0];
-            saveUserSession({ name: derivedName, email, provider: isSignUpMode ? 'Sign Up' : 'Email' });
-            e.target.reset();
+            const nameInput = document.getElementById('authNameInput').value.trim();
+            const name = isSignUpMode && nameInput ? nameInput : email.split('@')[0];
+            currentUser = { name, email, provider: 'Email' };
+            localStorage.setItem('cineora_user', JSON.stringify(currentUser));
+            syncAuthButtonUI();
             closeSignIn();
-            showToast(`Welcome, ${derivedName}!`);
+            showToast(`Welcome, ${name}!`);
         }
 
-        function saveUserSession(userObj) {
-            currentUser = userObj;
+        function socialSignIn(provider) {
+            currentUser = { name: `${provider} User`, email: `member@${provider.toLowerCase()}.cineora.lk`, provider };
             localStorage.setItem('cineora_user', JSON.stringify(currentUser));
-            applyUserToUI();
+            syncAuthButtonUI();
+            closeSignIn();
+            showToast(`Signed in with ${provider}!`);
         }
 
         function handleSignOut() {
             currentUser = null;
             localStorage.removeItem('cineora_user');
-            applyUserToUI();
-            syncAuthModalView();
+            syncAuthButtonUI();
+            closeSignIn();
             showToast("Signed out.");
         }
 
-        function applyUserToUI() {
-            const btn = document.getElementById('openSignInBtn');
-            const cName = document.getElementById('commentName');
-            if (currentUser) {
-                btn.innerText = currentUser.name;
-                if (cName) cName.value = currentUser.name;
-            } else {
-                btn.innerText = "Sign In";
-            }
-        }
-
-        applyUserToUI();
-
+        // ================= UTILS, SNOW & INTRO =================
         function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
         function showToast(msg) {
             const t = document.getElementById('toast');
             t.innerText = msg;
             t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 3000);
+            clearTimeout(t._timer);
+            t._timer = setTimeout(() => t.classList.remove('show'), 2800);
         }
 
-        // ================= INTRO & SNOWFALL =================
-        function hideIntroScreen() {
-            const intro = document.getElementById('intro-screen');
-            if (intro && !intro.classList.contains('hidden')) intro.classList.add('hidden');
-        }
-        document.addEventListener('DOMContentLoaded', () => setTimeout(hideIntroScreen, 1500));
-        window.addEventListener('load', () => setTimeout(hideIntroScreen, 2100));
-        setTimeout(hideIntroScreen, 3400);
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const intro = document.getElementById('intro-screen');
+                if (intro) {
+                    intro.classList.add('hidden');
+                    setTimeout(() => { intro.style.display = 'none'; }, 750);
+                }
+            }, 2200);
+        });
 
         const canvas = document.getElementById('snow-canvas');
         const ctx = canvas.getContext('2d');
-        let w = canvas.width = window.innerWidth;
-        let h = canvas.height = window.innerHeight;
-        window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
-
-        const flakes = Array.from({ length: 90 }, () => ({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: Math.random() * 3.2 + 1,
-            sy: Math.random() * 1.3 + 0.5,
-            sx: Math.random() * 0.6 - 0.3
-        }));
-
-        setInterval(() => {
-            ctx.clearRect(0, 0, w, h);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+        let flakes = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        for (let i = 0; i < 65; i++) {
+            flakes.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.5 + 1, d: Math.random() * 0.8 + 0.35 });
+        }
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(224, 247, 255, 0.72)";
             ctx.beginPath();
-            flakes.forEach(f => {
-                ctx.moveTo(f.x, f.y);
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                f.y += f.sy; f.x += f.sx;
-                if (f.y > h) { f.y = 0; f.x = Math.random() * w; }
-            });
+            for (const f of flakes) { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); }
             ctx.fill();
-        }, 28);
+            for (const f of flakes) {
+                f.y += f.d;
+                if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
 
-        window.onclick = function(e) {
-            if (e.target === document.getElementById('camCopyAlertModal')) cancelCamCopyAlert();
-            if (e.target === document.getElementById('adultWarningModal')) cancelAdultWarning();
-            if (e.target === document.getElementById('videoModal')) closePlayer();
-            if (e.target === document.getElementById('requestModal')) closeRequestModal();
-            if (e.target === document.getElementById('adminInboxModal')) closeAdminInbox();
-            if (e.target === document.getElementById('signInModal')) closeSignIn();
-            if (e.target === document.getElementById('notificationsModal')) closeNotificationsModal();
-            if (e.target === document.getElementById('studioModal')) closeAdminStudio();
-        };
+        window.addEventListener('click', e => {
+            if (e.target === videoModal) closePlayer();
+            if (e.target === requestModal) closeRequestModal();
+            if (e.target === signInModal) closeSignIn();
+            if (e.target === adminInboxModal) closeAdminInbox();
+            if (e.target === notificationsModal) closeNotificationsModal();
+            if (e.target === studioModal) closeAdminStudio();
+            if (e.target === camCopyAlertModal) cancelCamCopyAlert();
+            if (e.target === adultWarningModal) cancelAdultWarning();
+        });
     </script>
 </body>
 </html>
