@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CINEORA LK - Sinhala Dubbed & Subbed Movies & Cartoons</title>
-    <meta name="description" content="CINEORA LK - Watch and download Sinhala dubbed and Sinhala subtitled movies and cartoons online.">
+    <title>CINEORA LK - Sinhala Dubbed & Subbed Movies, Cartoons & TV Series</title>
+    <meta name="description" content="CINEORA LK - Watch and download Sinhala dubbed and Sinhala subtitled movies, cartoons and TV series online.">
     <link rel="icon" type="image/jpeg" sizes="192x192" href="logo.jpeg">
     <link rel="apple-touch-icon" href="logo.jpeg">
     <!-- Plyr Cinema Video Player CSS -->
@@ -676,6 +676,7 @@
 
         .lang-tag.dub { background: rgba(229, 9, 20, 0.92); }
         .lang-tag.sub { background: rgba(217, 119, 6, 0.95); color: #fff; }
+        .lang-tag.series { background: rgba(2, 132, 199, 0.95); color: #fff; }
 
         .imdb-tag {
             position: absolute;
@@ -750,6 +751,112 @@
             color: var(--text-muted);
             display: flex;
             justify-content: space-between;
+        }
+
+        /* ================= CINESUBZ STYLE TV SERIES EPISODE PANEL (NO EPISODE POSTERS) ================= */
+        .series-browser-box {
+            margin-top: 14px;
+            margin-bottom: 16px;
+            padding: 14px;
+            border-radius: 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
+        }
+
+        .series-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .series-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .season-pill {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--border-soft);
+            background: var(--bg-card);
+            color: var(--text-main);
+            transition: 0.2s;
+        }
+
+        .season-pill.active {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #ffffff;
+            border-color: #bae6fd;
+        }
+
+        .episode-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 290px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .episode-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 13px;
+            border-radius: 9px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s, background 0.2s;
+        }
+
+        .episode-row:hover {
+            border-color: var(--accent);
+            transform: translateX(3px);
+        }
+
+        .episode-row.active-ep {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.16);
+        }
+
+        .ep-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .ep-badge {
+            background: rgba(56, 189, 248, 0.22);
+            color: #7dd3fc;
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .ep-title-text {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ep-sub-meta {
+            font-size: 11px;
+            color: var(--text-muted);
         }
 
         /* ================= CAMERA COPY ALERT MODAL (HD CAM COPIES ONLY) ================= */
@@ -1201,7 +1308,7 @@
     <!-- 1. INTRO -->
     <div id="intro-screen">
         <div class="intro-logo">CINE<span>ORA LK</span></div>
-        <div class="intro-sub">Cinema & Cartoon Hub • Dubbed & Subbed</div>
+        <div class="intro-sub">Cinema, Cartoon & TV Series Hub • Dubbed & Subbed</div>
         <div class="loader-bar"><div class="loader-progress"></div></div>
     </div>
 
@@ -1216,6 +1323,7 @@
                 <li><a href="#catalog" class="active" onclick="setTypeFilter('all', this)" data-i18n="navHome">Home</a></li>
                 <li><a href="#catalog" onclick="setTypeFilter('movies', this)" data-i18n="navMovies">Movies</a></li>
                 <li><a href="#catalog" onclick="setTypeFilter('cartoons', this)" data-i18n="navCartoons">Cartoons</a></li>
+                <li><a href="#catalog" onclick="setTypeFilter('series', this)" data-i18n="navSeries">TV Series</a></li>
                 <li><a href="#catalog" onclick="setTypeFilter('favorites', this)" data-i18n="navFavs">Favorites</a></li>
                 <li><a href="#catalog" onclick="setTypeFilter('watchlist', this)" data-i18n="navWatchlist">Watchlist</a></li>
                 <li><a href="#catalog" onclick="setTypeFilter('history', this)" data-i18n="navHistory">History</a></li>
@@ -1244,9 +1352,9 @@
     <!-- 4. HERO -->
     <section class="hero">
         <div class="hero-content">
-            <span class="badge">CINEORA LK • Sinhala Dubbed & Subbed Hub</span>
+            <span class="badge">CINEORA LK • Sinhala Dubbed, Subbed & TV Series Hub</span>
             <h1 id="heroTitle">Sinhala Dubbed & Subbed Cinema</h1>
-            <p id="heroDesc">Trending, Recently Added, Top Rated, Continue Watching, Watchlist, Favorites, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.</p>
+            <p id="heroDesc">Movies, Cartoons, සහ Cinesubz style Season/Episode TV Series — Trending, Top Rated, Watchlist, Favorites, History, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.</p>
             <div class="hero-actions">
                 <a href="#catalog" class="ice-btn" style="padding:10px 22px;" id="heroExploreBtn">Explore Catalog</a>
                 <button type="button" class="ice-btn" style="padding:10px 18px;" onclick="openTopRatedPick()">★ Top Rated Pick</button>
@@ -1270,7 +1378,7 @@
         <section class="shelf-section">
             <div class="shelf-header">
                 <div class="shelf-title" id="trendingTitle">🔥 Trending Now</div>
-                <span class="shelf-sub">ජනප්‍රිය Movies & Cartoons</span>
+                <span class="shelf-sub">ජනප්‍රිය Movies, Cartoons & TV Series</span>
             </div>
             <div class="shelf-row" id="trendingRow"></div>
         </section>
@@ -1301,6 +1409,7 @@
                     <button type="button" class="ice-btn filter-btn active" id="btn-all" onclick="setTypeFilter('all', this)">All</button>
                     <button type="button" class="ice-btn filter-btn" id="btn-movies" onclick="setTypeFilter('movies', this)">Movies</button>
                     <button type="button" class="ice-btn filter-btn" id="btn-cartoons" onclick="setTypeFilter('cartoons', this)">Cartoons</button>
+                    <button type="button" class="ice-btn filter-btn" id="btn-series" onclick="setTypeFilter('series', this)">TV Series</button>
                     <button type="button" class="ice-btn filter-btn" id="btn-dub" onclick="setTypeFilter('dub', this)">සිංහල හඬකැවූ</button>
                     <button type="button" class="ice-btn filter-btn" id="btn-sub" onclick="setTypeFilter('sub', this)">සිංහල උපසිරැසි</button>
                     <button type="button" class="ice-btn filter-btn" id="btn-favorites" onclick="setTypeFilter('favorites', this)">Favorites</button>
@@ -1336,6 +1445,7 @@
             <div class="collection-bar">
                 <span class="collection-label">Collections:</span>
                 <button type="button" class="col-pill active" onclick="setCollection('all', this)">All Series</button>
+                <button type="button" class="col-pill" onclick="setCollection('TV Series', this)">📺 TV Series</button>
                 <button type="button" class="col-pill" onclick="setCollection('Spider-Man', this)">Spider-Man</button>
                 <button type="button" class="col-pill" onclick="setCollection('Avengers', this)">Avengers</button>
                 <button type="button" class="col-pill" onclick="setCollection('Lord of the Rings', this)">Lord of the Rings</button>
@@ -1364,7 +1474,7 @@
         <!-- Upcoming Movies Shelf -->
         <section class="shelf-section" style="margin-top:34px;">
             <div class="shelf-header">
-                <div class="shelf-title">📅 Upcoming Movies & Cartoons</div>
+                <div class="shelf-title">📅 Upcoming Movies, Cartoons & Series</div>
                 <span class="shelf-sub">ඉදිරියේදී එකතු වන Titles</span>
             </div>
             <div class="upcoming-grid" id="upcomingGrid"></div>
@@ -1412,7 +1522,7 @@
         </div>
     </div>
 
-    <!-- 6. VIDEO PLAYER + FALLBACK + DOWNLOAD + SIMILAR + GLOBAL COMMENTS MODAL -->
+    <!-- 6. VIDEO PLAYER + CINESUBZ SERIES EPISODE SELECTOR + FALLBACK + DOWNLOAD + SIMILAR + GLOBAL COMMENTS MODAL -->
     <div class="modal-backdrop" id="videoModal">
         <div class="modal-card">
             <div class="modal-head">
@@ -1443,6 +1553,18 @@
                     </div>
                 </div>
                 <p class="desc-text" id="modalMovieDesc"></p>
+
+                <!-- Cinesubz-style Season & Poster-less Episode List (Shown for TV Series) -->
+                <div class="series-browser-box" id="seriesBrowserBox" style="display:none;">
+                    <div class="series-header-bar">
+                        <div>
+                            <strong style="font-size:14px; color:var(--accent);">📺 Episodes List</strong>
+                            <div style="font-size:11px; color:var(--text-muted);" id="activeEpisodeLabel">Episode 1 selected</div>
+                        </div>
+                        <div class="series-tabs" id="seasonTabsContainer"></div>
+                    </div>
+                    <div class="episode-list" id="episodeListContainer"></div>
+                </div>
 
                 <div class="ext-player-bar">
                     <span class="ext-player-label">Stream in App (No Download):</span>
@@ -1486,7 +1608,7 @@
                     </h4>
                     <form class="comment-form" onsubmit="addComment(event)">
                         <input type="text" id="commentName" class="field-input" placeholder="ඔයාගේ නම" required>
-                        <textarea id="commentText" rows="2" class="field-textarea" placeholder="මේ Film / Cartoon එක ගැන comment එකක් ලියන්න..." required></textarea>
+                        <textarea id="commentText" rows="2" class="field-textarea" placeholder="මේ Film / Cartoon / Series එක ගැන comment එකක් ලියන්න..." required></textarea>
                         <button type="submit" class="ice-btn small-ice" id="postCommentBtn" style="align-self:flex-start;">Post Comment</button>
                     </form>
                     <div class="comment-list" id="commentList"></div>
@@ -1499,10 +1621,10 @@
     <div class="modal-backdrop" id="requestModal">
         <div class="modal-card narrow">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeRequestModal()">&times;</span>
-            <h3 style="margin-bottom:14px;">Request a Film / Cartoon</h3>
+            <h3 style="margin-bottom:14px;">Request a Film / Cartoon / Series</h3>
             <form onsubmit="submitFilmRequest(event)" style="display:flex; flex-direction:column; gap:11px;">
                 <input type="text" id="reqUserName" class="field-input" placeholder="ඔයාගේ නම (Optional)">
-                <input type="text" id="reqFilmName" class="field-input" placeholder="අවශ්‍ය Movie / Cartoon එකේ නම" required>
+                <input type="text" id="reqFilmName" class="field-input" placeholder="අවශ්‍ය Movie / Cartoon / Series එකේ නම" required>
                 <select id="reqLangType" class="field-input">
                     <option value="සිංහල හඬකැවූ">සිංහල හඬකැවූ</option>
                     <option value="සිංහල උපසිරැසි">සිංහල උපසිරැසි</option>
@@ -1572,7 +1694,7 @@
         <div class="modal-card narrow">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeNotificationsModal()">&times;</span>
             <h3 style="margin-bottom:12px;">🔔 Notifications</h3>
-            <div class="inbox-item"><div><strong>New Franchise Added:</strong> Spider-Man, Avengers, Lord of the Rings, Avatar, Minions & Venom collections live!</div></div>
+            <div class="inbox-item"><div><strong>TV Series Section Live:</strong> Cinesubz style Season & Episode selector (no episode posters, main poster <code>posters/121.jpeg</code>) added!</div></div>
             <div class="inbox-item"><div><strong>Watchlist & History:</strong> Favorite (❤️) සහ Watchlist (🔖) buttons භාවිතා කර ඔබේ list එක හදාගන්න.</div></div>
             <div class="inbox-item"><div><strong>Studio Preview:</strong> Header එකේ <em>Studio</em> ඔබා local browser catalog එකට අලුත් item එකක් add කරලා test කරන්න පුළුවන්.</div></div>
         </div>
@@ -1583,13 +1705,14 @@
         <div class="modal-card medium">
             <span class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeAdminStudio()">&times;</span>
             <h3 style="margin-bottom:6px;">🛠️ CINEORA Studio (Local Browser Preview)</h3>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">මෙතනින් add කරන item එක ඔබේ browser එකේ localStorage වල save වෙයි. හැම visitor කෙනෙකුටම permanent වෙන්න `moviesData` array එකට දාන්න.</p>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">මෙතනින් add කරන item එක ඔබේ browser එකේ localStorage වල save වෙයි. හැම visitor කෙනෙකුටම permanent වෙන්න `baseMoviesData` array එකට දාන්න.</p>
             <form onsubmit="addLocalStudioItem(event)" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:16px;">
                 <input type="text" id="stTitle" class="field-input" placeholder="Title (e.g. Avatar 2 Sinhala Dubbed)" required>
                 <input type="text" id="stYear" class="field-input" placeholder="Year (e.g. 2024)" value="2025">
                 <select id="stCategory" class="field-input">
                     <option value="movies">Movies</option>
                     <option value="cartoons">Cartoons</option>
+                    <option value="series">TV Series</option>
                 </select>
                 <select id="stMode" class="field-input">
                     <option value="dub">සිංහල හඬකැවූ (Dub)</option>
@@ -1607,7 +1730,7 @@
     <div id="toast">CINEORA LK</div>
 
     <footer>
-        <p>&copy; 2026 <strong style="color:var(--text-main);">CINEORA LK</strong> (<strong style="color:var(--accent);">CineOraLK.com</strong>) — Sinhala Dubbed & Subbed Movies & Cartoons.</p>
+        <p>&copy; 2026 <strong style="color:var(--text-main);">CINEORA LK</strong> (<strong style="color:var(--accent);">CineOraLK.com</strong>) — Sinhala Dubbed & Subbed Movies, Cartoons & TV Series.</p>
     </footer>
 
     <!-- Plyr JS -->
@@ -1649,7 +1772,7 @@
             });
         }
 
-        // ================= 120 BASE ITEMS DATA =================
+        // ================= CATALOG DATA (120 ITEMS + TV SERIES ON posters/121.jpeg) =================
         const baseMoviesData = [
             { id: 1, title: "Home Alone (1990) Sinhala Dubbed", query: "Home Alone 1990", category: "movies", mode: "dub", collection: "", year: "1990", imdb: "7.8/10", poster: "posters/1.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone/Home%20Alone%20(1990)%201080p.mp4.mp4", desc: "නත්තල් නිවාඩුවට පවුලේ අය යද්දී ගෙදර තනිවෙන කෙවින්ගේ සිංහල හඬකැවූ චිත්‍රපටය." },
             { id: 2, title: "Home Alone 2 Sinhala Dubbed", query: "Home Alone 2 Lost in New York", category: "movies", mode: "dub", collection: "", year: "1992", imdb: "6.9/10", poster: "posters/2.jpeg", link: "https://dl.sinhalacartoons.com/Home-Alone-2/Home_Alone_2_Lost_in_New_York_1992_1080p.mp4.mp4", desc: "නිව්යෝර්ක් නගරයේ තනිවෙන කෙවින්ගේ අලුත් නත්තල් වික්‍රමය - සිංහල හඬකැවූ." },
@@ -1737,8 +1860,6 @@
             { id: 84, title: "Annabelle (2014) Sinhala Subtitles - CineOraLK.com", query: "Annabelle 2014", category: "movies", mode: "sub", collection: "The Conjuring", year: "2014", imdb: "5.4/10", poster: "posters/84.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Annabelle.2014.720P.mp4?token=tqozxy.o5UmPtVGH6qHNWUfq53ejG&dl=1&d=hBRMdYrP8SKn", desc: "Annabelle (2014) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 85, title: "Annabelle: Creation (2017) Sinhala Subtitles - CineOraLK.com", query: "Annabelle Creation 2017", category: "movies", mode: "sub", collection: "The Conjuring", year: "2017", imdb: "6.5/10", poster: "posters/85.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-Annabelle.Creation.2017.720p.mp4?token=tqp01s.3MqQg_JAcW8ic0qj22bNO4&dl=1&d=gW3SJiG_i4GD", desc: "Annabelle: Creation (2017) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 86, title: "Annabelle Comes Home (2019) Sinhala Subtitles - CineOraLK.com", query: "Annabelle Comes Home 2019", category: "movies", mode: "sub", collection: "The Conjuring", year: "2019", imdb: "5.9/10", poster: "posters/86.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Annabelle.Comes.Home.2019.720P.mp4?token=tqp04c.dSi4Z29HDx2FvRwXN9lSF6&dl=1&d=J2vDar-EhHOQ", desc: "Annabelle Comes Home (2019) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-
-            // ================= NEWLY ADDED ITEMS (87 - 120) =================
             { id: 87, title: "Spider-Man (2002) Sinhala Subtitles - CineOraLK.com", query: "Spider-Man 2002", category: "movies", mode: "sub", collection: "Spider-Man", year: "2002", imdb: "7.4/10", poster: "posters/87.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-Spider.Man.2002.720p.mp4?token=tqpgra.B-P28P_2TbFeCUeW_jxeGl&dl=1&d=iMxZRaqZXacQ", desc: "Spider-Man (2002) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 88, title: "Spider-Man 2 (2004) Sinhala Subtitles - CineOraLK.com", query: "Spider-Man 2 2004", category: "movies", mode: "sub", collection: "Spider-Man", year: "2004", imdb: "7.5/10", poster: "posters/88.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-Spider.Man.2.2004.720p.mp4?token=tqpgto.x2AomW3ZhKq4BXAr5aL43M&dl=1&d=mRnxB9cmgz-4", desc: "Spider-Man 2 (2004) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 89, title: "Spider-Man 3 (2007) Sinhala Subtitles - CineOraLK.com", query: "Spider-Man 3 2007", category: "movies", mode: "sub", collection: "Spider-Man", year: "2007", imdb: "6.3/10", poster: "posters/89.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-SpiderMan.3.2007.720p.BrRip.mp4?token=tqpgw2.7ZSnKHAs1xGq6fFIX89M-X&dl=1&d=3ax7FXFX9uJy", desc: "Spider-Man 3 (2007) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
@@ -1772,14 +1893,48 @@
             { id: 117, title: "Venom (2018) Sinhala Dubbed", query: "Venom 2018", category: "movies", mode: "dub", collection: "Venom", year: "2018", imdb: "6.6/10", poster: "posters/117.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=z1BSUBe4qbtOGC9f", desc: "Venom (2018) සිංහල හඬකැවූ චිත්‍රපටය.", customFallback: true },
             { id: 118, title: "Venom 2 (2022) Sinhala Dubbed", query: "Venom Let There Be Carnage 2021", category: "movies", mode: "dub", collection: "Venom", year: "2022", imdb: "5.9/10", poster: "posters/118.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=I8Qx3FDAz8VgXFZf", desc: "Venom: Let There Be Carnage සිංහල හඬකැවූ චිත්‍රපටය.", customFallback: true },
             { id: 119, title: "Spider-Man: Into The Spider-Verse (2018) Sinhala Dubbed", query: "Spider-Man Into the Spider-Verse 2018", category: "cartoons", mode: "dub", collection: "Spider-Man", year: "2018", imdb: "8.4/10", poster: "posters/119.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=pBKJqfO07DjwTNEV", desc: "Spider-Man: Into The Spider-Verse (2018) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය.", customFallback: true },
-            { id: 120, title: "Spider-Man: Across The Spider-Verse (2023) Sinhala Dubbed", query: "Spider-Man Across the Spider-Verse 2023", category: "cartoons", mode: "dub", collection: "Spider-Man", year: "2023", imdb: "8.6/10", poster: "posters/120.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=x6HWqbAgQretCGDv", desc: "Spider-Man: Across The Spider-Verse (2023) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය.", customFallback: true }
+            { id: 120, title: "Spider-Man: Across The Spider-Verse (2023) Sinhala Dubbed", query: "Spider-Man Across the Spider-Verse 2023", category: "cartoons", mode: "dub", collection: "Spider-Man", year: "2023", imdb: "8.6/10", poster: "posters/120.jpeg", link: "https://iws.sinhalachr.workers.dev/?id=x6HWqbAgQretCGDv", desc: "Spider-Man: Across The Spider-Verse (2023) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය.", customFallback: true },
+
+            // ================= TV SERIES (SINGLE SERIES POSTER: posters/121.jpeg, NO EPISODE POSTERS) =================
+            {
+                id: 121,
+                title: "Featured TV Series (Sinhala Subtitles) - CineOraLK.com",
+                query: "TV Series Season Episode",
+                category: "series",
+                mode: "sub",
+                collection: "TV Series",
+                year: "2025",
+                imdb: "8.5/10",
+                poster: "posters/121.jpeg",
+                link: "https://dl.sinhalacartoons.com/How-to-Train-Your-Dragon/How.To.Train.Your.Dragon.2010.mp4",
+                desc: "Cinesubz style Season & Episode selector සහිත TV Series — Episode වලට වෙනම posters නැතිව Season සහ Episode list එකෙන් කෙලින්ම තෝරා නරඹන්න.",
+                seasons: [
+                    {
+                        seasonNumber: 1,
+                        label: "Season 1",
+                        episodes: [
+                            { epNumber: 1, title: "Episode 01 — Pilot", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/How-to-Train-Your-Dragon/How.To.Train.Your.Dragon.2010.mp4" },
+                            { epNumber: 2, title: "Episode 02 — The Awakening", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/How-to-Train-Your-Dragon/How.To.Train.Your.Dragon.2014.mp4" },
+                            { epNumber: 3, title: "Episode 03 — Hidden Threat", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/How-to-Train-Your-Dragon/How.To.Train.Your.Dragon.The.Hidden.World.2019.mp4" }
+                        ]
+                    },
+                    {
+                        seasonNumber: 2,
+                        label: "Season 2",
+                        episodes: [
+                            { epNumber: 1, title: "Episode 01 — New Horizon", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/Kung-Fu-Panda-1/Kung%20Fu%20Panda%202008%20720p.mkv.mp4" },
+                            { epNumber: 2, title: "Episode 02 — Final Stand", quality: "720p WEB-DL", link: "https://dl.sinhalacartoons.com/Kung-Fu-Panda-2/Kung%20Fu%20Panda%202011%20720p.mkv.mp4" }
+                        ]
+                    }
+                ]
+            }
         ];
 
         const upcomingList = [
             { title: "Moana 2 (Sinhala Dubbed)", tag: "Cartoon • Coming Soon" },
             { title: "Mufasa: The Lion King (Sinhala Dubbed)", tag: "Movie • Coming Soon" },
             { title: "Sonic The Hedgehog 3 (Sinhala Sub)", tag: "Movie • Coming Soon" },
-            { title: "How to Train Your Dragon Live Action", tag: "Movie • Coming Soon" }
+            { title: "New TV Series Season (Sinhala Sub)", tag: "TV Series • Coming Soon" }
         ];
 
         // ================= STATE =================
@@ -1788,6 +1943,8 @@
         let activeType = 'all';
         let activeCollection = 'all';
         let currentItem = null;
+        let activeSeasonIdx = 0;
+        let activeEpisodeIdx = 0;
         let forceBrowserAttempt = false;
         let pendingCamItemIdx = null;
         let camTimerInterval = null;
@@ -1811,6 +1968,22 @@
 
         function getItemIndexById(id) {
             return moviesData.findIndex(x => x.id === id);
+        }
+
+        function getCategoryBadgeText(item) {
+            if (item.category === 'series') return 'TV SERIES';
+            return item.mode === 'sub' ? 'සිංහල උපසිරැසි' : 'සිංහල හඬකැවූ';
+        }
+
+        function getCategoryBadgeClass(item) {
+            if (item.category === 'series') return 'series';
+            return item.mode === 'sub' ? 'sub' : 'dub';
+        }
+
+        function getCategoryLabel(item) {
+            if (item.category === 'series') return 'TV Series';
+            if (item.category === 'cartoons') return 'Cartoon';
+            return 'Movie';
         }
 
         // ================= LIVE DROPDOWN SEARCH =================
@@ -1874,7 +2047,7 @@
             previewItems.forEach(item => {
                 const idx = getItemIndexById(item.id);
                 const cleanTitle = sanitizeBrandText(item.title);
-                const modeLabel = item.mode === 'sub' ? 'Sinhala Sub' : 'Sinhala Dubbed';
+                const modeLabel = item.category === 'series' ? 'TV Series' : (item.mode === 'sub' ? 'Sinhala Sub' : 'Sinhala Dubbed');
                 const row = document.createElement('div');
                 row.className = 'search-result-item';
                 row.onclick = () => {
@@ -1956,7 +2129,7 @@
                 histSection.style.display = 'none';
             }
 
-            const trendingIds = [94, 100, 120, 102, 11, 8, 58, 70, 42, 68];
+            const trendingIds = [121, 94, 100, 120, 102, 11, 8, 58, 70, 42];
             const trendingItems = trendingIds.map(id => moviesData.find(m => m.id === id)).filter(Boolean);
             renderMiniShelf('trendingRow', trendingItems, () => '🔥 Hot');
 
@@ -1993,8 +2166,11 @@
             moviesData.forEach((item, idx) => {
                 const isFav = favorites.includes(item.id);
                 const isWatch = watchlist.includes(item.id);
-                const isSub = item.mode === 'sub';
                 const cleanTitle = sanitizeBrandText(item.title);
+                const badgeClass = getCategoryBadgeClass(item);
+                const badgeText = getCategoryBadgeText(item);
+                const typeLabel = getCategoryLabel(item);
+
                 const card = document.createElement('div');
                 card.className = 'movie-card';
                 card.dataset.id = item.id;
@@ -2008,7 +2184,7 @@
 
                 card.innerHTML = `
                     <div class="poster-wrapper">
-                        <span class="lang-tag ${isSub ? 'sub' : 'dub'}">${isSub ? 'සිංහල උපසිරැසි' : 'සිංහල හඬකැවූ'}</span>
+                        <span class="lang-tag ${badgeClass}">${badgeText}</span>
                         <div class="card-actions-top">
                             <button type="button" class="icon-circle-btn ${isFav ? 'active' : ''}" title="Favorite" onclick="toggleFav(event, ${item.id})">${isFav ? '❤️' : '🤍'}</button>
                             <button type="button" class="icon-circle-btn ${isWatch ? 'watchlist-on' : ''}" title="Watchlist" onclick="toggleWatchlist(event, ${item.id})">🔖</button>
@@ -2022,8 +2198,8 @@
                     <div class="movie-info">
                         <div class="movie-title" title="${cleanTitle}">${cleanTitle}</div>
                         <div class="movie-meta">
-                            <span>${item.category === 'cartoons' ? 'Cartoon' : 'Movie'} • ${item.year}</span>
-                            <span>Watch</span>
+                            <span>${typeLabel} • ${item.year}</span>
+                            <span>${item.category === 'series' ? 'Episodes' : 'Watch'}</span>
                         </div>
                     </div>
                 `;
@@ -2206,6 +2382,7 @@
                 let ok = true;
                 if (activeType === 'movies' && cat !== 'movies') ok = false;
                 if (activeType === 'cartoons' && cat !== 'cartoons') ok = false;
+                if (activeType === 'series' && cat !== 'series') ok = false;
                 if (activeType === 'dub' && mode !== 'dub') ok = false;
                 if (activeType === 'sub' && mode !== 'sub') ok = false;
                 if (activeType === 'favorites' && !favorites.includes(id)) ok = false;
@@ -2282,6 +2459,78 @@
             renderShelves();
         }
 
+        // ================= CINESUBZ STYLE TV SERIES EPISODES (POSTER-LESS EPISODES) =================
+        const seriesBrowserBox = document.getElementById('seriesBrowserBox');
+        const seasonTabsContainer = document.getElementById('seasonTabsContainer');
+        const episodeListContainer = document.getElementById('episodeListContainer');
+        const activeEpisodeLabel = document.getElementById('activeEpisodeLabel');
+
+        function renderSeriesBrowser(item) {
+            if (!item || item.category !== 'series' || !Array.isArray(item.seasons) || item.seasons.length === 0) {
+                seriesBrowserBox.style.display = 'none';
+                return;
+            }
+
+            seriesBrowserBox.style.display = 'block';
+            if (activeSeasonIdx >= item.seasons.length) activeSeasonIdx = 0;
+
+            seasonTabsContainer.innerHTML = '';
+            item.seasons.forEach((s, sIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `season-pill ${sIdx === activeSeasonIdx ? 'active' : ''}`;
+                btn.innerText = s.label || `Season ${s.seasonNumber || sIdx + 1}`;
+                btn.onclick = () => {
+                    activeSeasonIdx = sIdx;
+                    activeEpisodeIdx = 0;
+                    renderSeriesBrowser(item);
+                    const firstEp = item.seasons[activeSeasonIdx]?.episodes?.[0];
+                    if (firstEp) playEpisodeSource(firstEp);
+                };
+                seasonTabsContainer.appendChild(btn);
+            });
+
+            renderEpisodeRows(item);
+        }
+
+        function renderEpisodeRows(item) {
+            const season = item.seasons[activeSeasonIdx];
+            episodeListContainer.innerHTML = '';
+            if (!season || !Array.isArray(season.episodes)) return;
+
+            season.episodes.forEach((ep, epIdx) => {
+                const row = document.createElement('div');
+                row.className = `episode-row ${epIdx === activeEpisodeIdx ? 'active-ep' : ''}`;
+                row.onclick = () => {
+                    activeEpisodeIdx = epIdx;
+                    renderEpisodeRows(item);
+                    playEpisodeSource(ep);
+                };
+
+                row.innerHTML = `
+                    <div class="ep-left">
+                        <span class="ep-badge">S${season.seasonNumber || activeSeasonIdx + 1} • E${ep.epNumber || epIdx + 1}</span>
+                        <span class="ep-title-text">${escapeHtml(ep.title)}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                        <span class="ep-sub-meta">${escapeHtml(ep.quality || 'HD')}</span>
+                        <span class="ice-btn mini-pill-btn">▶ Play</span>
+                    </div>
+                `;
+                episodeListContainer.appendChild(row);
+            });
+        }
+
+        function playEpisodeSource(ep) {
+            if (!ep || !ep.link) return;
+            const seasonNum = currentItem?.seasons?.[activeSeasonIdx]?.seasonNumber || (activeSeasonIdx + 1);
+            activeEpisodeLabel.innerText = `Playing: Season ${seasonNum} — ${ep.title}`;
+            directStreamTabBtn.href = ep.link;
+            barVlcBtn.href = buildAndroidIntentUrl(ep.link, 'org.videolan.vlc');
+            barMxBtn.href = buildAndroidIntentUrl(ep.link, 'com.mxtech.videoplayer.ad');
+            loadStreamIntoPlayer(ep.link, false);
+        }
+
         // ================= PLAYER & STREAM FALLBACK + TRY BROWSER PLAYER =================
         const videoModal = document.getElementById('videoModal');
         const moviePlayerEl = document.getElementById('moviePlayer');
@@ -2334,16 +2583,31 @@
             streamFallbackBox.classList.remove('show');
         }
 
-        function tryBrowserPlayer() {
-            if (!currentItem || !currentItem.link) {
+        function getActiveStreamUrl() {
+            if (currentItem && currentItem.category === 'series' && Array.isArray(currentItem.seasons)) {
+                const ep = currentItem.seasons[activeSeasonIdx]?.episodes?.[activeEpisodeIdx];
+                if (ep && ep.link) return ep.link;
+            }
+            return currentItem ? currentItem.link : '';
+        }
+
+        function loadStreamIntoPlayer(url, isManualTry) {
+            if (!url) {
                 showToast("Video link එකක් සොයාගත නොහැක.");
                 return;
             }
-            forceBrowserAttempt = true;
-            hideExternalStreamFallback();
+            if (!isManualTry && isBrowserIncompatibleUrl(url, currentItem)) {
+                showExternalStreamFallback(
+                    url,
+                    "මෙම video link එක browser එක ඇතුළේ direct stream නොවන බැවින් 'Try Browser Player', 'Open Direct Stream', 'VLC', 'MX Player' හෝ 'Copy Link for PC VLC' ඔබා නරඹන්න!"
+                );
+                return;
+            }
 
-            const url = currentItem.link;
-            showToast("Browser Player එකෙන් play කිරීමට උත්සාහ කරමින් පවතී...");
+            hideExternalStreamFallback();
+            if (isManualTry) {
+                showToast("Browser Player එකෙන් play කිරීමට උත්සාහ කරමින් පවතී...");
+            }
 
             if (plyrInstance) {
                 plyrInstance.source = {
@@ -2353,10 +2617,12 @@
                 const p = plyrInstance.play();
                 if (p && p.catch) {
                     p.catch(() => {
-                        showExternalStreamFallback(
-                            url,
-                            "මෙම browser එකට හෝ video format/codec එකට direct play කිරීමට නොහැකි වුණා. Direct Stream, VLC හෝ MX Player භාවිතා කරන්න."
-                        );
+                        if (isManualTry) {
+                            showExternalStreamFallback(
+                                url,
+                                "මෙම browser එකට හෝ video format/codec එකට direct play කිරීමට නොහැකි වුණා. Direct Stream, VLC හෝ MX Player භාවිතා කරන්න."
+                            );
+                        }
                     });
                 }
             } else {
@@ -2365,23 +2631,32 @@
                 const p = moviePlayerEl.play();
                 if (p && p.catch) {
                     p.catch(() => {
-                        showExternalStreamFallback(
-                            url,
-                            "මෙම browser එකට හෝ video format/codec එකට direct play කිරීමට නොහැකි වුණා. Direct Stream, VLC හෝ MX Player භාවිතා කරන්න."
-                        );
+                        if (isManualTry) {
+                            showExternalStreamFallback(
+                                url,
+                                "මෙම browser එකට හෝ video format/codec එකට direct play කිරීමට නොහැකි වුණා. Direct Stream, VLC හෝ MX Player භාවිතා කරන්න."
+                            );
+                        }
                     });
                 }
             }
         }
 
+        function tryBrowserPlayer() {
+            const url = getActiveStreamUrl();
+            forceBrowserAttempt = true;
+            loadStreamIntoPlayer(url, true);
+        }
+
         function copyVlcStreamLink() {
-            if (!currentItem) return;
+            const url = getActiveStreamUrl();
+            if (!url) return;
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(currentItem.link).then(() => {
+                navigator.clipboard.writeText(url).then(() => {
                     showToast("Stream URL copied! VLC එකේ Ctrl+N ඔබලා Paste කරන්න.");
-                }).catch(() => showToast("Link: " + currentItem.link));
+                }).catch(() => showToast("Link: " + url));
             } else {
-                showToast("Link: " + currentItem.link);
+                showToast("Link: " + url);
             }
         }
 
@@ -2407,6 +2682,8 @@
             currentItem = moviesData[idx];
             if (!currentItem) return;
             forceBrowserAttempt = false;
+            activeSeasonIdx = 0;
+            activeEpisodeIdx = 0;
             closeSearchDropdown();
 
             recordWatchHistory(currentItem.id);
@@ -2418,9 +2695,12 @@
             document.getElementById('modalMovieImdb').innerText = `★ IMDb: ${currentItem.imdb || 'N/A'}`;
             document.getElementById('modalMovieDesc').innerText = cleanDesc;
 
-            directStreamTabBtn.href = currentItem.link;
-            barVlcBtn.href = buildAndroidIntentUrl(currentItem.link, 'org.videolan.vlc');
-            barMxBtn.href = buildAndroidIntentUrl(currentItem.link, 'com.mxtech.videoplayer.ad');
+            renderSeriesBrowser(currentItem);
+
+            const initialUrl = getActiveStreamUrl();
+            directStreamTabBtn.href = initialUrl;
+            barVlcBtn.href = buildAndroidIntentUrl(initialUrl, 'org.videolan.vlc');
+            barMxBtn.href = buildAndroidIntentUrl(initialUrl, 'com.mxtech.videoplayer.ad');
 
             if (currentUser && !document.getElementById('commentName').value) {
                 document.getElementById('commentName').value = currentUser.name;
@@ -2429,35 +2709,17 @@
             renderSimilarTitles(currentItem);
             renderComments();
             videoModal.style.display = 'flex';
-
-            if (isBrowserIncompatibleUrl(currentItem.link, currentItem)) {
-                showExternalStreamFallback(
-                    currentItem.link,
-                    "මෙම video link එක browser එක ඇතුළේ direct stream නොවන බැවින් 'Try Browser Player', 'Open Direct Stream', 'VLC', 'MX Player' හෝ 'Copy Link for PC VLC' ඔබා නරඹන්න!"
-                );
-            } else {
-                hideExternalStreamFallback();
-                if (plyrInstance) {
-                    plyrInstance.source = {
-                        type: 'video',
-                        sources: [{ src: currentItem.link }]
-                    };
-                } else {
-                    moviePlayerEl.src = currentItem.link;
-                    moviePlayerEl.load();
-                }
-                const playPromise = plyrInstance ? plyrInstance.play() : moviePlayerEl.play();
-                if (playPromise && playPromise.catch) playPromise.catch(() => {});
-            }
+            loadStreamIntoPlayer(initialUrl, false);
         }
 
         moviePlayerEl.addEventListener('error', () => {
             if (!currentItem || videoModal.style.display !== 'flex') return;
+            const url = getActiveStreamUrl();
             const msg = forceBrowserAttempt
                 ? "Browser Player එකෙන් play කිරීමට උත්සාහ කළත් codec/format හෝ stream block වීම නිසා play වුණේ නැහැ — 'Open Direct Stream', 'VLC', හෝ 'MX Player' භාවිතා කරන්න."
                 : "මෙම stream link එක browser එකේ load වීමට අපොහොසත් වුණා — 'Try Browser Player', 'Open Direct Stream', 'VLC', හෝ 'MX Player' මඟින් නරඹන්න.";
             forceBrowserAttempt = false;
-            showExternalStreamFallback(currentItem.link, msg);
+            showExternalStreamFallback(url, msg);
         });
 
         function closePlayer() {
@@ -2472,10 +2734,11 @@
 
         function startDirectDownload(res) {
             if (!currentItem) return;
+            const url = getActiveStreamUrl();
             const cleanTitle = sanitizeBrandText(currentItem.title);
             showToast(`${cleanTitle} (${res}) Download ආරම්භ වෙමින් පවතී...`);
             const a = document.createElement('a');
-            a.href = currentItem.link;
+            a.href = url;
             a.setAttribute('download', `${cleanTitle} - CineOraLK.com [${res}].mp4`);
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
@@ -2602,7 +2865,7 @@
 
             try {
                 await sendEmailNotification(`CINEORA LK Film Request: ${filmName}`, {
-                    type: "Film / Cartoon Request", requested_film: filmName, language_type: langType, requested_by: userName, note: note || "None", time: timeStr
+                    type: "Film / Cartoon / Series Request", requested_film: filmName, language_type: langType, requested_by: userName, note: note || "None", time: timeStr
                 });
                 closeRequestModal();
                 e.target.reset();
@@ -2623,14 +2886,15 @@
             btn.disabled = true;
             btn.innerText = "Sending...";
             const cleanTitle = sanitizeBrandText(currentItem.title);
+            const brokenUrl = getActiveStreamUrl();
             const timeStr = formatTimeNow();
             const reportedBy = currentUser ? currentUser.name : "Visitor";
-            localReports.unshift({ id: String(Date.now()), movieTitle: cleanTitle, link: currentItem.link, reportedBy, time: timeStr });
+            localReports.unshift({ id: String(Date.now()), movieTitle: cleanTitle, link: brokenUrl, reportedBy, time: timeStr });
             localStorage.setItem('cineora_reports', JSON.stringify(localReports));
 
             try {
                 await sendEmailNotification(`CINEORA LK Broken Link Report: ${cleanTitle}`, {
-                    type: "Broken Link Report", movie_title: cleanTitle, broken_link: currentItem.link, reported_by: reportedBy, time: timeStr
+                    type: "Broken Link Report", movie_title: cleanTitle, broken_link: brokenUrl, reported_by: reportedBy, time: timeStr
                 });
                 showToast(`"${cleanTitle}" Broken Link Report එක යැව්වා!`);
             } catch (err) {
@@ -2697,19 +2961,28 @@
 
         function addLocalStudioItem(e) {
             e.preventDefault();
+            const cat = document.getElementById('stCategory').value;
+            const linkVal = document.getElementById('stLink').value.trim();
             const newItem = {
                 id: Date.now(),
                 title: document.getElementById('stTitle').value.trim(),
                 query: document.getElementById('stTitle').value.trim(),
                 year: document.getElementById('stYear').value.trim() || '2025',
-                category: document.getElementById('stCategory').value,
+                category: cat,
                 mode: document.getElementById('stMode').value,
-                collection: "",
+                collection: cat === 'series' ? 'TV Series' : '',
                 imdb: document.getElementById('stImdb').value.trim() || 'N/A',
                 poster: document.getElementById('stPoster').value.trim() || 'logo.jpeg',
-                link: document.getElementById('stLink').value.trim(),
+                link: linkVal,
                 desc: "Added via CINEORA Studio local preview."
             };
+            if (cat === 'series') {
+                newItem.seasons = [{
+                    seasonNumber: 1,
+                    label: "Season 1",
+                    episodes: [{ epNumber: 1, title: "Episode 01", quality: "HD", link: linkVal }]
+                }];
+            }
             customStudioItems.push(newItem);
             localStorage.setItem('cineora_studio_items', JSON.stringify(customStudioItems));
             e.target.reset();
@@ -2766,8 +3039,8 @@
             const isEn = uiLang === 'en';
             document.getElementById('heroTitle').innerText = isEn ? "Sinhala Dubbed & Subbed Cinema" : "Sinhala Dubbed & Subbed Cinema";
             document.getElementById('heroDesc').innerText = isEn
-                ? "Watch and download Sinhala dubbed & subtitled movies and cartoons with Trending, Top Rated, Watchlist, Favorites, History & Global Comments."
-                : "Trending, Recently Added, Top Rated, Continue Watching, Watchlist, Favorites, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.";
+                ? "Watch and download Sinhala dubbed & subtitled movies, cartoons and TV series with Trending, Top Rated, Watchlist, Favorites, History & Global Comments."
+                : "Movies, Cartoons, සහ Cinesubz style Season/Episode TV Series — Trending, Top Rated, Watchlist, Favorites, History, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.";
             document.getElementById('heroExploreBtn').innerText = isEn ? "Explore Catalog" : "Explore Catalog";
         }
 
