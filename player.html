@@ -264,6 +264,14 @@
         fullscreenBtn.click();
       }
     });
+
+    // Load movie automatically from URL query parameters (?src=...&title=...)
+    const params = new URLSearchParams(window.location.search);
+    const urlSrc = params.get("src");
+    const urlTitle = params.get("title") || "CINEORA Movie";
+    if (urlSrc) {
+      loadMovie(urlSrc, urlTitle);
+    }
   </script>
 </body>
 </html>
