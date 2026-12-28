@@ -16,7 +16,10 @@
       background: #090b10;
       color: #f3f6fc;
       min-height: 100vh;
-      padding: 20px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .cineora-player {
@@ -47,6 +50,10 @@
       border-radius: 8px;
       font-size: 12px;
       pointer-events: none;
+      max-width: calc(100% - 24px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .player-controls {
@@ -138,6 +145,8 @@
     const fullscreenBtn = document.getElementById("fullscreenBtn");
     const statusEl = document.getElementById("playerStatus");
 
+    let currentTitle = "";
+
     function formatTime(sec) {
       if (!isFinite(sec) || sec < 0) return "00:00";
       const h = Math.floor(sec / 3600);
@@ -149,6 +158,8 @@
     }
 
     function loadMovie(src, title = "Playing Movie", subtitleUrl = "") {
+      if (!src) return;
+      currentTitle = title;
       statusEl.textContent = `Loading: ${title}...`;
       video.pause();
       video.removeAttribute("src");
@@ -192,7 +203,7 @@
 
     video.addEventListener("play", () => {
       playPauseBtn.textContent = "Pause";
-      statusEl.textContent = "Playing";
+      statusEl.textContent = currentTitle ? `Playing: ${currentTitle}` : "Playing";
     });
 
     video.addEventListener("pause", () => {
@@ -205,7 +216,9 @@
     });
 
     video.addEventListener("canplay", () => {
-      if (!video.paused) statusEl.textContent = "Playing";
+      if (!video.paused) {
+        statusEl.textContent = currentTitle ? `Playing: ${currentTitle}` : "Playing";
+      }
     });
 
     video.addEventListener("error", () => {
@@ -265,12 +278,13 @@
       }
     });
 
-    // Load movie automatically from URL query parameters (?src=...&title=...)
+    // Load movie automatically from URL query parameters (?src=...&title=...&sub=...)
     const params = new URLSearchParams(window.location.search);
     const urlSrc = params.get("src");
     const urlTitle = params.get("title") || "CINEORA Movie";
+    const urlSub = params.get("sub") || "";
     if (urlSrc) {
-      loadMovie(urlSrc, urlTitle);
+      loadMovie(urlSrc, urlTitle, urlSub);
     }
   </script>
 </body>
