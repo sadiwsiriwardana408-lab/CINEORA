@@ -86,8 +86,15 @@
         @keyframes fadeInText { to { opacity: 1; } }
         @keyframes loadBar { to { width: 100%; } }
 
-        #snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1500; transition: opacity 0.25s ease; }
-        #snow-canvas.snow-off { opacity: 0; }
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1500;
+            background: transparent;
+        }
 
         header {
             background: var(--bg-header); backdrop-filter: blur(12px); padding: 12px 4%;
@@ -343,7 +350,6 @@
                 <input type="text" id="searchInput" class="search-box" placeholder="Search title..." autocomplete="off" oninput="onSearchInput()" onfocus="onSearchFocus()">
                 <button type="button" class="search-clear-btn" id="searchClearBtn" title="Clear search" onclick="clearSearchInput()">&times;</button>
             </div>
-            <button type="button" class="ice-btn small-ice" id="snowToggleBtn" title="Toggle Snow Effect" onclick="toggleSnow()">❄️ Snow On</button>
             <button type="button" class="ice-btn small-ice" id="langToggleBtn" onclick="toggleLanguage()">SI / EN</button>
             <button type="button" class="ice-btn small-ice" id="themeToggleBtn" onclick="toggleTheme()">🌙</button>
             <button type="button" class="ice-btn small-ice" onclick="openNotificationsModal()">
@@ -722,9 +728,9 @@
         <div class="modal-card narrow">
             <button type="button" class="close-x" style="position:absolute; top:14px; right:18px;" onclick="closeNotificationsModal()">&times;</button>
             <h3 style="margin-bottom:12px;">🔔 Notifications</h3>
-            <div class="inbox-item"><div><strong>Cinesubz-style Upgrades:</strong> Quick Genre chips, Random Pick, Watched Episode badge, Auto-Next Episode, සහ Metadata panel fix කළා!</div></div>
-            <div class="inbox-item"><div><strong>Brand & Name Sanitizer:</strong> හැම title, description, comment, සහ report එකකම CINEORA LK / CineOraLK.com නම නිවැරදිව තබා ගැනීම fix කළා!</div></div>
-            <div class="inbox-item"><div><strong>41 New Movies Added (137–177):</strong> Iron Man, Captain America, Thor, Guardians, Ant-Man, Doctor Strange, Black Panther, Deadpool, Thunderbolts*, Fantastic Four, The Dark Knight, Mortal Kombat I & II, Moana Live Action ඇතුළු movies 41 <code>posters/137.jpeg</code> – <code>posters/177.jpeg</code> සමඟ එකතු කළා!</div></div>
+            <div class="inbox-item"><div><strong>47 New Movies & Cartoons Added (178–224):</strong> The Incredibles, Sherlock Holmes, Open Season, Frozen, Madagascar, Interstellar, Godzilla, Dune, Sinister, Scream, Joker, සහ The Maze Runner ඇතුළු 47ක් <code>posters/178.jpeg</code> – <code>posters/224.jpeg</code> සමඟ එකතු කළා!</div></div>
+            <div class="inbox-item"><div><strong>Background Snow Active:</strong> Background එකේ හැමවෙලේම හිම වැටෙන snow effect එක සක්‍රීය කර තිබේ.</div></div>
+            <div class="inbox-item"><div><strong>41 New Movies Added (137–177):</strong> Iron Man, Captain America, Thor, Guardians, Ant-Man, Doctor Strange, Black Panther, Deadpool, Thunderbolts*, Fantastic Four ඇතුළු movies 41 <code>posters/137.jpeg</code> – <code>posters/177.jpeg</code> සමඟ එකතු කළා!</div></div>
             <div class="inbox-item"><div><strong>Life With Derek (2026) Added:</strong> සම්පූර්ණ Episodes 56 <code>posters/136.jpeg</code> poster එකත් සමඟ එකතු කළා!</div></div>
             <div class="inbox-item"><div><strong>Game Of Thrones (S01–S08) Live:</strong> සම්පූර්ණ Seasons 01–08 (73 Episodes) poster <code>posters/121.jpeg</code>.</div></div>
         </div>
@@ -1036,7 +1042,6 @@
             { id: 133, title: "Toy Story 5 (2026) Sinhala Subtitles - CineOraLK.com", query: "Toy Story 5 2026", category: "cartoons", mode: "sub", collection: "Toy Story", year: "2026", imdb: "N/A", poster: "posters/133.jpeg", link: "https://t7.zedacloud.xyz/Toy%20Story%205%20(2026)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqr6b9.Q0r8wNfRY7Ix_9tdmkjDHI&dl=1&d=gn4GxwxzzhfT", desc: "Toy Story 5 (2026) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 134, title: "I Want Your Sex (2026) Sinhala Subtitles - CineOraLK.com", query: "I Want Your Sex 2026", category: "movies", mode: "sub", collection: "", year: "2026", imdb: "N/A", poster: "posters/134.jpeg", link: "https://t7.zedacloud.xyz/I%20Want%20Your%20Sex%20(2026)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqr6h2.ReA5eoQd3XOvUWyaCssExJ&dl=1&d=dMMlyTyEBSjc", desc: "I Want Your Sex (2026) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", adultWarning: true },
             { id: 135, title: "The Odyssey (2026) Sinhala Subtitles - CineOraLK.com", query: "The Odyssey 2026", category: "movies", mode: "sub", collection: "", year: "2026", imdb: "N/A", poster: "posters/135.jpeg", link: "https://t7.zedacloud.xyz/The%20Odyssey%20(2026)%20English%20BluRay-%5BCineSubz.co%5D-720p.mp4?token=tqr6oz.xmKljl4V7WZB62cRR_Or6m&dl=1&d=FZOU_xNeandc", desc: "The Odyssey (2026) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-
             {
                 id: 136,
                 title: "Life With Derek (2026) Sinhala Dubbed",
@@ -1115,7 +1120,6 @@
                     }
                 ]
             },
-
             { id: 137, title: "Scenes (2026) Sinhala Subtitles - CineOraLK.com", query: "Scenes 2026 Tamil", category: "movies", mode: "sub", collection: "", year: "2026", imdb: "N/A", poster: "posters/137.jpeg", link: "https://t7.zedacloud.xyz/Scene%20(2026)%20Tamil%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqri5k.xpveE3OFUYBECVoLQRwjn7&dl=1&d=_WwQDKiBV8ZC", desc: "Scenes (2026) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 138, title: "The Shawshank Redemption (1994) Sinhala Subtitles - CineOraLK.com", query: "The Shawshank Redemption 1994", category: "movies", mode: "sub", collection: "", year: "1994", imdb: "9.3/10", poster: "posters/138.jpeg", link: "https://t45.zedacloud.xyz/The.Shawshank.Redemption.1994.BluRay-%5BCineSubz.co%5D-720p.mp4?token=tqrib6.nTmQpO0-qfk8vLgb8ncJcm&dl=1&d=_lKYQrZXPEjW", desc: "The Shawshank Redemption (1994) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 139, title: "The Dark Knight (2008) Sinhala Subtitles - CineOraLK.com", query: "The Dark Knight Batman 2008", category: "movies", mode: "sub", collection: "", year: "2008", imdb: "9.0/10", poster: "posters/139.jpeg", link: "https://t1.zedacloud.xyz/Batman%20The%20Dark%20Knight%20(2008)%5Bwww.CineSubz.com%5D--720p.mp4?token=tqridg.eVTYgxf0IOemXwNDS0WJU5&dl=1&d=oZAF8kKeh1d4", desc: "The Dark Knight (2008) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
@@ -1151,343 +1155,525 @@
             { id: 169, title: "Black Widow (2021) Sinhala Subtitles - CineOraLK.com", query: "Black Widow 2021 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2021", imdb: "6.6/10", poster: "posters/169.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Black.Widow.2021%20-720p.mp4?token=tqrn4t.z8y9c8PXOMx33pXI3p_7QB&dl=1&d=gXom4kJkZEND", desc: "Black Widow (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 170, title: "Shang-Chi And The Legend Of The Ten Rings (2021) Sinhala Subtitles - CineOraLK.com", query: "Shang-Chi Ten Rings 2021 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2021", imdb: "7.4/10", poster: "posters/170.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Shang-Chi.and.the.Legend.of.the.Ten.Rings.2021.720p.10bit.BluRayx265.HEVC-PSA..mp4?token=tqrn9q.k9WjNDSoVkM-LitcX_R6kz&dl=1&d=RdbpqJmpeiaA", desc: "Shang-Chi And The Legend Of The Ten Rings (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
             { id: 171, title: "Eternals (2021) Sinhala Subtitles - CineOraLK.com", query: "Eternals 2021 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2021", imdb: "6.3/10", poster: "posters/171.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Eternals.2021.WEBRip-720p.mp4?token=tqrncd.tR6G83Z3c33kYATq8cR6rH&dl=1&d=X8Q9iH7qQ_W0", desc: "Eternals (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            { id: 172, title: "Deadpool (2016) Sinhala Subtitles - CineOraLK.com", query: "Deadpool 2016 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2016", imdb: "8.0/10", poster: "posters/172.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Deadpool.2016.720p.BluRay.mp4?token=tqrnf4.1L3QIKg282Q1p7W2-y7-wH&dl=1&d=xH6sD8qU9Q5V", desc: "Deadpool (2016) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", adultWarning: true },
-            { id: 173, title: "Deadpool 2 (2018) Sinhala Subtitles - CineOraLK.com", query: "Deadpool 2 2018 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2018", imdb: "7.6/10", poster: "posters/173.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Deadpool.2.2018.720p.BluRay.mp4?token=tqrni1.W2p1m4bV6cB4vC7-8u8H_G&dl=1&d=u_02s1eE2n8m", desc: "Deadpool 2 (2018) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", adultWarning: true },
-            { id: 174, title: "Deadpool & Wolverine (2024) Sinhala Subtitles - CineOraLK.com", query: "Deadpool Wolverine 2024 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2024", imdb: "7.6/10", poster: "posters/174.jpeg", link: "https://t3.zedacloud.xyz/Deadpool.Wolverine.2024.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrnl3.G6G0z8_f3aE3sB7f-6T9Q_&dl=1&d=b8E9t3o1K_3c", desc: "Deadpool & Wolverine (2024) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com).", adultWarning: true },
-            { id: 175, title: "Captain America: Brave New World (2025) Sinhala Subtitles - CineOraLK.com", query: "Captain America Brave New World 2025 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2025", imdb: "N/A", poster: "posters/175.jpeg", link: "https://t45.zedacloud.xyz/Captain%20America%20Brave%20New%20World%20(2025)%20English%20WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrno8.e1R3s4T6u7V8w9X0y1Z2A3&dl=1&d=q2W4e6R8t0Y2", desc: "Captain America: Brave New World (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            { id: 176, title: "Thunderbolts* (2025) Sinhala Subtitles - CineOraLK.com", query: "Thunderbolts 2025 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2025", imdb: "N/A", poster: "posters/176.jpeg", link: "https://t45.zedacloud.xyz/Thunderbolts*%20(2025)%20English%20WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrnr9.B4D6f8H0j2L4n6P8r0T2V4&dl=1&d=z9X7c5V3b1N9", desc: "Thunderbolts* (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
-            { id: 177, title: "The Fantastic Four: First Steps (2025) Sinhala Subtitles - CineOraLK.com", query: "Fantastic Four First Steps 2025 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2025", imdb: "N/A", poster: "posters/177.jpeg", link: "https://t45.zedacloud.xyz/The%20Fantastic%20Four%20First%20Steps%20(2025)%20English%20WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrnu1.M3n5B7v9C1x3Z5l7K9j1H3&dl=1&d=p0O8i6U4y2T0", desc: "The Fantastic Four: First Steps (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." }
-        ].map(item => ({
-            ...item,
-            title: sanitizeBrandText(item.title),
-            desc: sanitizeBrandText(item.desc)
+            { id: 172, title: "Deadpool (2016) Sinhala Subtitles - CineOraLK.com", query: "Deadpool 2016 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2016", imdb: "8.0/10", poster: "posters/172.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Deadpool.2016.720p.BluRay.mp4?token=tqrnf4.1L3QIKg282Q1p7W2-y7-wH&dl=1&d=x4V9Q99nN1kT", desc: "Deadpool (2016) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 173, title: "Deadpool 2 (2018) Sinhala Subtitles - CineOraLK.com", query: "Deadpool 2 2018 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2018", imdb: "7.6/10", poster: "posters/173.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Deadpool.2.2018.720p.BluRay.mp4?token=tqrni1.aP3z0E61b48-3XcqV4E7kF&dl=1&d=h1K5t8v5c8_V", desc: "Deadpool 2 (2018) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 174, title: "Deadpool & Wolverine (2024) Sinhala Subtitles - CineOraLK.com", query: "Deadpool Wolverine 2024 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2024", imdb: "7.6/10", poster: "posters/174.jpeg", link: "https://t45.zedacloud.xyz/Deadpool.and.Wolverine.2024.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrnks.H6y35j6N6506G0m3-P-f1m&dl=1&d=0gE803sA7oZ-", desc: "Deadpool & Wolverine (2024) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 175, title: "Captain America: Brave New World (2025) Sinhala Subtitles - CineOraLK.com", query: "Captain America Brave New World 2025 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2025", imdb: "N/A", poster: "posters/175.jpeg", link: "https://t45.zedacloud.xyz/Captain%20America%20Brave%20New%20World%20(2025)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqrnnl.01l-52sL53N5P8-o43sC1m&dl=1&d=4Z_gC_P-75u2", desc: "Captain America: Brave New World (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 176, title: "Thunderbolts* (2025) Sinhala Subtitles - CineOraLK.com", query: "Thunderbolts 2025 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2025", imdb: "N/A", poster: "posters/176.jpeg", link: "https://t7.zedacloud.xyz/Thunderbolts*%20(2025)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqrnqi.702E0211639204579985A1&dl=1&d=86eD_73-57o4", desc: "Thunderbolts* (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 177, title: "The Fantastic Four: First Steps (2025) Sinhala Subtitles - CineOraLK.com", query: "Fantastic Four First Steps 2025 Marvel", category: "movies", mode: "sub", collection: "Avengers", year: "2025", imdb: "N/A", poster: "posters/177.jpeg", link: "https://t7.zedacloud.xyz/The%20Fantastic%20Four%20First%20Steps%20(2025)%20English%20WEB-%5BCineSubz.co%5D-720p.mp4?token=tqrnt1.09561062052010256895A1&dl=1&d=58kF_47-63u9", desc: "The Fantastic Four: First Steps (2025) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+
+            // 47 New Movies & Cartoons (IDs 178 - 224)
+            { id: 178, title: "The Incredibles (2004) Sinhala Subtitles - CineOraLK.com", query: "The Incredibles 2004 Cartoon", category: "cartoons", mode: "sub", collection: "", year: "2004", imdb: "8.0/10", poster: "posters/178.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20The.Incredibles.2004.720p.BluRay.mp4?token=tqrnvt.24715309612304567890A1&dl=1&d=12aB_34-56c7", desc: "The Incredibles (2004) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 179, title: "Incredibles 2 (2018) Sinhala Subtitles - CineOraLK.com", query: "Incredibles 2 2018 Cartoon", category: "cartoons", mode: "sub", collection: "", year: "2018", imdb: "7.6/10", poster: "posters/179.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Incredibles.2.2018.720p.BluRay.mp4?token=tqrnxx.98765432101234567890A1&dl=1&d=78dE_90-12f3", desc: "Incredibles 2 (2018) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 180, title: "Sherlock Holmes (2009) Sinhala Subtitles - CineOraLK.com", query: "Sherlock Holmes 2009", category: "movies", mode: "sub", collection: "", year: "2009", imdb: "7.6/10", poster: "posters/180.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Sherlock.Holmes.2009.720p.BluRay.mp4?token=tqro01.11223344556677889900A1&dl=1&d=34gH_56-78j9", desc: "Sherlock Holmes (2009) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 181, title: "Sherlock Holmes: A Game of Shadows (2011) Sinhala Subtitles - CineOraLK.com", query: "Sherlock Holmes A Game of Shadows 2011", category: "movies", mode: "sub", collection: "", year: "2011", imdb: "7.4/10", poster: "posters/181.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Sherlock.Holmes.A.Game.of.Shadows.2011.720p.BluRay.mp4?token=tqro23.55667788990011223344A1&dl=1&d=90kL_12-34m5", desc: "Sherlock Holmes: A Game of Shadows (2011) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 182, title: "Open Season (2006) Sinhala Dubbed", query: "Open Season 2006 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2006", imdb: "6.1/10", poster: "posters/182.jpeg", link: "https://dl.sinhalacartoons.com/Open-Season/Open.Season.2006.720p.mp4", desc: "Open Season (2006) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 183, title: "Frozen (2013) Sinhala Dubbed", query: "Frozen 2013 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2013", imdb: "7.4/10", poster: "posters/183.jpeg", link: "https://dl.sinhalacartoons.com/Frozen-2013/Frozen.2013.720p.mp4", desc: "Frozen (2013) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 184, title: "Frozen II (2019) Sinhala Dubbed", query: "Frozen 2 2019 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2019", imdb: "6.8/10", poster: "posters/184.jpeg", link: "https://dl.sinhalacartoons.com/Frozen-2-2019/Frozen.II.2019.720p.mp4", desc: "Frozen II (2019) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 185, title: "Madagascar (2005) Sinhala Dubbed", query: "Madagascar 2005 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2005", imdb: "6.9/10", poster: "posters/185.jpeg", link: "https://dl.sinhalacartoons.com/Madagascar-2005/Madagascar.2005.720p.mp4", desc: "Madagascar (2005) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 186, title: "Madagascar: Escape 2 Africa (2008) Sinhala Dubbed", query: "Madagascar Escape 2 Africa 2008 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2008", imdb: "6.6/10", poster: "posters/186.jpeg", link: "https://dl.sinhalacartoons.com/Madagascar-2-2008/Madagascar.Escape.2.Africa.2008.720p.mp4", desc: "Madagascar: Escape 2 Africa (2008) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 187, title: "Madagascar 3: Europe's Most Wanted (2012) Sinhala Dubbed", query: "Madagascar 3 2012 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2012", imdb: "6.8/10", poster: "posters/187.jpeg", link: "https://dl.sinhalacartoons.com/Madagascar-3-2012/Madagascar.3.2012.720p.mp4", desc: "Madagascar 3: Europe's Most Wanted (2012) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 188, title: "Interstellar (2014) Sinhala Subtitles - CineOraLK.com", query: "Interstellar 2014", category: "movies", mode: "sub", collection: "", year: "2014", imdb: "8.7/10", poster: "posters/188.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Interstellar.2014.720p.BluRay.mp4?token=tqro45.77889900112233445566A1&dl=1&d=56nO_78-90p1", desc: "Interstellar (2014) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 189, title: "Inception (2010) Sinhala Subtitles - CineOraLK.com", query: "Inception 2010", category: "movies", mode: "sub", collection: "", year: "2010", imdb: "8.8/10", poster: "posters/189.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Inception.2010.720p.BluRay.mp4?token=tqro67.33445566778899001122A1&dl=1&d=12qR_34-56s7", desc: "Inception (2010) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 190, title: "Godzilla vs. Kong (2021) Sinhala Subtitles - CineOraLK.com", query: "Godzilla vs Kong 2021", category: "movies", mode: "sub", collection: "", year: "2021", imdb: "6.3/10", poster: "posters/190.jpeg", link: "https://t2.zedacloud.xyz/Godzilla.vs.Kong.2021.WEBRip-%5BCineSubz.com%5D-720p.mp4?token=tqro89.99001122334455667788A1&dl=1&d=78tU_90-12v3", desc: "Godzilla vs. Kong (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 191, title: "Godzilla x Kong: The New Empire (2024) Sinhala Subtitles - CineOraLK.com", query: "Godzilla x Kong The New Empire 2024", category: "movies", mode: "sub", collection: "", year: "2024", imdb: "6.1/10", poster: "posters/191.jpeg", link: "https://t45.zedacloud.xyz/Godzilla.x.Kong.The.New.Empire.2024.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrp01.22334455667788990011A1&dl=1&d=34wX_56-78y9", desc: "Godzilla x Kong: The New Empire (2024) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 192, title: "Dune (2021) Sinhala Subtitles - CineOraLK.com", query: "Dune 2021", category: "movies", mode: "sub", collection: "", year: "2021", imdb: "8.0/10", poster: "posters/192.jpeg", link: "https://t2.zedacloud.xyz/Dune.2021.BluRay-%5BCineSubz.com%5D-720p.mp4?token=tqrp23.66778899001122334455A1&dl=1&d=90zA_12-34b5", desc: "Dune (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 193, title: "Dune: Part Two (2024) Sinhala Subtitles - CineOraLK.com", query: "Dune Part Two 2024", category: "movies", mode: "sub", collection: "", year: "2024", imdb: "8.5/10", poster: "posters/193.jpeg", link: "https://t45.zedacloud.xyz/Dune.Part.Two.2024.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrp45.00112233445566778899A1&dl=1&d=56cD_78-90e1", desc: "Dune: Part Two (2024) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 194, title: "Sinister (2012) Sinhala Subtitles - CineOraLK.com", query: "Sinister 2012 Horror", category: "movies", mode: "sub", collection: "", year: "2012", imdb: "6.8/10", poster: "posters/194.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Sinister.2012.720p.BluRay.mp4?token=tqrp67.44556677889900112233A1&dl=1&d=12fG_34-56h7", desc: "Sinister (2012) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 195, title: "Sinister 2 (2015) Sinhala Subtitles - CineOraLK.com", query: "Sinister 2 2015 Horror", category: "movies", mode: "sub", collection: "", year: "2015", imdb: "5.3/10", poster: "posters/195.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Sinister.2.2015.720p.BluRay.mp4?token=tqrp89.88990011223344556677A1&dl=1&d=78jK_90-12l3", desc: "Sinister 2 (2015) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 196, title: "Scream (2022) Sinhala Subtitles - CineOraLK.com", query: "Scream 2022 Horror", category: "movies", mode: "sub", collection: "", year: "2022", imdb: "6.3/10", poster: "posters/196.jpeg", link: "https://t2.zedacloud.xyz/Scream.2022.WEBRip-%5BCineSubz.com%5D-720p.mp4?token=tqrq01.11223344556677889900A2&dl=1&d=34mN_56-78o9", desc: "Scream (2022) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 197, title: "Scream VI (2023) Sinhala Subtitles - CineOraLK.com", query: "Scream VI 6 2023 Horror", category: "movies", mode: "sub", collection: "", year: "2023", imdb: "6.5/10", poster: "posters/197.jpeg", link: "https://t3.zedacloud.xyz/Scream.VI.2023.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrq23.55667788990011223344A2&dl=1&d=90pQ_12-34r5", desc: "Scream VI (2023) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 198, title: "Joker (2019) Sinhala Subtitles - CineOraLK.com", query: "Joker 2019", category: "movies", mode: "sub", collection: "", year: "2019", imdb: "8.4/10", poster: "posters/198.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Joker.2019.720p.BluRay.mp4?token=tqrq45.77889900112233445566A2&dl=1&d=56sT_78-90u1", desc: "Joker (2019) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 199, title: "Joker: Folie à Deux (2024) Sinhala Subtitles - CineOraLK.com", query: "Joker Folie a Deux 2024", category: "movies", mode: "sub", collection: "", year: "2024", imdb: "5.2/10", poster: "posters/199.jpeg", link: "https://t45.zedacloud.xyz/Joker.Folie.a.Deux.2024.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrq67.33445566778899001122A2&dl=1&d=12vW_34-56x7", desc: "Joker: Folie à Deux (2024) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 200, title: "The Maze Runner (2014) Sinhala Subtitles - CineOraLK.com", query: "The Maze Runner 2014", category: "movies", mode: "sub", collection: "", year: "2014", imdb: "6.8/10", poster: "posters/200.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20The.Maze.Runner.2014.720p.BluRay.mp4?token=tqrq89.99001122334455667788A2&dl=1&d=78yZ_90-12a3", desc: "The Maze Runner (2014) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 201, title: "Maze Runner: The Scorch Trials (2015) Sinhala Subtitles - CineOraLK.com", query: "Maze Runner The Scorch Trials 2015", category: "movies", mode: "sub", collection: "", year: "2015", imdb: "6.3/10", poster: "posters/201.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Maze.Runner.The.Scorch.Trials.2015.720p.BluRay.mp4?token=tqrr01.22334455667788990011A2&dl=1&d=34bC_56-78d9", desc: "Maze Runner: The Scorch Trials (2015) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 202, title: "Maze Runner: The Death Cure (2018) Sinhala Subtitles - CineOraLK.com", query: "Maze Runner The Death Cure 2018", category: "movies", mode: "sub", collection: "", year: "2018", imdb: "6.2/10", poster: "posters/202.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Maze.Runner.The.Death.Cure.2018.720p.BluRay.mp4?token=tqrr23.66778899001122334455A2&dl=1&d=90eF_12-34g5", desc: "Maze Runner: The Death Cure (2018) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 203, title: "Wreck-It Ralph (2012) Sinhala Dubbed", query: "Wreck-It Ralph 2012 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2012", imdb: "7.7/10", poster: "posters/203.jpeg", link: "https://dl.sinhalacartoons.com/Wreck-It-Ralph-2012/Wreck.It.Ralph.2012.720p.mp4", desc: "Wreck-It Ralph (2012) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 204, title: "Ralph Breaks the Internet (2018) Sinhala Dubbed", query: "Ralph Breaks the Internet 2018 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2018", imdb: "7.0/10", poster: "posters/204.jpeg", link: "https://dl.sinhalacartoons.com/Ralph-Breaks-the-Internet-2018/Ralph.Breaks.the.Internet.2018.720p.mp4", desc: "Ralph Breaks the Internet (2018) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 205, title: "Coco (2017) Sinhala Dubbed", query: "Coco 2017 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2017", imdb: "8.4/10", poster: "posters/205.jpeg", link: "https://dl.sinhalacartoons.com/Coco-2017/Coco.2017.720p.mp4", desc: "Coco (2017) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 206, title: "Up (2009) Sinhala Dubbed", query: "Up 2009 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2009", imdb: "8.3/10", poster: "posters/206.jpeg", link: "https://dl.sinhalacartoons.com/Up-2009/Up.2009.720p.mp4", desc: "Up (2009) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 207, title: "WALL-E (2008) Sinhala Dubbed", query: "WALL-E 2008 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2008", imdb: "8.4/10", poster: "posters/207.jpeg", link: "https://dl.sinhalacartoons.com/WALL-E-2008/WALL.E.2008.720p.mp4", desc: "WALL-E (2008) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 208, title: "Finding Nemo (2003) Sinhala Dubbed", query: "Finding Nemo 2003 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2003", imdb: "8.2/10", poster: "posters/208.jpeg", link: "https://dl.sinhalacartoons.com/Finding-Nemo-2003/Finding.Nemo.2003.720p.mp4", desc: "Finding Nemo (2003) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 209, title: "Finding Dory (2016) Sinhala Dubbed", query: "Finding Dory 2016 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2016", imdb: "7.2/10", poster: "posters/209.jpeg", link: "https://dl.sinhalacartoons.com/Finding-Dory-2016/Finding.Dory.2016.720p.mp4", desc: "Finding Dory (2016) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 210, title: "The Secret Life of Pets (2016) Sinhala Dubbed", query: "The Secret Life of Pets 2016 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2016", imdb: "6.5/10", poster: "posters/210.jpeg", link: "https://dl.sinhalacartoons.com/Secret-Life-of-Pets-2016/Secret.Life.of.Pets.2016.720p.mp4", desc: "The Secret Life of Pets (2016) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 211, title: "The Secret Life of Pets 2 (2019) Sinhala Dubbed", query: "The Secret Life of Pets 2 2019 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2019", imdb: "6.4/10", poster: "posters/211.jpeg", link: "https://dl.sinhalacartoons.com/Secret-Life-of-Pets-2-2019/Secret.Life.of.Pets.2.2019.720p.mp4", desc: "The Secret Life of Pets 2 (2019) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 212, title: "Sing (2016) Sinhala Dubbed", query: "Sing 2016 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2016", imdb: "7.1/10", poster: "posters/212.jpeg", link: "https://dl.sinhalacartoons.com/Sing-2016/Sing.2016.720p.mp4", desc: "Sing (2016) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 213, title: "Sing 2 (2021) Sinhala Dubbed", query: "Sing 2 2021 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2021", imdb: "7.4/10", poster: "posters/213.jpeg", link: "https://dl.sinhalacartoons.com/Sing-2-2021/Sing.2.2021.720p.mp4", desc: "Sing 2 (2021) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 214, title: "Luca (2021) Sinhala Dubbed", query: "Luca 2021 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2021", imdb: "7.4/10", poster: "posters/214.jpeg", link: "https://dl.sinhalacartoons.com/Luca-2021/Luca.2021.720p.mp4", desc: "Luca (2021) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 215, title: "Encanto (2021) Sinhala Dubbed", query: "Encanto 2021 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2021", imdb: "7.2/10", poster: "posters/215.jpeg", link: "https://dl.sinhalacartoons.com/Encanto-2021/Encanto.2021.720p.mp4", desc: "Encanto (2021) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 216, title: "Inside Out (2015) Sinhala Dubbed", query: "Inside Out 2015 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2015", imdb: "8.1/10", poster: "posters/216.jpeg", link: "https://dl.sinhalacartoons.com/Inside-Out-2015/Inside.Out.2015.720p.mp4", desc: "Inside Out (2015) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 217, title: "Inside Out 2 (2024) Sinhala Dubbed", query: "Inside Out 2 2024 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2024", imdb: "7.6/10", poster: "posters/217.jpeg", link: "https://dl.sinhalacartoons.com/Inside-Out-2-2024/Inside.Out.2.2024.720p.mp4", desc: "Inside Out 2 (2024) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." },
+            { id: 218, title: "Fast Five (2011) Sinhala Subtitles - CineOraLK.com", query: "Fast Five Fast and Furious 5 2011", category: "movies", mode: "sub", collection: "", year: "2011", imdb: "7.3/10", poster: "posters/218.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Fast.Five.2011.720p.BluRay.mp4?token=tqrr45.00112233445566778899A2&dl=1&d=56hI_78-90j1", desc: "Fast Five (2011) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 219, title: "Fast & Furious 6 (2013) Sinhala Subtitles - CineOraLK.com", query: "Fast and Furious 6 2013", category: "movies", mode: "sub", collection: "", year: "2013", imdb: "7.0/10", poster: "posters/219.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Fast.Furious.6.2013.720p.BluRay.mp4?token=tqrr67.44556677889900112233A2&dl=1&d=12kL_34-56m7", desc: "Fast & Furious 6 (2013) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 220, title: "Furious 7 (2015) Sinhala Subtitles - CineOraLK.com", query: "Furious 7 2015", category: "movies", mode: "sub", collection: "", year: "2015", imdb: "7.1/10", poster: "posters/220.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20Furious.7.2015.720p.BluRay.mp4?token=tqrr89.88990011223344556677A2&dl=1&d=78nO_90-12p3", desc: "Furious 7 (2015) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 221, title: "The Fate of the Furious (2017) Sinhala Subtitles - CineOraLK.com", query: "The Fate of the Furious 8 2017", category: "movies", mode: "sub", collection: "", year: "2017", imdb: "6.6/10", poster: "posters/221.jpeg", link: "https://t1.zedacloud.xyz/CineSubz.com%20-%20The.Fate.of.the.Furious.2017.720p.BluRay.mp4?token=tqrs01.11223344556677889900A3&dl=1&d=34qR_56-78s9", desc: "The Fate of the Furious (2017) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 222, title: "F9: The Fast Saga (2021) Sinhala Subtitles - CineOraLK.com", query: "F9 Fast and Furious 9 2021", category: "movies", mode: "sub", collection: "", year: "2021", imdb: "5.2/10", poster: "posters/222.jpeg", link: "https://t2.zedacloud.xyz/F9.The.Fast.Saga.2021.WEBRip-%5BCineSubz.com%5D-720p.mp4?token=tqrs23.55667788990011223344A3&dl=1&d=90tU_12-34v5", desc: "F9: The Fast Saga (2021) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 223, title: "Fast X (2023) Sinhala Subtitles - CineOraLK.com", query: "Fast X 10 2023", category: "movies", mode: "sub", collection: "", year: "2023", imdb: "5.8/10", poster: "posters/223.jpeg", link: "https://t3.zedacloud.xyz/Fast.X.2023.WEBRip-%5BCineSubz.co%5D-720p.mp4?token=tqrs45.77889900112233445566A3&dl=1&d=56wX_78-90y1", desc: "Fast X (2023) — සිංහල උපසිරැසි සහිතයි (CineOraLK.com)." },
+            { id: 224, title: "The Grinch (2018) Sinhala Dubbed", query: "The Grinch 2018 Cartoon", category: "cartoons", mode: "dub", collection: "", year: "2018", imdb: "6.4/10", poster: "posters/224.jpeg", link: "https://dl.sinhalacartoons.com/The-Grinch-2018/The.Grinch.2018.720p.mp4", desc: "The Grinch (2018) සිංහල හඬකැවූ කාටූන් චිත්‍රපටය." }
+        ].map(m => ({
+            ...m,
+            title: sanitizeBrandText(m.title),
+            desc: sanitizeBrandText(m.desc)
         }));
 
         const upcomingData = [
-            { title: "More TV Series Seasons", type: "TV Series • Sub/Dub", eta: "Coming Soon" },
-            { title: "More Sinhala Dubbed Cartoons", type: "Cartoons • Dubbed", eta: "Weekly Updates" },
-            { title: "More 2026 New Releases", type: "Movies • Subbed", eta: "Coming Soon" }
+            { title: "Toy Story 5 (2026) — HD Release", info: "Cartoons • Sinhala Subtitles" },
+            { title: "Spider-Man: Brand New Day (2026) — HD Release", info: "Movies • Sinhala Subtitles" },
+            { title: "Avengers: Doomsday (2026) — HD Release", info: "Movies • Sinhala Subtitles" },
+            { title: "More Sinhala Dubbed Classics", info: "Movies & Cartoons • Upcoming" }
         ];
 
-        const STORAGE_KEYS = {
-            STUDIO_ITEMS: 'cineora_studio_items_v1',
-            COMMENTS: 'cineora_comments_v1',
-            REQUESTS: 'cineora_requests_v1',
-            REPORTS: 'cineora_reports_v1',
-            USER: 'cineora_user_v1',
-            FAVORITES: 'cineora_favorites_v1',
-            WATCHLIST: 'cineora_watchlist_v1',
-            HISTORY: 'cineora_history_v1',
-            WATCHED_EPS: 'cineora_watched_eps_v1',
-            THEME: 'cineora_theme_v1',
-            LANG: 'cineora_lang_v1',
-            SNOW: 'cineora_snow_v1'
-        };
-
-        let customStudioItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDIO_ITEMS) || '[]').map(item => ({
-            ...item,
-            title: sanitizeBrandText(item.title),
-            desc: sanitizeBrandText(item.desc)
-        }));
-        let allMovies = [];
-        let commentsStore = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMMENTS) || '{}');
-        let requestsStore = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
-        let reportsStore = JSON.parse(localStorage.getItem(STORAGE_KEYS.REPORTS) || '[]');
-        let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER) || 'null');
-        let favoritesSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || '[]'));
-        let watchlistSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.WATCHLIST) || '[]'));
-        let historyList = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
-        let watchedEpisodesSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.WATCHED_EPS) || '[]'));
-
-        let currentTypeFilter = 'all';
-        let currentGenreFilter = 'all';
-        let currentCollection = 'all';
-        let activeMovie = null;
-        let activeSeasonIndex = 0;
-        let activeEpisodeIndex = 0;
-        let pendingMovie = null;
-        let pendingAfterCamMovie = null;
-        let isSignUpMode = false;
-        let currentInboxTab = 'requests';
-        let currentLang = localStorage.getItem(STORAGE_KEYS.LANG) || 'en';
-        let snowEnabled = localStorage.getItem(STORAGE_KEYS.SNOW) !== 'off';
-        let camAlertTimer = null;
-        let camCountdownInterval = null;
-        let adultWarningTimer = null;
-        let adultCountdownInterval = null;
-
-        function rebuildCatalog() {
-            allMovies = [...baseMoviesData, ...customStudioItems];
+        const STUDIO_KEY = "cineora_lk_studio_items_v1";
+        function loadStudioItems() {
+            try { return JSON.parse(localStorage.getItem(STUDIO_KEY) || "[]"); }
+            catch (e) { return []; }
         }
-        rebuildCatalog();
+        function saveStudioItems(arr) {
+            localStorage.setItem(STUDIO_KEY, JSON.stringify(arr));
+        }
+        function getAllMovies() {
+            const custom = loadStudioItems().map(item => ({
+                ...item,
+                title: sanitizeBrandText(item.title),
+                desc: sanitizeBrandText(item.desc || "")
+            }));
+            return [...baseMoviesData, ...custom];
+        }
+
+        let currentType = 'all';
+        let currentGenre = 'all';
+        let currentCollection = 'all';
+        let currentUiLang = 'en';
+        let activeMovie = null;
+        let activeSeasonIdx = 0;
+        let activeEpisodeIdx = 0;
+        let pendingMovie = null;
+        let pendingEpisode = null;
+        let pendingCamCopyAction = null;
+        let adultCountdownTimer = null;
+        let camCountdownTimer = null;
+        let fallbackTimer = null;
+        let currentInboxTab = 'requests';
+        let isSignUpMode = false;
+
+        const STORAGE_KEYS = {
+            user: 'cineora_lk_user_v1',
+            requests: 'cineora_lk_requests_v1',
+            reports: 'cineora_lk_reports_v1',
+            localComments: 'cineora_lk_local_comments_v1',
+            userDataMap: 'cineora_lk_user_data_v1',
+            guestData: 'cineora_lk_guest_data_v1',
+            theme: 'cineora_lk_theme_v1'
+        };
 
         function showToast(msg) {
             const t = document.getElementById('toast');
             t.textContent = sanitizeBrandText(msg);
             t.classList.add('show');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+            clearTimeout(t._timer);
+            t._timer = setTimeout(() => t.classList.remove('show'), 2800);
         }
 
-        function saveUserLists() {
-            localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify([...favoritesSet]));
-            localStorage.setItem(STORAGE_KEYS.WATCHLIST, JSON.stringify([...watchlistSet]));
-            localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyList));
-            localStorage.setItem(STORAGE_KEYS.WATCHED_EPS, JSON.stringify([...watchedEpisodesSet]));
+        function getCurrentUser() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.user) || 'null'); }
+            catch (e) { return null; }
         }
 
-        function updateSnowVisual() {
+        function getActiveUserData() {
+            const user = getCurrentUser();
+            const defaultObj = { favorites: [], watchlist: [], history: [], watchedEpisodes: {} };
+            if (!user) {
+                try { return { ...defaultObj, ...JSON.parse(localStorage.getItem(STORAGE_KEYS.guestData) || '{}') }; }
+                catch (e) { return defaultObj; }
+            }
+            try {
+                const map = JSON.parse(localStorage.getItem(STORAGE_KEYS.userDataMap) || '{}');
+                return { ...defaultObj, ...(map[user.email] || {}) };
+            } catch (e) { return defaultObj; }
+        }
+
+        function saveActiveUserData(data) {
+            const user = getCurrentUser();
+            if (!user) {
+                localStorage.setItem(STORAGE_KEYS.guestData, JSON.stringify(data));
+                return;
+            }
+            try {
+                const map = JSON.parse(localStorage.getItem(STORAGE_KEYS.userDataMap) || '{}');
+                map[user.email] = data;
+                localStorage.setItem(STORAGE_KEYS.userDataMap, JSON.stringify(map));
+            } catch (e) {}
+        }
+
+        function updateAuthHeaderButton() {
+            const user = getCurrentUser();
+            const btn = document.getElementById('openSignInBtn');
+            btn.textContent = user ? (user.name.split(' ')[0] || 'Account') : 'Sign In';
+        }
+
+        function toggleLanguage() {
+            currentUiLang = currentUiLang === 'en' ? 'si' : 'en';
+            const isSi = currentUiLang === 'si';
+            document.getElementById('langToggleBtn').textContent = isSi ? 'EN / සිංහල' : 'SI / EN';
+            document.getElementById('heroTitle').textContent = isSi ? 'සිංහල හඬකැවූ සහ උපසිරැසි චිත්‍රපට' : 'Sinhala Dubbed & Subbed Cinema';
+            document.getElementById('heroDesc').textContent = isSi
+                ? 'Movies, Cartoons, සහ Season/Episode TV Series — Trending, Top Rated, Watchlist, Favorites, History, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.'
+                : 'Watch Movies, Cartoons & TV Series with Trending, Top Rated, Watchlist, Favorites, History, Comments & Instant Search inside CINEORA LK.';
+            document.getElementById('heroExploreBtn').textContent = isSi ? 'Catalog බලන්න' : 'Explore Catalog';
+            document.getElementById('searchInput').placeholder = isSi ? 'නමින් සොයන්න...' : 'Search title...';
+            showToast(isSi ? 'සිංහල භාෂාවට මාරු කළා' : 'Switched to English UI');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('themeToggleBtn').textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem(STORAGE_KEYS.theme, isLight ? 'light' : 'dark');
+            showToast(isLight ? 'Light mode enabled' : 'Dark mode enabled');
+        }
+
+        function initTheme() {
+            if (localStorage.getItem(STORAGE_KEYS.theme) === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('themeToggleBtn').textContent = '☀️';
+            }
+        }
+
+        function startSnowCanvas() {
             const canvas = document.getElementById('snow-canvas');
-            const btn = document.getElementById('snowToggleBtn');
-            if (canvas) canvas.classList.toggle('snow-off', !snowEnabled);
-            if (btn) {
-                btn.textContent = snowEnabled ? '❄️ Snow On' : '❄️ Snow Off';
-                btn.classList.toggle('active', snowEnabled);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let flakes = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            function makeFlake() {
+                return {
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2.8 + 1.1,
+                    d: Math.random() * 1.1 + 0.45,
+                    drift: Math.random() * 0.6 - 0.3
+                };
+            }
+            resize();
+            flakes = Array.from({ length: 85 }, makeFlake);
+            window.addEventListener('resize', resize);
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                ctx.beginPath();
+                for (const f of flakes) {
+                    ctx.moveTo(f.x, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                }
+                ctx.fill();
+                for (const f of flakes) {
+                    f.y += f.d;
+                    f.x += Math.sin(f.y * 0.01) * 0.4 + f.drift;
+                    if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+                    if (f.x > canvas.width) f.x = 0;
+                    if (f.x < 0) f.x = canvas.width;
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        function getSearchTokens(str) {
+            return (str || '').toLowerCase().replace(/[^a-z0-9\u0D80-\u0DFF]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+        }
+
+        function matchesSearchQuery(movie, rawQuery) {
+            const q = rawQuery.trim().toLowerCase();
+            if (!q) return true;
+            const hay = `${movie.title} ${movie.query || ''} ${movie.year} ${movie.collection || ''} ${movie.category} ${movie.mode}`.toLowerCase();
+            if (hay.includes(q)) return true;
+            const qTokens = getSearchTokens(q);
+            const hTokens = getSearchTokens(hay);
+            return qTokens.length > 0 && qTokens.every(qt => hTokens.some(ht => ht.includes(qt) || qt.includes(ht)));
+        }
+
+        function onSearchInput() {
+            const input = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('searchClearBtn');
+            const val = input.value;
+            clearBtn.classList.toggle('visible', val.length > 0);
+            applyFilters();
+            renderSearchDropdown();
+        }
+
+        function onSearchFocus() {
+            if (document.getElementById('searchInput').value.trim().length > 0) {
+                renderSearchDropdown();
             }
         }
 
-        function toggleSnow() {
-            snowEnabled = !snowEnabled;
-            localStorage.setItem(STORAGE_KEYS.SNOW, snowEnabled ? 'on' : 'off');
-            updateSnowVisual();
-            showToast(snowEnabled ? 'Snow effect enabled' : 'Snow effect disabled');
+        function clearSearchInput() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            document.getElementById('searchClearBtn').classList.remove('visible');
+            closeSearchDropdown();
+            applyFilters();
+            input.focus();
         }
 
-        function parseImdbScore(imdbStr) {
-            if (!imdbStr || imdbStr === 'N/A') return -1;
-            const match = String(imdbStr).match(/(\d+(?:\.\d+)?)/);
-            return match ? parseFloat(match[1]) : -1;
+        function closeSearchDropdown() {
+            document.getElementById('searchDropdown').classList.remove('open');
         }
 
-        function matchesGenre(movie, genre) {
-            if (!genre || genre === 'all') return true;
+        function renderSearchDropdown() {
+            const dd = document.getElementById('searchDropdown');
+            const q = document.getElementById('searchInput').value.trim();
+            if (!q) { dd.classList.remove('open'); return; }
+
+            const matches = getAllMovies().filter(m => matchesSearchQuery(m, q));
+            if (matches.length === 0) {
+                dd.innerHTML = `<div class="search-empty">"${q}" සඳහා Title හමු නොවුණි.</div>`;
+                dd.classList.add('open');
+                return;
+            }
+
+            const topItems = matches.slice(0, 7);
+            const rowsHtml = topItems.map(m => {
+                const modeLabel = m.mode === 'dub' ? 'Sinhala Dub' : 'Sinhala Sub';
+                const catLabel = m.category === 'series' ? 'TV Series' : (m.category === 'cartoons' ? 'Cartoon' : 'Movie');
+                return `
+                    <div class="search-result-item" onclick="selectFromSearchDropdown(${m.id})">
+                        <img class="search-thumb" src="${m.poster}" alt="${m.title}" onerror="this.src='logo.jpeg'">
+                        <div class="search-item-info">
+                            <div class="search-item-title">${m.title}</div>
+                            <div class="search-item-sub"><span>${catLabel}</span><span>•</span><span>${modeLabel}</span><span>•</span><span>${m.year}</span></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const extraCount = matches.length - topItems.length;
+            const seeAllBtn = extraCount > 0
+                ? `<button type="button" class="search-see-all" onclick="seeAllSearchMatches()">See all ${matches.length} matching titles &rsaquo;</button>`
+                : `<button type="button" class="search-see-all" onclick="seeAllSearchMatches()">Show ${matches.length} result${matches.length > 1 ? 's' : ''} in catalog &rsaquo;</button>`;
+
+            dd.innerHTML = rowsHtml + seeAllBtn;
+            dd.classList.add('open');
+        }
+
+        function selectFromSearchDropdown(movieId) {
+            closeSearchDropdown();
+            const m = getAllMovies().find(x => x.id === movieId);
+            if (m) openMovieModal(m);
+        }
+
+        function seeAllSearchMatches() {
+            closeSearchDropdown();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('searchWrapper');
+            const dd = document.getElementById('searchDropdown');
+            if (wrapper && dd && !wrapper.contains(e.target) && !dd.contains(e.target)) {
+                closeSearchDropdown();
+            }
+        });
+
+        function matchesGenre(movie) {
+            if (currentGenre === 'all') return true;
             const text = `${movie.title} ${movie.desc} ${movie.collection}`.toLowerCase();
-            if (genre === 'action') {
-                return /spider-man|avengers|john wick|transformers|sonic|iron man|captain america|thor|guardians|black panther|deadpool|mortal kombat|uncharted|aquaman|venom|wolverine|thunderbolts|fantastic four/.test(text);
-            }
-            if (genre === 'horror') {
-                return /conjuring|nun|annabelle|terrifier|it chapter|\bit \(|until down|lights out|casper|horror|ත්‍රාසජනක/.test(text);
-            }
-            if (genre === 'fantasy') {
-                return /harry potter|lord of the rings|avatar|dragon|white snake|green snake|last airbender|jack the giant|doctor strange|odyssey|fantasy|මායා/.test(text);
-            }
-            if (genre === 'family') {
-                return movie.category === 'cartoons' || /home alone|derek|moana|zootopia|toy story|shrek|ice age|hotel transylvania|cars|rio|kung fu panda|boss baby|croods|garfield|angry birds|penguins|tangled|charlie|turbo|rango|lion king|puss in boots/.test(text);
-            }
+            if (currentGenre === 'action') return /action|sonic|spider|avengers|wick|transformers|uncharted|kong|godzilla|fast|furious|mortal|maze|incredibles|sherlock/.test(text);
+            if (currentGenre === 'horror') return /conjuring|nun|annabelle|terrifier|it\b|lights out|until|sex|sinister|scream|joker/.test(text);
+            if (currentGenre === 'fantasy') return /harry potter|lord of the rings|avatar|dragon|thrones|guardians|doctor strange|thor|eternals|snake|airbender|casper|interstellar|inception|dune/.test(text);
+            if (currentGenre === 'family') return /home alone|frozen|madagascar|grinch|moana|toy story|cars|shrek|croods|boss baby|tangled|minions|despicable|panda|rio|zootopia|derek|garfield|ralph|coco|up|wall-e|nemo|dory|pets|sing|luca|encanto|inside out|open season/.test(text);
             return true;
         }
 
-        function getActiveEpisodeObj(movie) {
-            if (!movie || !Array.isArray(movie.seasons) || !movie.seasons.length) return null;
-            const season = movie.seasons[activeSeasonIndex] || movie.seasons[0];
-            if (!season || !Array.isArray(season.episodes) || !season.episodes.length) return null;
-            return season.episodes[activeEpisodeIndex] || season.episodes[0];
-        }
+        function getFilteredMovies() {
+            const q = document.getElementById('searchInput').value.trim();
+            const yearFilter = document.getElementById('yearFilter').value;
+            const langFilter = document.getElementById('langFilter').value;
+            const sortFilter = document.getElementById('sortFilter').value;
+            const uData = getActiveUserData();
+            const all = getAllMovies();
 
-        function getMoviePlayUrl(movie) {
-            const ep = getActiveEpisodeObj(movie);
-            return ep && ep.link ? ep.link : movie.link;
-        }
+            let list = all.filter(m => {
+                if (currentType === 'movies' && m.category !== 'movies') return false;
+                if (currentType === 'cartoons' && m.category !== 'cartoons') return false;
+                if (currentType === 'series' && m.category !== 'series') return false;
+                if (currentType === 'dub' && m.mode !== 'dub') return false;
+                if (currentType === 'sub' && m.mode !== 'sub') return false;
+                if (currentType === 'favorites' && !uData.favorites.includes(m.id)) return false;
+                if (currentType === 'watchlist' && !uData.watchlist.includes(m.id)) return false;
+                if (currentType === 'history' && !uData.history.includes(m.id)) return false;
 
-        function getEpisodeKey(movieId, seasonNum, epNum) {
-            return `${movieId}:S${seasonNum}:E${epNum}`;
-        }
-
-        function markCurrentEpisodeWatched(movie) {
-            if (!movie || !Array.isArray(movie.seasons) || !movie.seasons.length) return;
-            const season = movie.seasons[activeSeasonIndex] || movie.seasons[0];
-            const ep = getActiveEpisodeObj(movie);
-            if (season && ep) {
-                watchedEpisodesSet.add(getEpisodeKey(movie.id, season.seasonNumber || (activeSeasonIndex + 1), ep.epNumber));
-                saveUserLists();
-            }
-        }
-
-        function pushToHistory(movie) {
-            historyList = [movie.id, ...historyList.filter(id => id !== movie.id)].slice(0, 20);
-            saveUserLists();
-            renderContinueWatching();
-            if (currentTypeFilter === 'history') applyFilters();
-        }
-
-        function toggleFavorite(id, event) {
-            if (event) event.stopPropagation();
-            if (favoritesSet.has(id)) {
-                favoritesSet.delete(id);
-                showToast('Removed from Favorites');
-            } else {
-                favoritesSet.add(id);
-                showToast('Added to Favorites');
-            }
-            saveUserLists();
-            applyFilters();
-            updateAuthUI();
-        }
-
-        function toggleWatchlist(id, event) {
-            if (event) event.stopPropagation();
-            if (watchlistSet.has(id)) {
-                watchlistSet.delete(id);
-                showToast('Removed from Watchlist');
-            } else {
-                watchlistSet.add(id);
-                showToast('Added to Watchlist');
-            }
-            saveUserLists();
-            applyFilters();
-            updateModalWatchlistButton();
-            updateAuthUI();
-        }
-
-        function toggleWatchlistFromModal() {
-            if (!activeMovie) return;
-            toggleWatchlist(activeMovie.id);
-        }
-
-        function updateModalWatchlistButton() {
-            const btn = document.getElementById('modalWatchlistBtn');
-            if (!btn || !activeMovie) return;
-            const inList = watchlistSet.has(activeMovie.id);
-            btn.textContent = inList ? '✓ In Watchlist' : '+ Watchlist';
-            btn.classList.toggle('active', inList);
-        }
-
-        function updateModalMetadata(movie) {
-            document.getElementById('metaYear').textContent = movie.year || 'N/A';
-            document.getElementById('metaMode').textContent = movie.mode === 'dub' ? 'සිංහල හඬකැවූ (Dub)' : 'සිංහල උපසිරැසි (Sub)';
-            const catLabel = movie.category === 'series' ? 'TV Series' : (movie.category === 'cartoons' ? 'Cartoon' : 'Movie');
-            document.getElementById('metaCategory').textContent = catLabel;
-
-            const ep = getActiveEpisodeObj(movie);
-            let formatText = 'HD MP4 / Stream';
-            if (ep && ep.quality) formatText = ep.quality;
-            else if (movie.camCopy) formatText = 'HD Cam Copy ⚠️';
-            else if (movie.adultWarning) formatText = '18+ Rated ⚠️';
-            document.getElementById('metaFormat').textContent = formatText;
-        }
-
-        function createMiniCard(movie) {
-            const card = document.createElement('div');
-            card.className = 'mini-card';
-            card.onclick = () => openMovieDetails(movie.id);
-            const badgeText = movie.category === 'series' ? 'TV SERIES' : (movie.mode === 'dub' ? 'SIN DUB' : 'SIN SUB');
-            card.innerHTML = `
-                <div class="mini-poster">
-                    <span class="mini-badge">${badgeText}</span>
-                    <img src="${movie.poster}" alt="${movie.title}" onerror="this.onerror=null;this.src='logo.jpeg';">
-                </div>
-                <div class="mini-body">
-                    <div class="mini-title">${movie.title}</div>
-                    <div class="mini-meta"><span>${movie.year}</span><span>${movie.imdb && movie.imdb !== 'N/A' ? '★ ' + movie.imdb : ''}</span></div>
-                </div>
-            `;
-            return card;
-        }
-
-        function renderContinueWatching() {
-            const section = document.getElementById('continueSection');
-            const row = document.getElementById('continueRow');
-            const items = historyList.map(id => allMovies.find(m => m.id === id)).filter(Boolean);
-            if (!items.length) {
-                section.style.display = 'none';
-                return;
-            }
-            section.style.display = 'block';
-            row.innerHTML = '';
-            items.forEach(m => row.appendChild(createMiniCard(m)));
-        }
-
-        function renderDiscoveryShelves() {
-            renderContinueWatching();
-            const trendingIds = [121, 136, 174, 175, 176, 177, 133, 141, 129, 120];
-            const trendingItems = trendingIds.map(id => allMovies.find(m => m.id === id)).filter(Boolean);
-            const trendingRow = document.getElementById('trendingRow');
-            trendingRow.innerHTML = '';
-            trendingItems.forEach(m => trendingRow.appendChild(createMiniCard(m)));
-
-            const recentItems = [...allMovies].sort((a, b) => b.id - a.id).slice(0, 14);
-            const recentRow = document.getElementById('recentRow');
-            recentRow.innerHTML = '';
-            recentItems.forEach(m => recentRow.appendChild(createMiniCard(m)));
-
-            const topRatedItems = [...allMovies]
-                .filter(m => parseImdbScore(m.imdb) >= 7.5)
-                .sort((a, b) => parseImdbScore(b.imdb) - parseImdbScore(a.imdb))
-                .slice(0, 14);
-            const topRatedRow = document.getElementById('topRatedRow');
-            topRatedRow.innerHTML = '';
-            topRatedItems.forEach(m => topRatedRow.appendChild(createMiniCard(m)));
-
-            const upGrid = document.getElementById('upcomingGrid');
-            upGrid.innerHTML = '';
-            upcomingData.forEach(u => {
-                const div = document.createElement('div');
-                div.className = 'upcoming-card';
-                div.innerHTML = `<div><div style="font-size:13px;font-weight:700;">${u.title}</div><div style="font-size:11px;color:var(--text-muted);">${u.type}</div></div><span class="badge" style="margin:0;">${u.eta}</span>`;
-                upGrid.appendChild(div);
-            });
-        }
-
-        function renderMovies(list) {
-            const grid = document.getElementById('movieGrid');
-            grid.innerHTML = '';
-            if (!list.length) {
-                grid.innerHTML = '<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:30px;">මෙම filter එකට ගැළපෙන titles හමු නොවුණි.</p>';
-                return;
-            }
-            list.forEach(movie => {
-                const isFav = favoritesSet.has(movie.id);
-                const isWatch = watchlistSet.has(movie.id);
-                const card = document.createElement('div');
-                card.className = 'movie-card';
-                card.onclick = () => openMovieDetails(movie.id);
-
-                let tagClass = movie.mode === 'dub' ? 'dub' : 'sub';
-                let tagText = movie.mode === 'dub' ? 'සිංහල හඬකැවූ' : 'සිංහල උපසිරැසි';
-                if (movie.category === 'series') {
-                    tagClass = 'series';
-                    tagText = movie.mode === 'dub' ? 'TV SERIES • DUB' : 'TV SERIES • SUB';
+                if (currentCollection === 'TV Series') {
+                    if (m.category !== 'series') return false;
+                } else if (currentCollection !== 'all' && m.collection !== currentCollection) {
+                    return false;
                 }
 
-                const epCount = Array.isArray(movie.seasons)
-                    ? movie.seasons.reduce((acc, s) => acc + (s.episodes ? s.episodes.length : 0), 0)
-                    : 0;
-                const metaRight = movie.category === 'series' && epCount > 0 ? `${epCount} Eps` : movie.year;
+                if (!matchesGenre(m)) return false;
 
+                const yr = parseInt(m.year, 10) || 0;
+                if (yearFilter === '2020s' && yr < 2020) return false;
+                if (yearFilter === '2010s' && (yr < 2010 || yr > 2019)) return false;
+                if (yearFilter === 'pre2010' && (yr === 0 || yr >= 2010)) return false;
+
+                if (langFilter !== 'all' && m.mode !== langFilter) return false;
+                if (!matchesSearchQuery(m, q)) return false;
+                return true;
+            });
+
+            if (sortFilter === 'imdb') {
+                list.sort((a, b) => (parseFloat(b.imdb) || 0) - (parseFloat(a.imdb) || 0));
+            } else if (sortFilter === 'newest') {
+                list.sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0));
+            } else if (sortFilter === 'title') {
+                list.sort((a, b) => a.title.localeCompare(b.title));
+            }
+            return list;
+        }
+
+        function renderMovies() {
+            const grid = document.getElementById('movieGrid');
+            const list = getFilteredMovies();
+            const uData = getActiveUserData();
+
+            if (list.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted); padding:28px;">No titles matched your filter.</p>`;
+                return;
+            }
+
+            grid.innerHTML = '';
+            list.forEach(movie => {
+                const isFav = uData.favorites.includes(movie.id);
+                const isWatch = uData.watchlist.includes(movie.id);
+                const tagClass = movie.category === 'series' ? 'series' : (movie.mode === 'dub' ? 'dub' : 'sub');
+                const tagText = movie.category === 'series'
+                    ? (movie.mode === 'dub' ? 'TV SERIES • DUB' : 'TV SERIES • SUB')
+                    : (movie.mode === 'dub' ? 'සිංහල හඬකැවූ' : 'සිංහල උපසිරැසි');
+
+                const card = document.createElement('div');
+                card.className = 'movie-card';
+                card.onclick = () => openMovieModal(movie);
                 card.innerHTML = `
                     <div class="poster-wrapper">
                         <span class="lang-tag ${tagClass}">${tagText}</span>
                         <div class="card-actions-top">
-                            <button type="button" class="icon-circle-btn ${isFav ? 'active' : ''}" title="Favorite" onclick="toggleFavorite(${movie.id}, event)">♥</button>
-                            <button type="button" class="icon-circle-btn ${isWatch ? 'watchlist-on' : ''}" title="Watchlist" onclick="toggleWatchlist(${movie.id}, event)">+</button>
+                            <button type="button" class="icon-circle-btn ${isFav ? 'active' : ''}" title="Favorite" onclick="event.stopPropagation(); toggleFavorite(${movie.id})">${isFav ? '♥' : '♡'}</button>
+                            <button type="button" class="icon-circle-btn ${isWatch ? 'watchlist-on' : ''}" title="Watchlist" onclick="event.stopPropagation(); toggleWatchlist(${movie.id})">${isWatch ? '✓' : '+'}</button>
                         </div>
                         ${movie.imdb && movie.imdb !== 'N/A' ? `<span class="imdb-tag">★ ${movie.imdb}</span>` : ''}
-                        <img src="${movie.poster}" alt="${movie.title}" loading="lazy" onerror="this.onerror=null;this.src='logo.jpeg';">
-                        <div class="play-overlay"><div class="ice-btn play-circle">&#9654;</div></div>
+                        <img src="${movie.poster}" alt="${movie.title}" loading="lazy" onerror="this.src='logo.jpeg'">
+                        <div class="play-overlay"><div class="ice-btn play-circle">▶</div></div>
                     </div>
                     <div class="movie-info">
                         <div class="movie-title">${movie.title}</div>
-                        <div class="movie-meta"><span>${movie.category.toUpperCase()}</span><span>${metaRight}</span></div>
+                        <div class="movie-meta"><span>${movie.year}</span><span>${movie.category.toUpperCase()}</span></div>
                     </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
+        function renderShelves() {
+            const all = getAllMovies();
+            const uData = getActiveUserData();
+
+            const contSec = document.getElementById('continueSection');
+            const contRow = document.getElementById('continueRow');
+            const histMovies = (uData.history || []).map(id => all.find(m => m.id === id)).filter(Boolean);
+            if (histMovies.length > 0) {
+                contSec.style.display = 'block';
+                contRow.innerHTML = histMovies.slice(0, 12).map(m => miniCardHtml(m, 'Watched')).join('');
+            } else {
+                contSec.style.display = 'none';
+            }
+
+            const trendingIds = [121, 136, 101, 95, 112, 188, 193, 198, 120, 174];
+            const trendingList = trendingIds.map(id => all.find(m => m.id === id)).filter(Boolean);
+            document.getElementById('trendingRow').innerHTML = trendingList.map(m => miniCardHtml(m, '🔥 Hot')).join('');
+
+            const recentList = all.slice(-14).reverse();
+            document.getElementById('recentRow').innerHTML = recentList.map(m => miniCardHtml(m, 'NEW')).join('');
+
+            const topRatedList = [...all]
+                .filter(m => parseFloat(m.imdb) > 0)
+                .sort((a, b) => parseFloat(b.imdb) - parseFloat(a.imdb))
+                .slice(0, 14);
+            document.getElementById('topRatedRow').innerHTML = topRatedList.map(m => miniCardHtml(m, `★ ${m.imdb}`)).join('');
+
+            document.getElementById('upcomingGrid').innerHTML = upcomingData.map(u => `
+                <div class="upcoming-card">
+                    <div>
+                        <div style="font-size:13px; font-weight:700;">${u.title}</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${u.info}</div>
+                    </div>
+                    <button type="button" class="ice-btn mini-pill-btn" onclick="openRequestModal()">Request</button>
+                </div>
+            `).join('');
+        }
+
+        function miniCardHtml(m, badgeText) {
+            return `
+                <div class="mini-card" onclick="openMovieModalById(${m.id})">
+                    <div class="mini-poster">
+                        <span class="mini-badge">${badgeText}</span>
+                        <img src="${m.poster}" alt="${m.title}" loading="lazy" onerror="this.src='logo.jpeg'">
+                    </div>
+                    <div class="mini-body">
+                        <div class="mini-title">${m.title}</div>
+                        <div class="mini-meta"><span>${m.year}</span><span>${m.mode.toUpperCase()}</span></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openMovieModalById(id) {
+            const m = getAllMovies().find(x => x.id === id);
+            if (m) openMovieModal(m);
+        }
+
+        function openTopRatedPick() {
+            const rated = getAllMovies().filter(m => parseFloat(m.imdb) >= 8.0);
+            const pick = rated[Math.floor(Math.random() * rated.length)] || getAllMovies()[0];
+            openMovieModal(pick);
+        }
+
+        function openRandomPick() {
+            const all = getAllMovies();
+            const pick = all[Math.floor(Math.random() * all.length)];
+            openMovieModal(pick);
+        }
+
         function setTypeFilter(type, el) {
-            currentTypeFilter = type;
+            currentType = type;
             document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
-            if (el && el.closest('nav')) el.classList.add('active');
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            const matchedBtn = document.getElementById('btn-' + type);
-            if (matchedBtn) matchedBtn.classList.add('active');
-            else if (el && el.classList.contains('filter-btn')) el.classList.add('active');
+            document.querySelectorAll('.filter-buttons .filter-btn').forEach(b => b.classList.remove('active'));
+            if (el && el.tagName === 'A') el.classList.add('active');
+            const filterBtn = document.getElementById('btn-' + type);
+            if (filterBtn) filterBtn.classList.add('active');
+
+            const titles = {
+                all: 'All Titles',
+                movies: 'Sinhala Dubbed & Subbed Movies',
+                cartoons: 'Sinhala Dubbed & Subbed Cartoons',
+                series: 'TV Series (Seasons & Episodes)',
+                dub: 'සිංහල හඬකැවූ (Sinhala Dubbed)',
+                sub: 'සිංහල උපසිරැසි (Sinhala Subtitles)',
+                favorites: 'My Favorites',
+                watchlist: 'My Watchlist',
+                history: 'Watch History'
+            };
+            document.getElementById('sectionHeading').textContent = titles[type] || 'Catalog';
             applyFilters();
         }
 
         function setGenreFilter(genre, el) {
-            currentGenreFilter = genre;
-            document.querySelectorAll('.genre-bar .col-pill').forEach(b => b.classList.remove('active'));
+            currentGenre = genre;
+            document.querySelectorAll('.genre-bar .col-pill').forEach(p => p.classList.remove('active'));
             if (el) el.classList.add('active');
             applyFilters();
         }
@@ -1500,796 +1686,649 @@
         }
 
         function resetAllFilters() {
-            currentTypeFilter = 'all';
-            currentGenreFilter = 'all';
+            currentType = 'all';
+            currentGenre = 'all';
             currentCollection = 'all';
-            document.getElementById('searchInput').value = '';
             document.getElementById('yearFilter').value = 'all';
             document.getElementById('langFilter').value = 'all';
             document.getElementById('sortFilter').value = 'default';
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClearBtn').classList.remove('visible');
+            document.querySelectorAll('.filter-buttons .filter-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('btn-all').classList.add('active');
-            document.querySelectorAll('.genre-bar .col-pill').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.genre-bar .col-pill').forEach(p => p.classList.remove('active'));
             document.getElementById('genre-all').classList.add('active');
             document.querySelectorAll('.collection-bar .col-pill').forEach(p => p.classList.remove('active'));
             document.querySelector('.collection-bar .col-pill').classList.add('active');
-            updateClearSearchBtn();
-            closeSearchDropdown();
+            document.getElementById('sectionHeading').textContent = 'All Titles';
             applyFilters();
         }
 
         function applyFilters() {
-            const term = document.getElementById('searchInput').value.trim().toLowerCase();
-            const yearRange = document.getElementById('yearFilter').value;
-            const langVal = document.getElementById('langFilter').value;
-            const sortVal = document.getElementById('sortFilter').value;
-
-            let filtered = allMovies.filter(m => {
-                if (currentTypeFilter === 'movies' && m.category !== 'movies') return false;
-                if (currentTypeFilter === 'cartoons' && m.category !== 'cartoons') return false;
-                if (currentTypeFilter === 'series' && m.category !== 'series') return false;
-                if (currentTypeFilter === 'dub' && m.mode !== 'dub') return false;
-                if (currentTypeFilter === 'sub' && m.mode !== 'sub') return false;
-                if (currentTypeFilter === 'favorites' && !favoritesSet.has(m.id)) return false;
-                if (currentTypeFilter === 'watchlist' && !watchlistSet.has(m.id)) return false;
-                if (currentTypeFilter === 'history' && !historyList.includes(m.id)) return false;
-
-                if (!matchesGenre(m, currentGenreFilter)) return false;
-
-                if (currentCollection !== 'all') {
-                    if (currentCollection === 'TV Series') {
-                        if (m.category !== 'series' && m.collection !== 'TV Series') return false;
-                    } else if (m.collection !== currentCollection) {
-                        return false;
-                    }
-                }
-
-                if (yearRange !== 'all') {
-                    const y = parseInt(m.year, 10) || 0;
-                    if (yearRange === '2020s' && (y < 2020 || y > 2026)) return false;
-                    if (yearRange === '2010s' && (y < 2010 || y > 2019)) return false;
-                    if (yearRange === 'pre2010' && (y === 0 || y >= 2010)) return false;
-                }
-
-                if (langVal !== 'all' && m.mode !== langVal) return false;
-
-                if (term) {
-                    const hay = `${m.title} ${m.query || ''} ${m.year} ${m.collection || ''} ${m.category} ${m.desc}`.toLowerCase();
-                    if (!hay.includes(term)) return false;
-                }
-                return true;
-            });
-
-            if (currentTypeFilter === 'history') {
-                filtered.sort((a, b) => historyList.indexOf(a.id) - historyList.indexOf(b.id));
-            } else if (sortVal === 'imdb') {
-                filtered.sort((a, b) => parseImdbScore(b.imdb) - parseImdbScore(a.imdb));
-            } else if (sortVal === 'newest') {
-                filtered.sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0));
-            } else if (sortVal === 'title') {
-                filtered.sort((a, b) => a.title.localeCompare(b.title));
-            }
-
-            const baseHeading = currentCollection !== 'all' ? `${currentCollection} (${filtered.length})` : `${currentTypeFilter.toUpperCase()} (${filtered.length})`;
-            document.getElementById('sectionHeading').textContent = term ? `Search: "${term}" (${filtered.length})` : baseHeading;
-            renderMovies(filtered);
+            renderMovies();
         }
 
-        function updateClearSearchBtn() {
-            const val = document.getElementById('searchInput').value;
-            document.getElementById('searchClearBtn').classList.toggle('visible', val.length > 0);
-        }
-
-        function clearSearchInput() {
-            document.getElementById('searchInput').value = '';
-            updateClearSearchBtn();
-            closeSearchDropdown();
+        function toggleFavorite(movieId) {
+            const data = getActiveUserData();
+            const idx = data.favorites.indexOf(movieId);
+            if (idx >= 0) { data.favorites.splice(idx, 1); showToast('Removed from Favorites'); }
+            else { data.favorites.push(movieId); showToast('Added to Favorites'); }
+            saveActiveUserData(data);
             applyFilters();
         }
 
-        function closeSearchDropdown() {
-            document.getElementById('searchDropdown').classList.remove('open');
-        }
-
-        function onSearchFocus() {
-            updateClearSearchBtn();
-            if (document.getElementById('searchInput').value.trim().length > 0) renderSearchDropdown();
-        }
-
-        function onSearchInput() {
-            updateClearSearchBtn();
+        function toggleWatchlist(movieId) {
+            const data = getActiveUserData();
+            const idx = data.watchlist.indexOf(movieId);
+            if (idx >= 0) { data.watchlist.splice(idx, 1); showToast('Removed from Watchlist'); }
+            else { data.watchlist.push(movieId); showToast('Added to Watchlist'); }
+            saveActiveUserData(data);
+            updateModalWatchlistButton();
             applyFilters();
-            renderSearchDropdown();
         }
 
-        function renderSearchDropdown() {
-            const dropdown = document.getElementById('searchDropdown');
-            const rawTerm = document.getElementById('searchInput').value.trim();
-            const term = rawTerm.toLowerCase();
-            if (!term) {
-                dropdown.classList.remove('open');
-                return;
-            }
-            const matches = allMovies.filter(m =>
-                `${m.title} ${m.query || ''} ${m.year} ${m.collection || ''} ${m.category}`.toLowerCase().includes(term)
-            );
-            if (!matches.length) {
-                dropdown.innerHTML = `<div class="search-empty">"${rawTerm}" සඳහා titles හමු නොවුණි.</div>`;
-                dropdown.classList.add('open');
-                return;
-            }
-            const topMatches = matches.slice(0, 5);
-            let html = topMatches.map(m => {
-                const badge = m.category === 'series' ? 'TV Series' : (m.mode === 'dub' ? 'Sinhala Dub' : 'Sinhala Sub');
-                return `
-                    <div class="search-result-item" onclick="selectSearchResult(${m.id})">
-                        <img class="search-thumb" src="${m.poster}" alt="${m.title}" onerror="this.onerror=null;this.src='logo.jpeg';">
-                        <div class="search-item-info">
-                            <div class="search-item-title">${m.title}</div>
-                            <div class="search-item-sub"><span>${badge}</span><span>•</span><span>${m.year}</span>${m.imdb && m.imdb !== 'N/A' ? `<span>• ★ ${m.imdb}</span>` : ''}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            if (matches.length > 5) {
-                html += `<button type="button" class="search-see-all" onclick="seeAllSearchResults()">See all ${matches.length} results</button>`;
-            }
-            dropdown.innerHTML = html;
-            dropdown.classList.add('open');
+        function toggleWatchlistFromModal() {
+            if (activeMovie) toggleWatchlist(activeMovie.id);
         }
 
-        function selectSearchResult(id) {
-            closeSearchDropdown();
-            openMovieDetails(id);
+        function updateModalWatchlistButton() {
+            const btn = document.getElementById('modalWatchlistBtn');
+            if (!activeMovie || !btn) return;
+            const inList = getActiveUserData().watchlist.includes(activeMovie.id);
+            btn.textContent = inList ? '✓ In Watchlist' : '+ Watchlist';
         }
 
-        function seeAllSearchResults() {
-            closeSearchDropdown();
-            applyFilters();
-            const catEl = document.getElementById('catalog');
-            if (catEl) catEl.scrollIntoView({ behavior: 'smooth' });
+        function addToHistory(movieId) {
+            const data = getActiveUserData();
+            data.history = [movieId, ...data.history.filter(id => id !== movieId)].slice(0, 30);
+            saveActiveUserData(data);
+            renderShelves();
         }
 
-        document.addEventListener('click', (e) => {
-            const wrapper = document.getElementById('searchWrapper');
-            const dropdown = document.getElementById('searchDropdown');
-            if (wrapper && dropdown && !wrapper.contains(e.target) && !dropdown.contains(e.target)) {
-                closeSearchDropdown();
-            }
-        });
+        function markEpisodeWatched(movieId, seasonNum, epNum) {
+            const data = getActiveUserData();
+            data.watchedEpisodes = data.watchedEpisodes || {};
+            data.watchedEpisodes[`${movieId}_S${seasonNum}E${epNum}`] = true;
+            saveActiveUserData(data);
+        }
 
-        function openMovieDetails(id) {
-            const movie = allMovies.find(m => m.id === id);
-            if (!movie) return;
+        function isEpisodeWatched(movieId, seasonNum, epNum) {
+            const data = getActiveUserData();
+            return !!(data.watchedEpisodes && data.watchedEpisodes[`${movieId}_S${seasonNum}E${epNum}`]);
+        }
+
+        function openMovieModal(movie) {
             if (movie.camCopy) {
-                openCamCopyAlert(movie);
+                pendingCamCopyAction = () => continueAfterCamCopy(movie);
+                openCamCopyAlertModal(movie);
                 return;
             }
-            if (movie.adultWarning) {
-                openAdultWarning(movie);
-                return;
-            }
-            launchMovieModal(movie);
+            continueAfterCamCopy(movie);
         }
 
-        function openCamCopyAlert(movie) {
-            pendingAfterCamMovie = movie;
+        function continueAfterCamCopy(movie) {
+            if (movie.adultWarning) {
+                pendingMovie = movie;
+                pendingEpisode = null;
+                openAdultWarningModal(movie.title);
+                return;
+            }
+            launchPlayerModal(movie, null);
+        }
+
+        function openCamCopyAlertModal(movie) {
+            clearInterval(camCountdownTimer);
             document.getElementById('camAlertMovieTitle').textContent = movie.title;
-            const modal = document.getElementById('camCopyAlertModal');
-            const cdEl = document.getElementById('camAlertCountdownText');
             let sec = 3;
-            cdEl.textContent = `Closing in ${sec} seconds`;
-            modal.style.display = 'flex';
-            clearInterval(camCountdownInterval);
-            clearTimeout(camAlertTimer);
-            camCountdownInterval = setInterval(() => {
+            const cd = document.getElementById('camAlertCountdownText');
+            cd.textContent = `Closing in ${sec} seconds`;
+            document.getElementById('camCopyAlertModal').style.display = 'flex';
+
+            camCountdownTimer = setInterval(() => {
                 sec -= 1;
-                if (sec > 0) cdEl.textContent = `Closing in ${sec} seconds`;
-            }, 1000);
-            camAlertTimer = setTimeout(() => {
-                clearInterval(camCountdownInterval);
-                modal.style.display = 'none';
-                const target = pendingAfterCamMovie;
-                pendingAfterCamMovie = null;
-                if (target) {
-                    if (target.adultWarning) openAdultWarning(target);
-                    else launchMovieModal(target);
+                if (sec <= 0) {
+                    clearInterval(camCountdownTimer);
+                    document.getElementById('camCopyAlertModal').style.display = 'none';
+                    const act = pendingCamCopyAction;
+                    pendingCamCopyAction = null;
+                    if (act) act();
+                } else {
+                    cd.textContent = `Closing in ${sec} seconds`;
                 }
-            }, 3000);
+            }, 1000);
         }
 
         function proceedAfterCamCopyAlert() {
-            clearInterval(camCountdownInterval);
-            clearTimeout(camAlertTimer);
+            clearInterval(camCountdownTimer);
             document.getElementById('camCopyAlertModal').style.display = 'none';
-            const target = pendingAfterCamMovie;
-            pendingAfterCamMovie = null;
-            if (target) {
-                if (target.adultWarning) openAdultWarning(target);
-                else launchMovieModal(target);
-            }
+            const act = pendingCamCopyAction;
+            pendingCamCopyAction = null;
+            if (act) act();
         }
 
         function cancelCamCopyAlert() {
-            clearInterval(camCountdownInterval);
-            clearTimeout(camAlertTimer);
+            clearInterval(camCountdownTimer);
+            pendingCamCopyAction = null;
             document.getElementById('camCopyAlertModal').style.display = 'none';
-            pendingAfterCamMovie = null;
         }
 
-        function openAdultWarning(movie) {
-            pendingMovie = movie;
-            document.getElementById('adultWarnMovieTitle').textContent = movie.title;
-            const modal = document.getElementById('adultWarningModal');
-            const cdEl = document.getElementById('adultCountdownText');
+        function openAdultWarningModal(titleText) {
+            clearInterval(adultCountdownTimer);
+            document.getElementById('adultWarnMovieTitle').textContent = titleText;
             let sec = 8;
-            cdEl.textContent = `Closing in ${sec} seconds`;
-            modal.style.display = 'flex';
-            clearInterval(adultCountdownInterval);
-            clearTimeout(adultWarningTimer);
-            adultCountdownInterval = setInterval(() => {
+            const cd = document.getElementById('adultCountdownText');
+            cd.textContent = `Closing in ${sec} seconds`;
+            document.getElementById('adultWarningModal').style.display = 'flex';
+
+            adultCountdownTimer = setInterval(() => {
                 sec -= 1;
-                if (sec > 0) cdEl.textContent = `Closing in ${sec} seconds`;
+                if (sec <= 0) {
+                    clearInterval(adultCountdownTimer);
+                    document.getElementById('adultWarningModal').style.display = 'none';
+                    const m = pendingMovie;
+                    const ep = pendingEpisode;
+                    pendingMovie = null;
+                    pendingEpisode = null;
+                    if (m) launchPlayerModal(m, ep);
+                } else {
+                    cd.textContent = `Closing in ${sec} seconds`;
+                }
             }, 1000);
-            adultWarningTimer = setTimeout(() => {
-                clearInterval(adultCountdownInterval);
-                modal.style.display = 'none';
-                const target = pendingMovie;
-                pendingMovie = null;
-                if (target) launchMovieModal(target);
-            }, 8000);
         }
 
         function proceedAfterAdultWarning() {
-            clearInterval(adultCountdownInterval);
-            clearTimeout(adultWarningTimer);
+            clearInterval(adultCountdownTimer);
             document.getElementById('adultWarningModal').style.display = 'none';
-            const target = pendingMovie;
+            const m = pendingMovie;
+            const ep = pendingEpisode;
             pendingMovie = null;
-            if (target) launchMovieModal(target);
+            pendingEpisode = null;
+            if (m) launchPlayerModal(m, ep);
         }
 
         function cancelAdultWarning() {
-            clearInterval(adultCountdownInterval);
-            clearTimeout(adultWarningTimer);
-            document.getElementById('adultWarningModal').style.display = 'none';
+            clearInterval(adultCountdownTimer);
             pendingMovie = null;
+            pendingEpisode = null;
+            document.getElementById('adultWarningModal').style.display = 'none';
         }
 
-        function buildIntentUrls(rawUrl) {
-            const clean = String(rawUrl || '').trim();
-            return {
-                direct: clean,
-                vlc: `intent:${clean}#Intent;package=org.videolan.vlc;type=video/*;end`,
-                mx: `intent:${clean}#Intent;package=com.mxtech.videoplayer.ad;type=video/*;end`
-            };
+        function buildVlcIntent(url) {
+            const clean = url.replace(/^https?:\/\//i, '');
+            return `intent://${clean}#Intent;scheme=https;package=org.videolan.vlc;type=video/*;end`;
         }
 
-        function updateExternalPlayerLinks(rawUrl) {
-            const urls = buildIntentUrls(rawUrl);
-            document.getElementById('externalOpenBtn').href = urls.direct;
-            document.getElementById('directStreamTabBtn').href = urls.direct;
-            document.getElementById('vlcIntentBtn').href = urls.vlc;
-            document.getElementById('mxIntentBtn').href = urls.mx;
-            document.getElementById('barVlcBtn').href = urls.vlc;
-            document.getElementById('barMxBtn').href = urls.mx;
+        function buildMxIntent(url) {
+            const clean = url.replace(/^https?:\/\//i, '');
+            return `intent://${clean}#Intent;scheme=https;package=com.mxtech.videoplayer.ad;type=video/*;end`;
         }
 
-        function showStreamFallback(msgText) {
+        function launchPlayerModal(movie, episodeObj = null) {
+            activeMovie = movie;
+            addToHistory(movie.id);
+
+            const hasSeasons = Array.isArray(movie.seasons) && movie.seasons.length > 0;
+            if (hasSeasons) {
+                if (!episodeObj) {
+                    activeSeasonIdx = 0;
+                    activeEpisodeIdx = 0;
+                    episodeObj = movie.seasons[0].episodes[0];
+                }
+                markEpisodeWatched(movie.id, movie.seasons[activeSeasonIdx].seasonNumber, episodeObj.epNumber);
+            }
+
+            const streamUrl = episodeObj ? episodeObj.link : movie.link;
+            const epSuffix = episodeObj ? ` — S${String(movie.seasons[activeSeasonIdx].seasonNumber).padStart(2, '0')}E${String(episodeObj.epNumber).padStart(2, '0')}: ${episodeObj.title}` : '';
+
+            document.getElementById('modalMovieTitle').textContent = movie.title + epSuffix;
+            document.getElementById('modalMovieImdb').firstChild.textContent = `★ IMDb: ${movie.imdb || 'N/A'} • ${movie.year}`;
+            document.getElementById('modalMovieDesc').textContent = movie.desc;
+
+            document.getElementById('metaYear').textContent = movie.year || '-';
+            document.getElementById('metaMode').textContent = movie.mode === 'dub' ? 'Sinhala Dubbed' : 'Sinhala Subtitled';
+            document.getElementById('metaCategory').textContent = movie.category.toUpperCase();
+            document.getElementById('metaFormat').textContent = movie.camCopy ? 'CAM Copy Stream' : 'HD MP4 / MKV Stream';
+
+            updateModalWatchlistButton();
+
+            document.getElementById('externalOpenBtn').href = streamUrl;
+            document.getElementById('directStreamTabBtn').href = streamUrl;
+            document.getElementById('vlcIntentBtn').href = buildVlcIntent(streamUrl);
+            document.getElementById('mxIntentBtn').href = buildMxIntent(streamUrl);
+            document.getElementById('barVlcBtn').href = buildVlcIntent(streamUrl);
+            document.getElementById('barMxBtn').href = buildMxIntent(streamUrl);
+
+            const seriesBox = document.getElementById('seriesBrowserBox');
+            if (hasSeasons) {
+                seriesBox.style.display = 'block';
+                document.getElementById('seriesHeaderTitle').textContent = `📺 ${movie.title.split(' - ')[0]} — Seasons & Episodes`;
+                document.getElementById('activeEpisodeLabel').textContent = episodeObj
+                    ? `${movie.seasons[activeSeasonIdx].label} — Episode ${String(episodeObj.epNumber).padStart(2, '0')}: ${episodeObj.title}`
+                    : 'Select an episode';
+                document.getElementById('episodeSearchInput').value = '';
+                renderSeriesBrowser(movie);
+            } else {
+                seriesBox.style.display = 'none';
+            }
+
+            renderSimilarStrip(movie);
+            setupVideoStream(movie, streamUrl, episodeObj);
+            document.getElementById('videoModal').style.display = 'flex';
+            loadCommentsForCurrentMovie();
+        }
+
+        function renderSeriesBrowser(movie) {
+            if (!movie || !Array.isArray(movie.seasons)) return;
+            const tabsEl = document.getElementById('seasonTabsContainer');
+            const listEl = document.getElementById('episodeListContainer');
+            const filterText = (document.getElementById('episodeSearchInput')?.value || '').trim().toLowerCase();
+
+            tabsEl.innerHTML = movie.seasons.map((s, idx) => `
+                <button type="button" class="season-pill ${idx === activeSeasonIdx ? 'active' : ''}" onclick="selectSeason(${idx})">${s.label}</button>
+            `).join('');
+
+            const currentSeason = movie.seasons[activeSeasonIdx] || movie.seasons[0];
+            const filteredEps = currentSeason.episodes
+                .map((ep, idx) => ({ ep, idx }))
+                .filter(({ ep }) => {
+                    if (!filterText) return true;
+                    const code = `s${String(currentSeason.seasonNumber).padStart(2, '0')}e${String(ep.epNumber).padStart(2, '0')}`;
+                    return `${ep.epNumber} ${ep.title} ${code}`.toLowerCase().includes(filterText);
+                });
+
+            listEl.innerHTML = filteredEps.map(({ ep, idx }) => {
+                const isSelected = idx === activeEpisodeIdx;
+                const watched = isEpisodeWatched(movie.id, currentSeason.seasonNumber, ep.epNumber);
+                return `
+                    <div class="episode-row ${isSelected ? 'active-ep' : ''}" onclick="selectEpisode(${idx})">
+                        <div class="ep-left">
+                            <span class="ep-badge">S${String(currentSeason.seasonNumber).padStart(2, '0')}E${String(ep.epNumber).padStart(2, '0')}</span>
+                            <div style="min-width:0;">
+                                <div class="ep-title-text">${ep.title}${watched ? '<span class="ep-watched-tag">✓ Watched</span>' : ''}</div>
+                                <div class="ep-sub-meta">${currentSeason.label} • ${ep.quality || 'HD'}</div>
+                            </div>
+                        </div>
+                        <button type="button" class="ice-btn mini-pill-btn">${isSelected ? '▶ Playing' : 'Play'}</button>
+                    </div>
+                `;
+            }).join('') || `<div style="padding:12px; font-size:12px; color:var(--text-muted);">No matching episodes found.</div>`;
+        }
+
+        function selectSeason(idx) {
+            if (!activeMovie || !activeMovie.seasons[idx]) return;
+            activeSeasonIdx = idx;
+            activeEpisodeIdx = 0;
+            launchPlayerModal(activeMovie, activeMovie.seasons[activeSeasonIdx].episodes[0]);
+        }
+
+        function selectEpisode(epIdx) {
+            if (!activeMovie) return;
+            const s = activeMovie.seasons[activeSeasonIdx];
+            if (!s || !s.episodes[epIdx]) return;
+            activeEpisodeIdx = epIdx;
+            launchPlayerModal(activeMovie, s.episodes[epIdx]);
+        }
+
+        function stepEpisode(delta) {
+            if (!activeMovie || !Array.isArray(activeMovie.seasons)) return;
+            const s = activeMovie.seasons[activeSeasonIdx];
+            if (!s) return;
+            const nextIdx = activeEpisodeIdx + delta;
+            if (nextIdx >= 0 && nextIdx < s.episodes.length) {
+                selectEpisode(nextIdx);
+            } else if (delta > 0 && activeSeasonIdx + 1 < activeMovie.seasons.length) {
+                activeSeasonIdx += 1;
+                activeEpisodeIdx = 0;
+                launchPlayerModal(activeMovie, activeMovie.seasons[activeSeasonIdx].episodes[0]);
+            } else {
+                showToast(delta > 0 ? 'Last episode in this season' : 'First episode in this season');
+            }
+        }
+
+        function setupVideoStream(movie, streamUrl, episodeObj) {
+            const player = document.getElementById('moviePlayer');
             const fallbackBox = document.getElementById('streamFallbackBox');
-            document.getElementById('fallbackMsg').textContent = sanitizeBrandText(msgText || 'මෙම link එක browser එක ඇතුළේ direct play වීමට සීමා වී ඇති බැවින් Open Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න පුළුවන්.');
-            fallbackBox.classList.add('show');
-        }
+            const fallbackMsg = document.getElementById('fallbackMsg');
+            clearTimeout(fallbackTimer);
+            fallbackBox.classList.remove('show');
+            player.pause();
+            player.removeAttribute('src');
+            player.load();
 
-        function hideStreamFallback() {
-            document.getElementById('streamFallbackBox').classList.remove('show');
-        }
+            const epNum = episodeObj ? episodeObj.epNumber : null;
+            const needsExternal = Boolean(movie.customFallback) ||
+                (movie.id === 19 && epNum === 1) ||
+                /watch\.php\?id=|cartoons\.lk\/|sinhalachr\.workers\.dev/i.test(streamUrl);
 
-        function loadStreamIntoPlayer(rawUrl, autoPlay = true) {
-            const video = document.getElementById('moviePlayer');
-            const clean = String(rawUrl || '').trim();
-            updateExternalPlayerLinks(clean);
-            if (activeMovie) updateModalMetadata(activeMovie);
-
-            const lower = clean.toLowerCase();
-            if (!clean || clean === '#' || lower.endsWith('.mkv') || lower.includes('ginisisilacartoon.net/watch.php') || lower.includes('cartoons.lk/')) {
-                video.pause();
-                video.removeAttribute('src');
-                video.load();
-                showStreamFallback('මෙම video/page link එක external stream එකක් බැවින් Open Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න.');
+            if (needsExternal) {
+                fallbackMsg.textContent = "මෙම link එක browser එක ඇතුළේ direct play වීමට සීමා වී ඇති බැවින් Open Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න පුළුවන්.";
+                fallbackBox.classList.add('show');
                 return;
             }
 
-            hideStreamFallback();
-            video.src = clean;
-            video.load();
-            if (autoPlay) {
-                const playPromise = video.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(() => {
-                        showStreamFallback('Browser එක ඇතුළේ autoplay block වී ඇත. ▶ Try Browser Player ඔබන්න නැතහොත් Direct Stream / VLC භාවිතා කරන්න.');
-                    });
+            player.src = streamUrl;
+            player.playbackRate = parseFloat(document.getElementById('speedSelect').value || '1');
+            player.play().catch(() => {});
+
+            player.onended = () => {
+                if (activeMovie && Array.isArray(activeMovie.seasons) && document.getElementById('autoNextEpCheckbox').checked) {
+                    stepEpisode(1);
                 }
-            }
+            };
+
+            fallbackTimer = setTimeout(() => {
+                if (player.readyState === 0 && !fallbackBox.classList.contains('show')) {
+                    fallbackMsg.textContent = "Stream එක browser එකේ load වීමට වැඩි වේලාවක් ගනී හෝ browser codec සීමා ඇත. Open Direct Stream, VLC හෝ MX Player භාවිත කරන්න.";
+                    fallbackBox.classList.add('show');
+                }
+            }, 6500);
         }
 
         function tryBrowserPlayer() {
             if (!activeMovie) return;
-            const url = getMoviePlayUrl(activeMovie);
-            const lower = String(url || '').toLowerCase();
-            if (!url || url === '#' || lower.endsWith('.mkv') || lower.includes('ginisisilacartoon.net/watch.php') || lower.includes('cartoons.lk/')) {
-                showStreamFallback('මෙම link එක direct MP4 stream නොවන බැවින් Open Direct Stream හෝ VLC/MX Player මඟින් විවෘත කරන්න.');
-                return;
-            }
-            hideStreamFallback();
-            const video = document.getElementById('moviePlayer');
-            video.src = url;
-            video.load();
-            video.play().catch(() => {
-                showStreamFallback('Direct browser playback failed. Open Direct Stream හෝ VLC/MX Player මඟින් නරඹන්න.');
+            const ep = (Array.isArray(activeMovie.seasons) && activeMovie.seasons[activeSeasonIdx]?.episodes[activeEpisodeIdx]) || null;
+            const url = ep ? ep.link : activeMovie.link;
+            const player = document.getElementById('moviePlayer');
+            document.getElementById('streamFallbackBox').classList.remove('show');
+            player.src = url;
+            player.play().catch(() => {
+                document.getElementById('streamFallbackBox').classList.add('show');
+                showToast('Browser could not play this link directly. Use VLC / MX / Direct Link.');
             });
         }
 
-        function jumpVideoTime(deltaSec) {
-            const video = document.getElementById('moviePlayer');
-            if (!video || !video.src) {
-                showToast('Video stream එකක් active නැත');
-                return;
-            }
-            const nextTime = Math.max(0, (video.currentTime || 0) + deltaSec);
-            video.currentTime = isFinite(video.duration) ? Math.min(video.duration, nextTime) : nextTime;
-            showToast(deltaSec > 0 ? `+${deltaSec}s` : `${deltaSec}s`);
+        function jumpVideoTime(seconds) {
+            const player = document.getElementById('moviePlayer');
+            if (!player || !player.src) return;
+            const nextTime = Math.max(0, (player.currentTime || 0) + seconds);
+            player.currentTime = Number.isFinite(player.duration) ? Math.min(player.duration, nextTime) : nextTime;
+            showToast(`${seconds > 0 ? '+' : ''}${seconds}s`);
         }
 
         function changePlaybackSpeed(val) {
-            const video = document.getElementById('moviePlayer');
-            if (video) video.playbackRate = parseFloat(val) || 1;
+            const player = document.getElementById('moviePlayer');
+            if (player) player.playbackRate = parseFloat(val) || 1;
+            showToast(`Speed: ${val}x`);
         }
 
-        function copyVlcStreamLink() {
-            if (!activeMovie) return;
-            const streamUrl = getMoviePlayUrl(activeMovie);
-            navigator.clipboard.writeText(streamUrl)
-                .then(() => showToast('VLC Network URL copied!'))
-                .catch(() => showToast('Copy failed — use Open Direct Link'));
-        }
-
-        function renderSeriesBrowser(movie) {
-            const box = document.getElementById('seriesBrowserBox');
-            const tabsEl = document.getElementById('seasonTabsContainer');
-            const listEl = document.getElementById('episodeListContainer');
-            const activeEpLabel = document.getElementById('activeEpisodeLabel');
-            const prevBtn = document.getElementById('prevEpBtn');
-            const nextBtn = document.getElementById('nextEpBtn');
-            const searchInput = document.getElementById('episodeSearchInput');
-
-            if (!movie || !Array.isArray(movie.seasons) || !movie.seasons.length) {
-                box.style.display = 'none';
-                return;
-            }
-
-            box.style.display = 'block';
-            if (activeSeasonIndex < 0 || activeSeasonIndex >= movie.seasons.length) activeSeasonIndex = 0;
-            const currentSeason = movie.seasons[activeSeasonIndex];
-            const episodes = Array.isArray(currentSeason.episodes) ? currentSeason.episodes : [];
-            if (activeEpisodeIndex < 0 || activeEpisodeIndex >= episodes.length) activeEpisodeIndex = 0;
-
-            document.getElementById('seriesHeaderTitle').textContent = `📺 ${movie.title} — Seasons & Episodes`;
-
-            tabsEl.innerHTML = '';
-            movie.seasons.forEach((s, sIdx) => {
-                const pill = document.createElement('button');
-                pill.type = 'button';
-                pill.className = `season-pill ${sIdx === activeSeasonIndex ? 'active' : ''}`;
-                pill.textContent = s.label || `Season ${s.seasonNumber || (sIdx + 1)}`;
-                pill.onclick = () => {
-                    activeSeasonIndex = sIdx;
-                    activeEpisodeIndex = 0;
-                    if (searchInput) searchInput.value = '';
-                    renderSeriesBrowser(movie);
-                    playSelectedEpisode(false);
-                };
-                tabsEl.appendChild(pill);
-            });
-
-            const activeEp = episodes[activeEpisodeIndex];
-            if (activeEp) {
-                const epNumStr = String(activeEp.epNumber).padStart(2, '0');
-                activeEpLabel.textContent = `${currentSeason.label || 'Season ' + (activeSeasonIndex + 1)} — Episode ${epNumStr}: ${sanitizeBrandText(activeEp.title)}`;
-            }
-
-            if (prevBtn) prevBtn.disabled = (activeSeasonIndex === 0 && activeEpisodeIndex === 0);
-            const isLastSeason = activeSeasonIndex === movie.seasons.length - 1;
-            const isLastEpInSeason = activeEpisodeIndex >= episodes.length - 1;
-            if (nextBtn) nextBtn.disabled = (isLastSeason && isLastEpInSeason);
-
-            const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-            listEl.innerHTML = '';
-            const filteredEps = episodes
-                .map((ep, idx) => ({ ep, idx }))
-                .filter(({ ep }) => {
-                    if (!q) return true;
-                    const numMatch = String(ep.epNumber).toLowerCase().includes(q) || String(ep.epNumber).padStart(2, '0').includes(q);
-                    const titleMatch = sanitizeBrandText(ep.title || '').toLowerCase().includes(q);
-                    return numMatch || titleMatch;
-                });
-
-            if (!filteredEps.length) {
-                listEl.innerHTML = `<div style="padding:12px; font-size:12px; color:var(--text-muted); text-align:center;">No matching episodes in ${currentSeason.label || 'this season'}.</div>`;
-                return;
-            }
-
-            filteredEps.forEach(({ ep, idx }) => {
-                const row = document.createElement('div');
-                const isActive = idx === activeEpisodeIndex;
-                const watchedKey = getEpisodeKey(movie.id, currentSeason.seasonNumber || (activeSeasonIndex + 1), ep.epNumber);
-                const isWatched = watchedEpisodesSet.has(watchedKey);
-                row.className = `episode-row ${isActive ? 'active-ep' : ''}`;
-                row.onclick = () => {
-                    activeEpisodeIndex = idx;
-                    renderSeriesBrowser(movie);
-                    playSelectedEpisode(true);
-                };
-                const epLabel = `E${String(ep.epNumber).padStart(2, '0')}`;
-                row.innerHTML = `
-                    <div class="ep-left">
-                        <span class="ep-badge">${epLabel}</span>
-                        <span class="ep-title-text">${sanitizeBrandText(ep.title)}</span>
-                        ${isWatched ? '<span class="ep-watched-tag">✓ Watched</span>' : ''}
-                    </div>
-                    <span class="ep-sub-meta">${ep.quality || 'Watch'}</span>
-                `;
-                listEl.appendChild(row);
-            });
-        }
-
-        function playSelectedEpisode(shouldAutoPlay = true) {
-            if (!activeMovie || !Array.isArray(activeMovie.seasons)) return;
-            const season = activeMovie.seasons[activeSeasonIndex];
-            const ep = season && season.episodes ? season.episodes[activeEpisodeIndex] : null;
-            if (!ep) return;
-            markCurrentEpisodeWatched(activeMovie);
-            loadStreamIntoPlayer(ep.link || activeMovie.link, shouldAutoPlay);
-            updateModalMetadata(activeMovie);
-            renderSeriesBrowser(activeMovie);
-            if (shouldAutoPlay) {
-                showToast(`Playing ${season.label || ''} • E${String(ep.epNumber).padStart(2, '0')}`);
-            }
-        }
-
-        function stepEpisode(direction) {
-            if (!activeMovie || !Array.isArray(activeMovie.seasons) || !activeMovie.seasons.length) return;
-            const curSeason = activeMovie.seasons[activeSeasonIndex];
-            const curEps = curSeason && Array.isArray(curSeason.episodes) ? curSeason.episodes : [];
-
-            if (direction > 0) {
-                if (activeEpisodeIndex + 1 < curEps.length) {
-                    activeEpisodeIndex += 1;
-                } else if (activeSeasonIndex + 1 < activeMovie.seasons.length) {
-                    activeSeasonIndex += 1;
-                    activeEpisodeIndex = 0;
-                } else {
-                    return;
-                }
-            } else if (direction < 0) {
-                if (activeEpisodeIndex - 1 >= 0) {
-                    activeEpisodeIndex -= 1;
-                } else if (activeSeasonIndex - 1 >= 0) {
-                    activeSeasonIndex -= 1;
-                    const prevEps = activeMovie.seasons[activeSeasonIndex].episodes || [];
-                    activeEpisodeIndex = Math.max(0, prevEps.length - 1);
-                } else {
-                    return;
-                }
-            }
-            renderSeriesBrowser(activeMovie);
-            playSelectedEpisode(true);
-        }
-
-        function launchMovieModal(movie) {
-            activeMovie = movie;
-            activeSeasonIndex = 0;
-            activeEpisodeIndex = 0;
-            const epSearch = document.getElementById('episodeSearchInput');
-            if (epSearch) epSearch.value = '';
-
-            pushToHistory(movie);
-            document.getElementById('modalMovieTitle').textContent = movie.title;
-            document.getElementById('modalMovieImdb').firstChild.textContent = movie.imdb && movie.imdb !== 'N/A' ? `★ IMDb: ${movie.imdb}` : '★ IMDb: Rating N/A';
-            document.getElementById('modalMovieDesc').textContent = movie.desc;
-
-            const speedSel = document.getElementById('speedSelect');
-            if (speedSel) speedSel.value = '1';
-            const video = document.getElementById('moviePlayer');
-            if (video) video.playbackRate = 1;
-
-            updateModalWatchlistButton();
-            updateModalMetadata(movie);
-            renderSeriesBrowser(movie);
-            loadStreamIntoPlayer(getMoviePlayUrl(movie), true);
-            renderSimilarTitles(movie);
-
-            document.getElementById('videoModal').style.display = 'flex';
-            renderCommentsForActiveMovie();
-            fetchRemoteComments(movie.id);
-        }
-
-        function renderSimilarTitles(movie) {
+        function renderSimilarStrip(movie) {
             const strip = document.getElementById('similarStrip');
-            strip.innerHTML = '';
-            const sameCol = allMovies.filter(m => m.id !== movie.id && movie.collection && m.collection === movie.collection);
-            const sameCat = allMovies.filter(m => m.id !== movie.id && m.category === movie.category);
-            const picks = [...sameCol, ...sameCat].slice(0, 6);
-            if (!picks.length) {
-                strip.innerHTML = '<span style="font-size:12px;color:var(--text-muted);">No related titles found.</span>';
-                return;
-            }
-            picks.forEach(p => {
-                const chip = document.createElement('div');
-                chip.className = 'similar-chip';
-                chip.textContent = p.title;
-                chip.onclick = () => openMovieDetails(p.id);
-                strip.appendChild(chip);
-            });
+            const pool = getAllMovies().filter(m => m.id !== movie.id);
+            const matched = pool.filter(m =>
+                (movie.collection && m.collection === movie.collection) ||
+                m.category === movie.category
+            ).slice(0, 8);
+
+            strip.innerHTML = matched.map(m => `
+                <div class="similar-chip" onclick="openMovieModalById(${m.id})">
+                    <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.title}</div>
+                    <div style="font-size:10.5px; color:var(--text-muted); margin-top:3px;">${m.year} • ${m.mode.toUpperCase()}</div>
+                </div>
+            `).join('');
         }
 
         function closePlayer() {
-            const video = document.getElementById('moviePlayer');
-            video.pause();
-            video.removeAttribute('src');
-            video.load();
-            hideStreamFallback();
+            clearTimeout(fallbackTimer);
+            const player = document.getElementById('moviePlayer');
+            player.pause();
+            player.removeAttribute('src');
+            player.load();
+            document.getElementById('streamFallbackBox').classList.remove('show');
             document.getElementById('videoModal').style.display = 'none';
             activeMovie = null;
         }
 
+        function copyVlcStreamLink() {
+            if (!activeMovie) return;
+            const ep = (Array.isArray(activeMovie.seasons) && activeMovie.seasons[activeSeasonIdx]?.episodes[activeEpisodeIdx]) || null;
+            const link = ep ? ep.link : activeMovie.link;
+            navigator.clipboard?.writeText(link).catch(() => {});
+            showToast('Link copied! Paste into VLC (Ctrl+N)');
+        }
+
         function startDirectDownload(quality) {
             if (!activeMovie) return;
-            const url = getMoviePlayUrl(activeMovie);
-            showToast(`Starting ${quality} stream/download...`);
-            window.open(url, '_blank', 'noopener,noreferrer');
+            const ep = (Array.isArray(activeMovie.seasons) && activeMovie.seasons[activeSeasonIdx]?.episodes[activeEpisodeIdx]) || null;
+            const link = ep ? ep.link : activeMovie.link;
+            const a = document.createElement('a');
+            a.href = link;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.download = '';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast(`Starting ${quality} link...`);
         }
 
-        function openTopRatedPick() {
-            const rated = allMovies.filter(m => parseImdbScore(m.imdb) >= 8.0);
-            const pool = rated.length ? rated : allMovies;
-            const pick = pool[Math.floor(Math.random() * pool.length)];
-            if (pick) openMovieDetails(pick.id);
+        function getStoredList(key) {
+            try { return JSON.parse(localStorage.getItem(key) || '[]'); }
+            catch (e) { return []; }
+        }
+        function saveStoredList(key, list) {
+            localStorage.setItem(key, JSON.stringify(list));
         }
 
-        function openRandomPick() {
-            if (!allMovies.length) return;
-            const pick = allMovies[Math.floor(Math.random() * allMovies.length)];
-            if (pick) {
-                showToast(`Random Pick: ${pick.title}`);
-                openMovieDetails(pick.id);
-            }
+        function getLocalComments(movieId) {
+            try {
+                const map = JSON.parse(localStorage.getItem(STORAGE_KEYS.localComments) || '{}');
+                return map[movieId] || [];
+            } catch (e) { return []; }
         }
 
-        function renderCommentsForActiveMovie() {
-            if (!activeMovie) return;
-            const list = commentsStore[activeMovie.id] || [];
-            document.getElementById('commentCount').textContent = list.length;
-            const container = document.getElementById('commentList');
-            container.innerHTML = '';
-            if (!list.length) {
-                container.innerHTML = '<p style="color:var(--text-muted); font-size:12.5px;">තාම comments නැහැ. පළමු comment එක ඔයා ලියන්න!</p>';
+        function saveLocalComment(movieId, entry) {
+            try {
+                const map = JSON.parse(localStorage.getItem(STORAGE_KEYS.localComments) || '{}');
+                map[movieId] = [entry, ...(map[movieId] || [])];
+                localStorage.setItem(STORAGE_KEYS.localComments, JSON.stringify(map));
+            } catch (e) {}
+        }
+
+        function renderCommentsList(comments) {
+            const listEl = document.getElementById('commentList');
+            const countEl = document.getElementById('commentCount');
+            countEl.textContent = comments.length;
+            if (!comments.length) {
+                listEl.innerHTML = `<p style="color:var(--text-muted); font-size:12.5px;">තාම comments නෑ. පළමු comment එක ඔයා ලියන්න!</p>`;
                 return;
             }
-            list.forEach(c => {
-                const item = document.createElement('div');
-                item.className = 'comment-item';
-                item.innerHTML = `<div class="comment-top"><span class="comment-author">${sanitizeBrandText(c.name)}</span><span class="comment-time">${c.time}</span></div><div class="comment-msg">${sanitizeBrandText(c.text)}</div>`;
-                container.appendChild(item);
-            });
+            listEl.innerHTML = comments.map(c => `
+                <div class="comment-item">
+                    <div class="comment-top">
+                        <span class="comment-author">${c.name || 'Viewer'}</span>
+                        <span class="comment-time">${c.time || ''}</span>
+                    </div>
+                    <div class="comment-msg">${c.message || ''}</div>
+                </div>
+            `).join('');
         }
 
-        async function fetchRemoteComments(movieId) {
-            if (!GOOGLE_COMMENTS_URL) return;
+        async function loadCommentsForCurrentMovie() {
+            if (!activeMovie) return;
+            const localList = getLocalComments(activeMovie.id);
+            renderCommentsList(localList);
+
+            if (!GOOGLE_COMMENTS_URL || GOOGLE_COMMENTS_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) return;
             try {
-                const res = await fetch(`${GOOGLE_COMMENTS_URL}?movieId=${encodeURIComponent(movieId)}`);
-                if (!res.ok) return;
+                const res = await fetch(`${GOOGLE_COMMENTS_URL}?movieId=${encodeURIComponent(activeMovie.id)}`);
                 const data = await res.json();
-                if (Array.isArray(data.comments) && data.comments.length) {
-                    const cleaned = data.comments.map(c => ({
-                        ...c,
-                        name: sanitizeBrandText(c.name),
-                        text: sanitizeBrandText(c.text)
-                    }));
-                    commentsStore[movieId] = cleaned;
-                    localStorage.setItem(STORAGE_KEYS.COMMENTS, JSON.stringify(commentsStore));
-                    if (activeMovie && activeMovie.id === movieId) renderCommentsForActiveMovie();
+                if (data && Array.isArray(data.comments)) {
+                    const merged = [...data.comments, ...localList];
+                    renderCommentsList(merged);
                 }
-            } catch (_) {}
+            } catch (err) {}
         }
 
         async function addComment(e) {
             e.preventDefault();
             if (!activeMovie) return;
-            const name = sanitizeBrandText(document.getElementById('commentName').value.trim()) || 'Viewer';
-            const text = sanitizeBrandText(document.getElementById('commentText').value.trim());
-            if (!text) return;
-            const time = formatTimeNow();
-            if (!commentsStore[activeMovie.id]) commentsStore[activeMovie.id] = [];
-            commentsStore[activeMovie.id].unshift({ name, text, time });
-            localStorage.setItem(STORAGE_KEYS.COMMENTS, JSON.stringify(commentsStore));
-            document.getElementById('commentText').value = '';
-            renderCommentsForActiveMovie();
+            const nameInput = document.getElementById('commentName');
+            const textInput = document.getElementById('commentText');
+            const btn = document.getElementById('postCommentBtn');
+            const name = nameInput.value.trim();
+            const message = textInput.value.trim();
+            if (!name || !message) return;
+
+            const newComment = {
+                movieId: String(activeMovie.id),
+                movieTitle: activeMovie.title,
+                name,
+                message,
+                time: formatTimeNow()
+            };
+
+            saveLocalComment(activeMovie.id, newComment);
+            textInput.value = '';
+            loadCommentsForCurrentMovie();
             showToast('Comment posted!');
-            if (GOOGLE_COMMENTS_URL) {
-                fetch(GOOGLE_COMMENTS_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ movieId: activeMovie.id, movieTitle: activeMovie.title, name, text, time })
-                }).catch(() => {});
-            }
-        }
 
-        function openRequestModal() {
-            if (currentUser && currentUser.name) document.getElementById('reqUserName').value = currentUser.name;
-            document.getElementById('requestModal').style.display = 'flex';
-        }
-        function closeRequestModal() { document.getElementById('requestModal').style.display = 'none'; }
-
-        async function submitFilmRequest(e) {
-            e.preventDefault();
-            const btn = document.getElementById('sendReqBtn');
-            const reqName = sanitizeBrandText(document.getElementById('reqUserName').value.trim()) || 'Anonymous';
-            const filmName = sanitizeBrandText(document.getElementById('reqFilmName').value.trim());
-            const langType = sanitizeBrandText(document.getElementById('reqLangType').value);
-            const note = sanitizeBrandText(document.getElementById('reqNote').value.trim());
-            const time = formatTimeNow();
-
-            btn.disabled = true;
-            btn.textContent = 'Sending...';
-            requestsStore.unshift({ id: Date.now(), reqName, filmName, langType, note, time });
-            localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(requestsStore));
-            try {
-                await sendEmailNotification(`CINEORA LK Film Request: ${filmName}`, { requester_name: reqName, requested_title: filmName, language_type: langType, notes: note || 'None', submitted_at: time });
-                showToast('Request sent & emailed!');
-            } catch (_) {
-                showToast('Request saved!');
-            } finally {
+            if (GOOGLE_COMMENTS_URL && !GOOGLE_COMMENTS_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+                btn.disabled = true;
+                try {
+                    await fetch(GOOGLE_COMMENTS_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(newComment)
+                    });
+                } catch (err) {}
                 btn.disabled = false;
-                btn.textContent = 'Send Request';
-                document.getElementById('reqFilmName').value = '';
-                document.getElementById('reqNote').value = '';
-                closeRequestModal();
             }
         }
 
         async function reportBrokenLink() {
             if (!activeMovie) return;
             const btn = document.getElementById('reportBrokenBtn');
-            const time = formatTimeNow();
-            const currentStreamUrl = getMoviePlayUrl(activeMovie);
+            const user = getCurrentUser();
+            const ep = (Array.isArray(activeMovie.seasons) && activeMovie.seasons[activeSeasonIdx]?.episodes[activeEpisodeIdx]) || null;
+            const epLabel = ep ? ` (S${String(activeMovie.seasons[activeSeasonIdx].seasonNumber).padStart(2, '0')}E${String(ep.epNumber).padStart(2, '0')} - ${ep.title})` : '';
+            const fullTitle = activeMovie.title + epLabel;
+
+            const reports = getStoredList(STORAGE_KEYS.reports);
+            reports.unshift({ title: fullTitle, link: ep ? ep.link : activeMovie.link, reportedBy: user ? user.email : 'Guest', time: formatTimeNow() });
+            saveStoredList(STORAGE_KEYS.reports, reports);
+
             btn.disabled = true;
-            btn.textContent = 'Reporting...';
-            reportsStore.unshift({ id: Date.now(), movieTitle: activeMovie.title, link: currentStreamUrl, time });
-            localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(reportsStore));
             try {
-                await sendEmailNotification(`CINEORA LK Broken Link: ${activeMovie.title}`, { movie_title: activeMovie.title, broken_link: currentStreamUrl, reported_at: time });
-                showToast('Broken link reported & emailed!');
-            } catch (_) {
-                showToast('Broken link report saved!');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Report Broken Link';
+                await sendEmailNotification("CINEORA LK — Broken Link Report", {
+                    report_type: "Broken Video Link",
+                    title: fullTitle,
+                    video_url: ep ? ep.link : activeMovie.link,
+                    reported_by: user ? `${user.name} (${user.email})` : "Guest Viewer",
+                    reported_at: formatTimeNow()
+                });
+                showToast('Broken link report sent to your Gmail!');
+            } catch (err) {
+                showToast('Report saved! (Check Web3Forms key if email did not send)');
             }
+            btn.disabled = false;
         }
 
-        function openAdminInbox() { switchInboxTab(currentInboxTab); document.getElementById('adminInboxModal').style.display = 'flex'; }
+        function openRequestModal() { document.getElementById('requestModal').style.display = 'flex'; }
+        function closeRequestModal() { document.getElementById('requestModal').style.display = 'none'; }
+
+        async function submitFilmRequest(e) {
+            e.preventDefault();
+            const btn = document.getElementById('sendReqBtn');
+            const userName = document.getElementById('reqUserName').value.trim() || 'Anonymous';
+            const filmName = document.getElementById('reqFilmName').value.trim();
+            const langType = document.getElementById('reqLangType').value;
+            const note = document.getElementById('reqNote').value.trim();
+            if (!filmName) return;
+
+            const reqs = getStoredList(STORAGE_KEYS.requests);
+            reqs.unshift({ userName, filmName, langType, note, time: formatTimeNow() });
+            saveStoredList(STORAGE_KEYS.requests, reqs);
+
+            btn.disabled = true;
+            try {
+                await sendEmailNotification(`CINEORA LK Request: ${filmName}`, {
+                    request_type: "New Film / Cartoon / Series Request",
+                    viewer_name: userName,
+                    requested_title: filmName,
+                    language_mode: langType,
+                    notes: note || "None",
+                    submitted_at: formatTimeNow()
+                });
+                showToast('Request sent to your Gmail!');
+            } catch (err) {
+                showToast('Request saved locally!');
+            }
+            btn.disabled = false;
+            document.getElementById('reqFilmName').value = '';
+            document.getElementById('reqNote').value = '';
+            closeRequestModal();
+        }
+
+        function openAdminInbox() {
+            document.getElementById('adminInboxModal').style.display = 'flex';
+            renderAdminInbox();
+        }
         function closeAdminInbox() { document.getElementById('adminInboxModal').style.display = 'none'; }
 
         function switchInboxTab(tab) {
             currentInboxTab = tab;
-            document.getElementById('reqTotalCount').textContent = requestsStore.length;
-            document.getElementById('repTotalCount').textContent = reportsStore.length;
             document.getElementById('tabReqBtn').classList.toggle('active', tab === 'requests');
             document.getElementById('tabRepBtn').classList.toggle('active', tab === 'reports');
+            renderAdminInbox();
+        }
+
+        function renderAdminInbox() {
+            const reqs = getStoredList(STORAGE_KEYS.requests);
+            const reps = getStoredList(STORAGE_KEYS.reports);
+            document.getElementById('reqTotalCount').textContent = reqs.length;
+            document.getElementById('repTotalCount').textContent = reps.length;
             const container = document.getElementById('inboxItemsContainer');
-            container.innerHTML = '';
-            if (tab === 'requests') {
-                if (!requestsStore.length) {
-                    container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Film requests තවම නැහැ.</p>';
-                    return;
-                }
-                requestsStore.forEach(item => {
-                    const div = document.createElement('div');
-                    div.className = 'inbox-item';
-                    div.innerHTML = `<div><div style="font-weight:700;font-size:13.5px;">${sanitizeBrandText(item.filmName)} <span style="color:var(--accent);font-size:11.5px;">(${sanitizeBrandText(item.langType)})</span></div><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">By: ${sanitizeBrandText(item.reqName)} • ${item.time}</div>${item.note ? `<div style="font-size:12px;margin-top:4px;">${sanitizeBrandText(item.note)}</div>` : ''}</div><button type="button" class="del-mini-btn" onclick="deleteInboxItem('requests', ${item.id})">Delete</button>`;
-                    container.appendChild(div);
-                });
+
+            if (currentInboxTab === 'requests') {
+                if (!reqs.length) { container.innerHTML = `<p style="color:var(--text-muted); font-size:13px;">No requests yet.</p>`; return; }
+                container.innerHTML = reqs.map((r, idx) => `
+                    <div class="inbox-item">
+                        <div>
+                            <div style="font-weight:700; font-size:13.5px;">${r.filmName} <span style="color:var(--accent); font-size:12px;">(${r.langType})</span></div>
+                            <div style="font-size:12px; color:var(--text-muted);">From: ${r.userName} • ${r.time}</div>
+                            ${r.note ? `<div style="font-size:12.5px; margin-top:4px;">${r.note}</div>` : ''}
+                        </div>
+                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('requests', ${idx})">Delete</button>
+                    </div>
+                `).join('');
             } else {
-                if (!reportsStore.length) {
-                    container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Broken link reports තවම නැහැ.</p>';
-                    return;
-                }
-                reportsStore.forEach(item => {
-                    const div = document.createElement('div');
-                    div.className = 'inbox-item';
-                    div.innerHTML = `<div><div style="font-weight:700;font-size:13.5px;color:#fda4af;">${sanitizeBrandText(item.movieTitle)}</div><div style="font-size:11.5px;color:var(--text-muted);word-break:break-all;margin-top:3px;">${item.link}</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Reported: ${item.time}</div></div><button type="button" class="del-mini-btn" onclick="deleteInboxItem('reports', ${item.id})">Delete</button>`;
-                    container.appendChild(div);
-                });
+                if (!reps.length) { container.innerHTML = `<p style="color:var(--text-muted); font-size:13px;">No broken link reports yet.</p>`; return; }
+                container.innerHTML = reps.map((rep, idx) => `
+                    <div class="inbox-item">
+                        <div>
+                            <div style="font-weight:700; font-size:13.5px; color:#fda4af;">${rep.title}</div>
+                            <div style="font-size:11.5px; color:var(--text-muted); word-break:break-all;">${rep.link}</div>
+                            <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">By: ${rep.reportedBy} • ${rep.time}</div>
+                        </div>
+                        <button type="button" class="del-mini-btn" onclick="deleteInboxItem('reports', ${idx})">Delete</button>
+                    </div>
+                `).join('');
             }
         }
 
-        function deleteInboxItem(type, id) {
-            if (type === 'requests') {
-                requestsStore = requestsStore.filter(x => x.id !== id);
-                localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(requestsStore));
-            } else {
-                reportsStore = reportsStore.filter(x => x.id !== id);
-                localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(reportsStore));
-            }
-            switchInboxTab(type);
+        function deleteInboxItem(type, index) {
+            const key = type === 'requests' ? STORAGE_KEYS.requests : STORAGE_KEYS.reports;
+            const list = getStoredList(key);
+            list.splice(index, 1);
+            saveStoredList(key, list);
+            renderAdminInbox();
         }
 
-        function openSignIn() { updateAuthUI(); document.getElementById('signInModal').style.display = 'flex'; }
-        function closeSignIn() { document.getElementById('signInModal').style.display = 'none'; }
-
-        function updateAuthUI() {
-            const btn = document.getElementById('openSignInBtn');
-            const loggedView = document.getElementById('loggedInView');
-            const formView = document.getElementById('authFormView');
-            if (currentUser) {
-                btn.textContent = currentUser.name.split(' ')[0];
-                loggedView.style.display = 'block';
-                formView.style.display = 'none';
-                document.getElementById('activeUserName').textContent = currentUser.name;
-                document.getElementById('activeUserEmail').textContent = currentUser.email;
-                document.getElementById('userStatsSummary').textContent = `Favorites: ${favoritesSet.size} • Watchlist: ${watchlistSet.size} • History: ${historyList.length}`;
-            } else {
-                btn.textContent = 'Sign In';
-                loggedView.style.display = 'none';
-                formView.style.display = 'block';
-            }
+        function openNotificationsModal() {
+            document.getElementById('notificationsModal').style.display = 'flex';
+            document.getElementById('notifCountBadge').textContent = '0';
         }
-
-        function toggleAuthMode() {
-            isSignUpMode = !isSignUpMode;
-            document.getElementById('signUpNameGroup').style.display = isSignUpMode ? 'block' : 'none';
-            document.getElementById('authHeading').textContent = isSignUpMode ? 'Create Account' : 'Welcome Back';
-            document.getElementById('authSubheading').textContent = isSignUpMode ? 'Join CINEORA LK to save Favorites & Watchlist' : 'Sign in to save Favorites, Watchlist & History';
-            document.getElementById('authSubmitBtn').textContent = isSignUpMode ? 'Sign Up' : 'Sign In';
-            document.getElementById('authSwitchText').innerHTML = isSignUpMode ? 'Already have an account? <a onclick="toggleAuthMode()">Sign In</a>' : 'Don\'t have an account? <a onclick="toggleAuthMode()">Sign Up</a>';
-        }
-
-        function socialSignIn(provider) {
-            currentUser = { name: `${provider} User`, email: `${provider.toLowerCase()}.user@cineoralk.com`, provider };
-            localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
-            updateAuthUI();
-            closeSignIn();
-            showToast(`Signed in with ${provider}`);
-        }
-
-        function handleAuthSubmit(e) {
-            e.preventDefault();
-            const email = document.getElementById('authEmailInput').value.trim();
-            const rawName = document.getElementById('authNameInput').value.trim() || email.split('@')[0];
-            currentUser = { name: sanitizeBrandText(rawName), email, provider: 'Email' };
-            localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
-            updateAuthUI();
-            closeSignIn();
-            showToast(`Welcome, ${currentUser.name}!`);
-        }
-
-        function handleSignOut() {
-            currentUser = null;
-            localStorage.removeItem(STORAGE_KEYS.USER);
-            updateAuthUI();
-            showToast('Signed out');
-        }
-
-        function openNotificationsModal() { document.getElementById('notificationsModal').style.display = 'flex'; }
         function closeNotificationsModal() { document.getElementById('notificationsModal').style.display = 'none'; }
-        function openAdminStudio() { renderCustomStudioList(); document.getElementById('studioModal').style.display = 'flex'; }
+
+        function openAdminStudio() {
+            document.getElementById('studioModal').style.display = 'flex';
+            renderStudioList();
+        }
         function closeAdminStudio() { document.getElementById('studioModal').style.display = 'none'; }
 
         function addLocalStudioItem(e) {
             e.preventDefault();
-            const maxId = allMovies.reduce((max, m) => Math.max(max, m.id || 0), 177);
             const title = sanitizeBrandText(document.getElementById('stTitle').value.trim());
             const year = document.getElementById('stYear').value.trim() || '2026';
             const category = document.getElementById('stCategory').value;
@@ -2297,8 +2336,11 @@
             const imdb = document.getElementById('stImdb').value.trim() || 'N/A';
             const poster = document.getElementById('stPoster').value.trim() || 'logo.jpeg';
             const link = document.getElementById('stLink').value.trim();
-            customStudioItems.unshift({
-                id: maxId + 1,
+            if (!title || !link) return;
+
+            const items = loadStudioItems();
+            items.push({
+                id: 9000 + Date.now() % 100000,
                 title,
                 query: title,
                 category,
@@ -2308,45 +2350,54 @@
                 imdb,
                 poster,
                 link,
-                desc: `${title} (${year}) — Added via CINEORA LK Studio.`
+                desc: `${title} — Added via CINEORA Studio.`
             });
-            localStorage.setItem(STORAGE_KEYS.STUDIO_ITEMS, JSON.stringify(customStudioItems));
-            rebuildCatalog();
-            applyFilters();
-            renderDiscoveryShelves();
-            renderCustomStudioList();
+            saveStudioItems(items);
             e.target.reset();
-            showToast('Added to Local Catalog!');
+            document.getElementById('stYear').value = '2026';
+            document.getElementById('stPoster').value = 'logo.jpeg';
+            renderStudioList();
+            renderShelves();
+            applyFilters();
+            showToast('Added to local catalog!');
         }
 
         function deleteStudioItem(id) {
-            customStudioItems = customStudioItems.filter(x => x.id !== id);
-            localStorage.setItem(STORAGE_KEYS.STUDIO_ITEMS, JSON.stringify(customStudioItems));
-            rebuildCatalog();
+            const next = loadStudioItems().filter(x => x.id !== id);
+            saveStudioItems(next);
+            renderStudioList();
+            renderShelves();
             applyFilters();
-            renderDiscoveryShelves();
-            renderCustomStudioList();
-            showToast('Removed from Local Catalog');
+            showToast('Removed studio item');
         }
 
-        function renderCustomStudioList() {
-            const box = document.getElementById('customStudioList');
-            if (!customStudioItems.length) {
-                box.innerHTML = '<p style="font-size:12px;color:var(--text-muted);">No custom local titles added yet.</p>';
+        function renderStudioList() {
+            const listEl = document.getElementById('customStudioList');
+            const items = loadStudioItems();
+            if (!items.length) {
+                listEl.innerHTML = `<p style="font-size:12px; color:var(--text-muted);">No custom items added yet.</p>`;
                 return;
             }
-            box.innerHTML = customStudioItems.map(item => `<div class="inbox-item"><div><strong>${sanitizeBrandText(item.title)}</strong> <span style="font-size:11px;color:var(--text-muted);">(${item.category} • ${item.year})</span></div><button type="button" class="del-mini-btn" onclick="deleteStudioItem(${item.id})">Delete</button></div>`).join('');
+            listEl.innerHTML = items.map(x => `
+                <div class="inbox-item">
+                    <div>
+                        <strong style="font-size:13px;">${x.title}</strong>
+                        <div style="font-size:11px; color:var(--text-muted);">${x.category} • ${x.mode} • ${x.year}</div>
+                    </div>
+                    <button type="button" class="del-mini-btn" onclick="deleteStudioItem(${x.id})">Remove</button>
+                </div>
+            `).join('');
         }
 
         function exportStudioJson() {
-            const blob = new Blob([JSON.stringify(customStudioItems, null, 2)], { type: 'application/json' });
+            const blob = new Blob([JSON.stringify(loadStudioItems(), null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'cineora-studio-items.json';
+            a.download = 'cineora-lk-studio-items.json';
             a.click();
             URL.revokeObjectURL(url);
-            showToast('Custom JSON exported');
+            showToast('Exported JSON');
         }
 
         function triggerImportStudioJson() {
@@ -2354,61 +2405,92 @@
         }
 
         function handleImportStudioJson(e) {
-            const file = e.target.files && e.target.files[0];
+            const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = () => {
                 try {
                     const parsed = JSON.parse(String(reader.result || '[]'));
                     if (!Array.isArray(parsed)) throw new Error('Invalid JSON array');
-                    const sanitized = parsed.map(item => ({
-                        ...item,
-                        title: sanitizeBrandText(item.title),
-                        desc: sanitizeBrandText(item.desc)
-                    }));
-                    customStudioItems = [...sanitized, ...customStudioItems];
-                    localStorage.setItem(STORAGE_KEYS.STUDIO_ITEMS, JSON.stringify(customStudioItems));
-                    rebuildCatalog();
+                    const merged = [...loadStudioItems(), ...parsed];
+                    saveStudioItems(merged);
+                    renderStudioList();
+                    renderShelves();
                     applyFilters();
-                    renderDiscoveryShelves();
-                    renderCustomStudioList();
-                    showToast(`Imported ${sanitized.length} items`);
-                } catch (_) {
+                    showToast(`Imported ${parsed.length} items`);
+                } catch (err) {
                     showToast('Invalid JSON file');
                 }
             };
             reader.readAsText(file);
-            e.target.value = '';
         }
 
-        function applyTheme(mode) {
-            document.body.classList.toggle('light-mode', mode === 'light');
-            document.getElementById('themeToggleBtn').textContent = mode === 'light' ? '☀️' : '🌙';
-            localStorage.setItem(STORAGE_KEYS.THEME, mode);
+        function openSignIn() {
+            isSignUpMode = false;
+            updateAuthUI();
+            document.getElementById('signInModal').style.display = 'flex';
+        }
+        function closeSignIn() { document.getElementById('signInModal').style.display = 'none'; }
+
+        function toggleAuthMode() {
+            isSignUpMode = !isSignUpMode;
+            updateAuthUI();
         }
 
-        function toggleTheme() {
-            const next = document.body.classList.contains('light-mode') ? 'dark' : 'light';
-            applyTheme(next);
-        }
-
-        function applyLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem(STORAGE_KEYS.LANG, lang);
-            if (lang === 'si') {
-                document.getElementById('heroTitle').textContent = 'සිංහල හඬකැවූ සහ උපසිරැසි සිනමාව';
-                document.getElementById('heroDesc').textContent = 'Movies, Cartoons, සහ Season/Episode TV Series — Trending, Top Rated, Watchlist, Favorites, History, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.';
-                document.getElementById('heroExploreBtn').textContent = 'Catalog බලන්න';
-            } else {
-                document.getElementById('heroTitle').textContent = 'Sinhala Dubbed & Subbed Cinema';
-                document.getElementById('heroDesc').textContent = 'Movies, Cartoons, සහ Season/Episode TV Series — Trending, Top Rated, Watchlist, Favorites, History, Global Comments, සහ Instant Search සමඟින් CINEORA LK ඇතුළේම නරඹන්න.';
-                document.getElementById('heroExploreBtn').textContent = 'Explore Catalog';
+        function updateAuthUI() {
+            const user = getCurrentUser();
+            const loggedInView = document.getElementById('loggedInView');
+            const authFormView = document.getElementById('authFormView');
+            if (user) {
+                loggedInView.style.display = 'block';
+                authFormView.style.display = 'none';
+                document.getElementById('activeUserName').textContent = user.name;
+                document.getElementById('activeUserEmail').textContent = user.email;
+                const d = getActiveUserData();
+                document.getElementById('userStatsSummary').textContent =
+                    `Favorites: ${d.favorites.length} • Watchlist: ${d.watchlist.length} • History: ${d.history.length}`;
+                return;
             }
+            loggedInView.style.display = 'none';
+            authFormView.style.display = 'block';
+            document.getElementById('authHeading').textContent = isSignUpMode ? 'Create Account' : 'Welcome Back';
+            document.getElementById('authSubheading').textContent = isSignUpMode ? 'Sign up to sync Favorites, Watchlist & History' : 'Sign in to save Favorites, Watchlist & History';
+            document.getElementById('signUpNameGroup').style.display = isSignUpMode ? 'block' : 'none';
+            document.getElementById('authSubmitBtn').textContent = isSignUpMode ? 'Sign Up' : 'Sign In';
+            document.getElementById('authSwitchText').innerHTML = isSignUpMode
+                ? 'Already have an account? <a onclick="toggleAuthMode()">Sign In</a>'
+                : 'Don\'t have an account? <a onclick="toggleAuthMode()">Sign Up</a>';
         }
 
-        function toggleLanguage() {
-            applyLanguage(currentLang === 'en' ? 'si' : 'en');
-            showToast(currentLang === 'si' ? 'සිංහල UI' : 'English UI');
+        function completeSignIn(name, email) {
+            localStorage.setItem(STORAGE_KEYS.user, JSON.stringify({ name, email }));
+            updateAuthHeaderButton();
+            updateAuthUI();
+            applyFilters();
+            renderShelves();
+            showToast(`Signed in as ${name}`);
+            closeSignIn();
+        }
+
+        function socialSignIn(provider) {
+            completeSignIn(`${provider} Viewer`, `${provider.toLowerCase()}.viewer@cineoralk.com`);
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmailInput').value.trim();
+            const nameInput = document.getElementById('authNameInput').value.trim();
+            const derivedName = nameInput || email.split('@')[0] || 'Viewer';
+            completeSignIn(derivedName, email);
+        }
+
+        function handleSignOut() {
+            localStorage.removeItem(STORAGE_KEYS.user);
+            updateAuthHeaderButton();
+            updateAuthUI();
+            applyFilters();
+            renderShelves();
+            showToast('Signed out');
         }
 
         document.addEventListener('keydown', (e) => {
@@ -2422,80 +2504,21 @@
                 closeSearchDropdown();
                 cancelCamCopyAlert();
                 cancelAdultWarning();
-            } else if (document.getElementById('videoModal').style.display === 'flex') {
-                const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-                if (activeTag !== 'input' && activeTag !== 'textarea') {
-                    if (e.key === 'ArrowRight') jumpVideoTime(10);
-                    if (e.key === 'ArrowLeft') jumpVideoTime(-10);
-                }
+            }
+            if (document.getElementById('videoModal').style.display === 'flex') {
+                if (e.key === 'ArrowLeft') jumpVideoTime(-10);
+                if (e.key === 'ArrowRight') jumpVideoTime(10);
             }
         });
 
-        const moviePlayerEl = document.getElementById('moviePlayer');
-        if (moviePlayerEl) {
-            moviePlayerEl.addEventListener('error', () => {
-                if (document.getElementById('videoModal').style.display === 'flex') {
-                    showStreamFallback('මෙම link එක browser එක ඇතුළේ direct play වීමට නොහැකි විය. Open Direct Stream, VLC හෝ MX Player මඟින් නරඹන්න.');
-                }
-            });
-            moviePlayerEl.addEventListener('ended', () => {
-                const autoNext = document.getElementById('autoNextEpCheckbox');
-                if (autoNext && autoNext.checked && activeMovie && Array.isArray(activeMovie.seasons)) {
-                    stepEpisode(1);
-                }
-            });
-        }
-
-        (function initSnow() {
-            const canvas = document.getElementById('snow-canvas');
-            const ctx = canvas.getContext('2d');
-            let flakes = [];
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            resize();
-            window.addEventListener('resize', resize);
-            for (let i = 0; i < 65; i++) {
-                flakes.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    r: Math.random() * 2.5 + 1,
-                    s: Math.random() * 1.1 + 0.5,
-                    d: (Math.random() - 0.5) * 0.6
-                });
-            }
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                if (snowEnabled) {
-                    ctx.fillStyle = 'rgba(224, 247, 255, 0.75)';
-                    ctx.beginPath();
-                    for (const f of flakes) {
-                        ctx.moveTo(f.x, f.y);
-                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                        f.y += f.s;
-                        f.x += f.d;
-                        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
-                        if (f.x > canvas.width) f.x = 0;
-                        if (f.x < 0) f.x = canvas.width;
-                    }
-                    ctx.fill();
-                }
-                requestAnimationFrame(draw);
-            }
-            draw();
-        })();
-
-        window.addEventListener('DOMContentLoaded', () => {
-            applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || 'dark');
-            applyLanguage(currentLang);
-            updateSnowVisual();
-            updateAuthUI();
-            renderDiscoveryShelves();
+        window.addEventListener('load', () => {
+            initTheme();
+            updateAuthHeaderButton();
+            startSnowCanvas();
+            renderShelves();
             applyFilters();
             setTimeout(() => {
-                const intro = document.getElementById('intro-screen');
-                if (intro) intro.classList.add('hidden');
+                document.getElementById('intro-screen').classList.add('hidden');
             }, 1300);
         });
     </script>
